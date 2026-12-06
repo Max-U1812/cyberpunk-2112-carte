@@ -1,6 +1,6 @@
 {
-  "version": "1.6",
-  "title": "Fiches publiques des 92 lieux de Paris 2112",
+  "version": "1.6.1",
+  "title": "Fiches publiques des 94 lieux de Paris 2112",
   "status": "Descriptifs et spécialités fondés sur les catalogues et profils publics validés ; pas de stock, prix ni autorisation automatique",
   "sources": [
     "Notion — Paris 2112 — enseignes commerciales et identités visuelles",
@@ -782,6 +782,24 @@
         "Réalité virtuelle collective, simulations et compétitions"
       ],
       "range": "Intermédiaire"
+    },
+    {
+      "id": "quincaillerie-alex-papadopoulos",
+      "specialty": "Quincaillerie indépendante et fournitures techniques",
+      "services": [
+        "Outillage, pièces et petites fournitures techniques",
+        "Atelier de réparation et conseils pratiques"
+      ],
+      "note": "Emplacement schématique de secteur ; horaires, stocks, tarifs et services précis à vérifier auprès d’Alex."
+    },
+    {
+      "id": "cybercafe-maya-tanaka",
+      "specialty": "Cybercafé et studio de danses sensorielles",
+      "services": [
+        "Cybercafé et accès à des installations numériques",
+        "Studio consacré aux danses sensorielles (DS)"
+      ],
+      "note": "Emplacement schématique de secteur ; conditions d’accès, disponibilité des prestations et équipements non déterminés."
     }
   ]
 }
