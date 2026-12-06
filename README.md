@@ -1,39 +1,65 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V0.9** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.0** du jeu de rôle original *Cyberpunk 2112*.
 
-## Carte et territoire
+## Carte générale
 
-- Carte Leaflet sur GitHub Pages, fond sombre OpenStreetMap ; utilisation gratuite.
+- Carte Leaflet sur GitHub Pages, fond sombre OpenStreetMap ; infrastructure gratuite.
 - Sept grandes zones **A à G**, colorées et visibles par défaut.
-- Contour extérieur accepté visuellement, avec fond de carte situé en dehors **masqué** par défaut (masque réversible).
+- Enveloppe extérieure acceptée visuellement par M, fond extérieur **masqué** par défaut (masque réversible).
 - **Les frontières F/G restent provisoires** : elles ne sont pas encore des limites géographiques canoniques.
-- Le bouton « Recentrer » recadre le territoire entier.
-- Les repères et lieux déjà publics conservent leurs descriptions.
+- Bouton « Recentrer » sur l'ensemble du territoire.
+- Registre de lieux, recherche, calques combinables, regroupement des marqueurs proches et affichage adapté au zoom.
+- **Aucune surcouche Seine expérimentale** (seulement les cours d'eau du fond OSM).
 
-## Nouveautés V0.9 — calques de lieux
+## V1.0 — nouveaux lieux publics et institutions
 
-- **Registre de catégories extensible :** repères, institutions, santé, raccordeurs, commerces et transports. L'ajout futur d'un lieu avec l'une de ces catégories active automatiquement son filtre.
-- **Filtres combinables :** « Tous » pour voir tous les lieux disponibles ; sélectionner une catégorie pour l'isoler, puis d'autres pour les ajouter à la sélection. Aucun lieu fictif n'a été ajouté pour remplir une catégorie vide.
-- **Catégories en attente :** raccordeurs, commerces et transports apparaissent dans la rubrique « Calques à venir » jusqu'à l'ajout d'un lieu public et géolocalisé.
-- **Symboles dédiés :** repère ◆, institution ⌂, santé ✚, raccordeur ⚙, commerce ▣, transport ▤.
-- **Regroupement automatique :** des lieux trop proches à l'écran sont remplacés par un marqueur numéroté. Cliquer sur ce regroupement rapproche la vue, ou présente la liste des noms à zoom maximum.
-- **Détail progressif avec le zoom :** grandes icônes de repères dès la vue générale ; établissements et catégories secondaires au zoom rapproché. Les lieux restent accessibles dans le répertoire latéral, même quand leurs marqueurs ne sont pas encore affichés au zoom courant. Cliquer un lieu dans le répertoire rapproche la carte et ouvre sa fiche.
-- **Recherche textuelle :** les résultats de recherche sont toujours rendus visibles sur la carte, même lorsqu'ils appartiennent à une catégorie normalement réservée au zoom rapproché.
+Le répertoire passe de **10 à 20 points** (10 ajouts : 4 repères/monuments, 3 commissariats DSU, 2 hôpitaux publics et 1 prison principale). Le canon est repris des pages Notion du projet, **sans adresse inventée**.
 
-### Données publiques actuelles
+### Repères historiques et monuments (10)
 
-**10 lieux au total :** 6 repères, 2 institutions et 2 établissements de santé. Aucun emplacement de raccordeur, commerce, transport supplémentaire ou lieu de mission n'a été inventé.
+- Notre-Dame de Paris ; Les Halles ; Arc de Gloire ; hologramme de la tour Eiffel ; Gare du Nord ; Sacré-Cœur (déjà sur la carte).
+- **Le Louvre** (restructuré), **Opéra Garnier** (modernisé), **Mégastructure Montparnasse** (ancienne tour transformée/remplacée), **Place de la République** (conservée) — nouveaux.
 
-La catégorie d'un lieu est déclarée dans `data/lieux-publics.json` par la propriété `category`. Les valeurs reconnues sont :
-`repere`, `institution`, `sante`, `raccordeur`, `commerce`, `transport`.
+Les sites volontairement disparus en 2112, comme le Panthéon et les Invalides, ne sont **pas** ajoutés comme monuments conservés.
 
-### Règle de publication des futurs lieux
+### Police et détention (6 sites publics majeurs)
 
-- Les **7 raccordeurs** sont des PNJ individuels dont les noms et zones ont déjà été validés ; leurs **adresses précises ne le sont pas**.
-- Les **54 enseignes commerciales** validées représentent des marques et non un total de 54 magasins. Une enseigne peut avoir plusieurs établissements.
-- Ajouter uniquement les points **connus des joueurs**, après validation de la localisation et du libellé public.
-- Ne pas inclure les secrets du MJ, repaires clandestins non révélés, missions secrètes ou autres informations non publiques dans ce dépôt public, même en données prétendument « cachées ».
+Les cinq sites DSU, tous ancrés dans les secteurs validés :
+1. Siège central de la DSU (D, République).
+2. Commissariat des Halles (A, Les Halles).
+3. **Commissariat de l'Ouest** (B, Arc de Gloire) — nouveau.
+4. **Commissariat du Nord** (C, Gare du Nord) — nouveau.
+5. **Commissariat du Sud** (E, place d'Italie) — nouveau.
+
+La sixième institution de la catégorie n'est **pas un commissariat supplémentaire** : c'est **La Fosse — Complexe pénitentiaire du Nord-Est**, mégastructure carcérale principale située canoniquement en **bordure F/G du côté F, vers Gonesse**. Le marqueur est posé sur un repère de secteur, pas sur une adresse exacte. L'administration pénitentiaire n'est pas assimilée à la DSU.
+
+### Santé publique (4 grands hôpitaux)
+
+- **Hôpital des Rives** (A, centre près de la Seine) — nouveau.
+- **Hôpital du Nord** (C, secteur Gare du Nord) — nouveau.
+- Hôpital de l'Est (D, Nation) — déjà présent.
+- Hôpital du Sud (E, place d'Italie) — déjà présent.
+
+Les spécialisations décrites ne sont pas exclusives : ces établissements assurent aussi des soins généraux et des urgences. Les pharmacies, raccordeurs, CMS et Exovie restent des services distincts.
+
+### Précision et confidentialité
+
+Les lieux portent désormais un indicateur de précision dans `data/lieux-publics.json` :
+
+- `"precision":"historique"` : emplacement historique validé ; le bâtiment peut avoir changé en 2112.
+- `"precision":"secteur"` : point de repère **indicatif**, destiné à signaler le quartier/secteur approuvé, pas une adresse de bâtiment. Le champ `anchor` décrit le secteur retenu.
+
+Les fiches de lieux affichent la différence. Les marqueurs des sièges AMP (A), CMS (C), Exovie (B) et ARCHE (E) **n'ont pas été ajoutés** : leurs zones sont approuvées mais leurs bâtiments/adresses précis restent à définir. Aucun site corporatif, repaire clandestin, lieu de mission ni donnée MJ secrète n'a été publié.
+
+## Categories et filtrage V0.9 conservés
+
+Catégories reconnues : `repere`, `institution`, `sante`, `raccordeur`, `commerce`, `transport`. Ces trois dernières sont encore vides et s'afficheront comme « Calques à venir » jusqu'à l'ajout de lieux publics à position validée.
+
+- Filtres combinables avec bouton « Tous ».
+- Regroupement adaptatif des marqueurs proches.
+- Les catégories secondaires apparaissent progressivement au zoom.
+- Tout lieu reste consultable par recherche et dans le répertoire latéral, indépendamment du zoom.
 
 ## Géographie — éléments validés vs proposés
 
@@ -52,14 +78,14 @@ La catégorie d'un lieu est déclarée dans `data/lieux-publics.json` par la pro
 **Contours F et G à valider :**
 - **F — Couronne périurbaine :** de la limite urbaine approximative du Paris actuel jusqu'à une frontière intermédiaire irrégulière, grossièrement à 14–17 km du centre.
 - **G — Marges extérieures :** de la limite F/G jusqu'au contour général, vers 24–28 km du centre selon la direction.
-- La frontière F/G est **un tracé de présentation construit pour la V0.8**. Elle ne suit pas encore de routes ni de limites communales. La carte ne doit pas faire croire que la séparation est canonique.
+- Le trait F/G est **un tracé de présentation construit pour la V0.8**. Il ne suit pas encore de routes ni de limites communales.
 
 ## Structure des fichiers
 
 - `index.html` : interface, calques, version et légende.
 - `styles.css` : direction artistique, design responsive, marqueurs et regroupements.
-- `app.js` : Leaflet, catégories, filtres combinables, regroupements, recherche, masque extérieur et calques de zones.
-- `data/lieux-publics.json` : 10 points publics (positions indicatives).
+- `app.js` : Leaflet, catégories, filtres combinables, regroupements, recherche, masque extérieur et géographie.
+- `data/lieux-publics.json` : 20 points publics avec type de précision.
 - `data/zones-paris-provisoires.geojson` : 20 arrondissements contemporains simplifiés, répartis en A–E.
 - `data/zones-fg-provisoires-v08.geojson` : polygones F/G **non canoniques**, à confirmer par M.
 - `data/perimetre-proposition-v07.geojson` : enveloppe géographique de travail, acceptée visuellement par M.
@@ -69,6 +95,11 @@ La catégorie d'un lieu est déclarée dans `data/lieux-publics.json` par la pro
 - [Leaflet](https://leafletjs.com/) : bibliothèque libre.
 - [OpenStreetMap — attribution et licence](https://www.openstreetmap.org/copyright), fond cartographique, [conditions d'utilisation des tuiles](https://operations.osmfoundation.org/policies/tiles/).
 - [Ville de Paris — Open Data « Arrondissements »](https://opendata.paris.fr/explore/dataset/arrondissements/) (ODbL), données d'arrondissement via [copie GeoJSON](https://github.com/Kaizer1er/Projet-Streamlit-Velo-Paris/blob/main/Donn%C3%A9es/arrondissements.geojson). Géométries simplifiées/dérivées pour la webcartographie.
+- Références de coordonnées des monuments et places contemporaines : sites cartographiques publics (cartographie actuelle). Les positions de bâtiments fictifs restent indicatives.
+
+## Confidentialité
+
+Le dépôt GitHub est public : **aucun secret du MJ**, repaire non révélé, mission confidentielle, clé d'accès ou donnée privée ne doit y être enregistré. Les données existantes correspondent aux seuls repères déjà publics et à une géographie d'étude non scénaristique.
 
 ## Tester
 
@@ -78,8 +109,8 @@ Si une ancienne version apparaît, recharge complètement avec **⌘ + Maj + R**
 
 ## Prochaines étapes
 
-1. Vérifier la lisibilité et les interactions des filtres, symboles et regroupements de la V0.9.
-2. Choisir et localiser progressivement les prochains lieux institutionnels déjà prévus dans le canon.
-3. Définir les adresses des 7 raccordeurs avant de les publier.
+1. Vérifier la lisibilité des 20 lieux, du regroupement et des fiches de précision.
+2. Choisir les implantations précises publiques des sièges AMP, CMS, Exovie et ARCHE ou différer ces quatre marqueurs.
+3. Définir les adresses des 7 raccordeurs avant de les publier (les noms et zones sont déjà validés).
 4. Placer les établissements commerciaux sans confondre une enseigne et un point de vente.
-5. Conserver la séparation entre contenu public du Terminal 2112 et informations MJ.
+5. Préserver la séparation entre contenu public du Terminal 2112 et informations MJ.
