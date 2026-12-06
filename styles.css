@@ -172,7 +172,6 @@
 .transport-toggle{min-height:36px;width:100%;border:1px solid #385b6f;background:#152838;color:#b8d5e0;border-radius:3px;padding:8px;font-size:10px;font-weight:850;letter-spacing:.045em;text-align:center;line-height:1.35}
 .transport-toggle:hover,.metro-focus:hover{background:#1b3d4c;border-color:#6296a7}
 .transport-toggle[aria-pressed="true"]{background:#204b5a;border-color:#76cfdf;color:#d4ffff}
-.transport-toggle.road-toggle[aria-pressed="true"]{background:#493c2d;border-color:#d4b68b;color:#ffe8c7}
 .transport-toggle:disabled,.metro-focus:disabled,.metro-panel select:disabled{opacity:.55;cursor:not-allowed}
 .metro-panel[hidden]{display:none!important}
 .metro-panel{display:flex;flex-direction:column;gap:8px;padding:7px 0}
@@ -203,4 +202,147 @@
   .metro-line-choice{min-height:33px;font-size:9px;padding:5px 3px}
   .metro-summary{font-size:9px}
   .transport-disclaimer{font-size:8px}
+}
+
+/* V1.3.1 — frame stable, independent scrolling and compact layer disclosures.
+   Explicit viewport height prevents the long places directory from stretching
+   the whole map beyond the screen. */
+.shell{
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+}
+.layout{
+  flex:1 1 0;
+  min-height:0;
+  overflow:hidden;
+}
+.sidebar{
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+}
+.sidebar .location-list{
+  flex:1 1 0;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.map-area{
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+}
+.map-layer-controls{
+  top:100px;
+  max-height:min(460px,calc(100% - 175px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding-bottom:5px;
+}
+.map-layer-controls .map-details{
+  border:1px solid #2d4d60;
+  background:#102331ec;
+  color:#b5d5e0;
+  border-radius:3px;
+  flex:none;
+}
+.map-details summary{
+  padding:9px 10px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.075em;
+  cursor:pointer;
+  line-height:1.35;
+}
+.map-details summary:hover{color:#e4ffff;background:#1a3545}
+.map-details summary:focus-visible{outline:2px solid #79e1e2;outline-offset:2px}
+.map-details .zone-legend,
+.map-details .perimeter-explainer{
+  position:static;
+  width:100%;
+  max-width:100%;
+  top:auto;right:auto;
+  box-shadow:none;
+  border:0;
+  border-top:1px solid #315264;
+  border-radius:0 0 3px 3px;
+}
+.map-layer-controls .transport-controls{
+  flex:none;
+}
+.reset-button{
+  z-index:540;
+  top:77px;
+  left:23px;
+  right:auto;
+  bottom:auto;
+  white-space:nowrap;
+  box-shadow:0 4px 14px #0007;
+}
+@media(max-width:850px){
+  .map-layer-controls{
+    top:90px;
+    max-height:min(440px,calc(100% - 155px));
+  }
+  .reset-button{top:66px;left:14px}
+}
+@media(max-width:650px){
+  .layout{
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .map-area{
+    order:1;
+    flex:1 1 auto;
+    height:auto;
+    min-height:0;
+  }
+  .sidebar{
+    order:2;
+    flex:0 0 clamp(205px,35dvh,285px);
+    height:auto;
+    max-height:none;
+    min-height:0;
+    overflow:hidden;
+  }
+  .sidebar .filters{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    padding-bottom:7px;
+  }
+  .sidebar .filter{flex:none}
+  .sidebar .location-list{
+    min-height:0;
+    max-height:none;
+    flex:1 1 0;
+  }
+  .map-layer-controls{
+    top:56px;
+    right:9px;
+    width:185px;
+    max-width:calc(100% - 20px);
+    max-height:min(360px,calc(100% - 104px));
+  }
+  .map-details summary{padding:7px 8px;font-size:8px}
+  .reset-button{
+    top:65px;
+    left:12px;
+    right:auto;
+    bottom:auto;
+    padding:8px 9px;
+    font-size:9px;
+  }
+}
+@media(max-width:380px){
+  .map-layer-controls{width:160px}
+  .transport-heading{flex-direction:column;align-items:flex-start}
+  .metro-line-choice{font-size:8px}
+  .reset-button{font-size:8px}
 }
