@@ -184,27 +184,22 @@
   });
 
   /* V1.3 — quatre lignes express structurantes (non totalité du métro 2112).
-     Les itinéraires relient les secteurs des pôles, sans prétendre représenter
-     les tunnels, les voies routières exactes ou des durées de transport. */
+     Les tracés relient des secteurs de pôles sans représenter des tunnels
+     définitifs ni des durées de transport. */
   const transportToggle = document.getElementById("toggle-metro");
-  const roadToggle = document.getElementById("toggle-roads");
   const metroPanel = document.getElementById("metro-panel");
   const metroLines = document.getElementById("metro-lines");
   const metroSummary = document.getElementById("metro-summary");
   const transportStatus = document.getElementById("transport-status");
   const stationJump = document.getElementById("station-jump");
   const metroFocus = document.getElementById("metro-focus");
-  const roadPane = map.createPane("road-corridors");
-  roadPane.style.zIndex = "380";
   const railPane = map.createPane("metro-routes");
   railPane.style.zIndex = "415";
   const metroStationPane = map.createPane("metro-stations");
   metroStationPane.style.zIndex = "465";
   const metroGroup = L.layerGroup();
-  const roadGroup = L.layerGroup();
   let transportData = null;
   let metroVisible = true;
-  let roadsVisible = false;
   let enabledLines = new Set();
   const safeText = s => String(s ?? "").replace(/[&<>"']/g,ch=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -223,24 +218,6 @@
       '<div class="popup-anchor">SECTEUR · '+safeText(station.sector)+'</div>'+
       '<div class="popup-note">Station structurante de référence. Emplacement exact, accès, tracé souterrain et horaires non définis en 2112.</div>';
   };
-  function renderRoads() {
-    roadGroup.clearLayers();
-    if (!transportData || !roadsVisible) {
-      map.removeLayer(roadGroup);
-      return;
-    }
-    for (const corridor of transportData.roadCorridors) {
-      L.polyline(corridor.points,{
-        pane:"road-corridors",color:"#d4b68b",weight:3,
-        opacity:.8,dashArray:"8 9",lineCap:"round"
-      }).bindPopup('<div class="popup-eyebrow">CORRIDOR ROUTIER · PROPOSITION</div>'+
-        '<h3 class="popup-title">'+safeText(corridor.name)+'</h3>'+
-        '<div class="popup-desc">'+safeText(corridor.description)+'</div>'+
-        '<div class="popup-note">Axe géographique schématique. Ce trait ne suit pas une route réelle et ne constitue pas un itinéraire de navigation.</div>')
-        .addTo(roadGroup);
-    }
-    roadGroup.addTo(map);
-  }
   function renderMetro() {
     metroGroup.clearLayers();
     if (!transportData || !metroVisible) {
@@ -289,15 +266,11 @@
   }
   function refreshMetroControls() {
     transportToggle.disabled = !transportData;
-    roadToggle.disabled = !transportData;
     stationJump.disabled = !transportData;
     metroFocus.disabled = !transportData;
     transportToggle.setAttribute("aria-pressed",String(metroVisible));
     transportToggle.textContent = metroVisible
       ? "▤ MASQUER LE MÉTRO EXPRESS" : "▤ AFFICHER LE MÉTRO EXPRESS";
-    roadToggle.setAttribute("aria-pressed",String(roadsVisible));
-    roadToggle.textContent = roadsVisible
-      ? "≋ MASQUER LES AXES ROUTIERS" : "≋ AFFICHER LES AXES ROUTIERS";
     metroPanel.hidden = !metroVisible || !transportData;
     if (!transportData) return;
     metroLines.replaceChildren();
@@ -320,17 +293,12 @@
     }
     metroSummary.textContent = transportData.stations.length+
       " stations · 13 correspondances · "+enabledLines.size+"/4 lignes";
-    transportStatus.textContent = "4 EXPRESS / 4 AXES";
+    transportStatus.textContent = "4 LIGNES EXPRESS";
   }
   transportToggle.addEventListener("click",() => {
     metroVisible = !metroVisible;
     refreshMetroControls();
     renderMetro();
-  });
-  roadToggle.addEventListener("click",() => {
-    roadsVisible = !roadsVisible;
-    refreshMetroControls();
-    renderRoads();
   });
   metroFocus.addEventListener("click",() => {
     if (!transportData) return;
@@ -361,13 +329,12 @@
     }
   });
   map.on("zoomend",renderMetro);
-  fetch("./data/reseau-transport-v13.json?v=13",{cache:"no-cache"})
+  fetch("./data/reseau-transport-v13.json?v=131",{cache:"no-cache"})
     .then(r=>{if(!r.ok)throw new Error("Réseau HTTP "+r.status);return r.json();})
     .then(data=>{
       if (!data || !Array.isArray(data.stations) ||
           data.stations.length!==24 || !Array.isArray(data.lines) ||
-          data.lines.length!==4 || !Array.isArray(data.roadCorridors) ||
-          data.roadCorridors.length!==4)
+          data.lines.length!==4)
         throw new Error("Réseau express incomplet");
       const stationIds = new Set(data.stations.map(s=>s.id));
       const allUsed = new Set(data.lines.flatMap(line=>line.stops));
@@ -382,10 +349,7 @@
           /^X[1-4]$/.test(line.id) && /^#[0-9A-Fa-f]{6}$/.test(line.color) &&
           Array.isArray(line.stops) && line.stops.length>=7 &&
           line.stops.every(id=>stationIds.has(id))) &&
-        data.lines.find(line=>line.id==="X4")?.stops.at(-1)==="saint-ouen" &&
-        data.roadCorridors.every(road=>Array.isArray(road.points) &&
-          road.points.length>=2 && road.points.every(p=>p.length===2 &&
-            p.every(Number.isFinite)));
+        data.lines.find(line=>line.id==="X4")?.stops.at(-1)==="saint-ouen";
       if (!valid) throw new Error("Topologie des lignes invalide");
       transportData = data;
       enabledLines = new Set(data.lines.map(line=>line.id));
@@ -402,8 +366,7 @@
         stationJump.appendChild(option);
       }
       refreshMetroControls();
-      renderRoads();
-      renderMetro();
+        renderMetro();
     })
     .catch(error=>{
       console.warn("Réseau de transport indisponible",error);
@@ -411,7 +374,6 @@
       metroSummary.textContent = "Le réseau ne peut pas être chargé.";
       metroPanel.hidden = true;
       transportToggle.disabled = true;
-      roadToggle.disabled = true;
     });
 
   /* V1.2 — 92 lieux publics : repères, services, corporations,
