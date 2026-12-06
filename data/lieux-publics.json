@@ -88,5 +88,111 @@
     "lat": 48.8313,
     "lng": 2.3553,
     "description": "Hôpital public majeur associé au secteur de la place d’Italie."
+  },
+  {
+    "id": "louvre",
+    "name": "Le Louvre",
+    "category": "repere",
+    "zone": "A",
+    "lat": 48.8606,
+    "lng": 2.3376,
+    "precision": "historique",
+    "description": "En 2112, le Louvre est fortement transformé tout en conservant son prestige et son identité reconnaissable. Son emplacement historique est maintenu."
+  },
+  {
+    "id": "opera-garnier",
+    "name": "Opéra Garnier",
+    "category": "repere",
+    "zone": "C",
+    "lat": 48.872,
+    "lng": 2.3316,
+    "precision": "historique",
+    "description": "Monument culturel modernisé, conservant sa valeur symbolique et son implantation historique dans le nord de Paris."
+  },
+  {
+    "id": "megastructure-montparnasse",
+    "name": "Mégastructure Montparnasse",
+    "category": "repere",
+    "zone": "E",
+    "lat": 48.8421,
+    "lng": 2.3219,
+    "precision": "historique",
+    "description": "La tour historique a été remplacée ou englobée dans une mégastructure beaucoup plus vaste et plus haute, à l'emplacement de Montparnasse."
+  },
+  {
+    "id": "place-republique",
+    "name": "Place de la République",
+    "category": "repere",
+    "zone": "D",
+    "lat": 48.8674,
+    "lng": 2.363,
+    "precision": "historique",
+    "description": "Grande place parisienne conservée comme repère urbain. Le siège central de la DSU est implanté dans ce secteur."
+  },
+  {
+    "id": "commissariat-ouest",
+    "name": "Commissariat de l'Ouest",
+    "category": "institution",
+    "zone": "B",
+    "lat": 48.8738,
+    "lng": 2.2946,
+    "precision": "secteur",
+    "anchor": "Arc de Gloire",
+    "description": "Grand commissariat de la DSU associé au secteur de l'Arc de Gloire et à la sécurité du cœur des affaires. Le bâtiment exact n'est pas encore positionné."
+  },
+  {
+    "id": "commissariat-nord",
+    "name": "Commissariat du Nord",
+    "category": "institution",
+    "zone": "C",
+    "lat": 48.8809,
+    "lng": 2.3553,
+    "precision": "secteur",
+    "anchor": "Gare du Nord",
+    "description": "Grand commissariat de la DSU associé à la Gare du Nord, aux transports et aux flux logistiques. Le bâtiment exact n'est pas encore positionné."
+  },
+  {
+    "id": "commissariat-sud",
+    "name": "Commissariat du Sud",
+    "category": "institution",
+    "zone": "E",
+    "lat": 48.8313,
+    "lng": 2.3553,
+    "precision": "secteur",
+    "anchor": "Place d'Italie",
+    "description": "Grand commissariat de la DSU associé au secteur de la place d'Italie et aux activités du sud technologique. Le bâtiment exact n'est pas encore positionné."
+  },
+  {
+    "id": "hopital-rives",
+    "name": "Hôpital des Rives",
+    "category": "sante",
+    "zone": "A",
+    "lat": 48.8578,
+    "lng": 2.3427,
+    "precision": "secteur",
+    "anchor": "Centre, berges de Seine",
+    "description": "Hôpital public majeur, ancré dans le centre près de la Seine, assurant notamment urgences générales et chirurgie. La position du bâtiment reste à définir."
+  },
+  {
+    "id": "hopital-nord",
+    "name": "Hôpital du Nord",
+    "category": "sante",
+    "zone": "C",
+    "lat": 48.8817,
+    "lng": 2.3561,
+    "precision": "secteur",
+    "anchor": "Gare du Nord",
+    "description": "Hôpital public majeur du secteur de la Gare du Nord, notamment dédié aux urgences, à la traumatologie et aux accidents industriels, sans exclusivité de soins."
+  },
+  {
+    "id": "la-fosse",
+    "name": "La Fosse — Complexe pénitentiaire du Nord-Est",
+    "category": "institution",
+    "zone": "F",
+    "lat": 48.983,
+    "lng": 2.442,
+    "precision": "secteur",
+    "anchor": "Bordure F/G, secteur de Gonesse",
+    "description": "Principale prison de la métropole, vaste mégastructure carcérale connue sous le surnom de « La Fosse ». Repère de secteur en bordure de F, près de Gonesse ; aucune adresse exacte n'est fixée."
   }
 ]
