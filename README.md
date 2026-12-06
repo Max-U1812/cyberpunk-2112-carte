@@ -4,7 +4,8 @@ Prototype public V0.1 de la carte interactive du JDR original **Cyberpunk 2112**
 
 ## État actuel
 
-- Carte géographique contemporaine de référence, teintée sombre (ce **n'est pas** encore le fond cartographique définitif de Paris en 2112).
+- Carte géographique contemporaine de référence, teintée sombre et à contraste renforcé (ce **n'est pas** encore le fond cartographique définitif de Paris en 2112).
+- Surcouche hydrographique lumineuse issue du jeu de données public **Plan de voirie - Voies d’eau** de la Ville de Paris (ODbL), chargée depuis leur API. Si l’API ne répond pas, la carte reste utilisable, sans la surcouche.
 - Interface futuriste responsive, navigation, zoom, recherche et filtres de catégories.
 - Dix points publics/repères canoniques localisés à titre **indicatif** près de leurs ancrages historiques : monuments, sites DSU et hôpitaux.
 - **Aucun secret MJ**, adresse fictive définitive ou emplacement de repaire de gang n'est inclus.
@@ -29,6 +30,8 @@ La publication dépend de l'activation effective de GitHub Pages par le proprié
 ## Données cartographiques
 
 Fond technique basé sur les tuiles OpenStreetMap et la bibliothèque Leaflet. Les fonds de carte portent l'attribution OpenStreetMap dans l'interface. Respecter les [conditions d'utilisation des tuiles](https://operations.osmfoundation.org/policies/tiles/) et la [licence des données](https://www.openstreetmap.org/copyright).
+
+Source hydrographique : [Ville de Paris — Plan de voirie / Voies d’eau](https://opendata.paris.fr/explore/dataset/plan-de-voirie-voies-deau/) (Open Database License ODbL).
 
 Aucun service de cartes payant requis. Le fond actuel utilise Internet pour charger les tuiles et Leaflet via CDN. Il sera remplacé ou adapté au fil de la construction de Paris 2112.
 
