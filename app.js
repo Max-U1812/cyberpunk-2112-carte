@@ -123,6 +123,87 @@
   });
   refreshZoneToggle();
 
+  /* V0.7 — contour extérieur PROPOSÉ, en attente d'arbitrage du MJ.
+     Aucun masquage ni limite de navigation avant validation explicite de M. */
+  const perimeterToggle = document.getElementById("toggle-perimeter");
+  const perimeterExplainer = document.getElementById("perimeter-explainer");
+  const perimeterPane = map.createPane("perimeter-preview");
+  perimeterPane.style.zIndex = "395";
+  perimeterPane.style.pointerEvents = "none";
+  const perimeterGroup = L.layerGroup();
+  let perimeterReady = false;
+  let perimeterLoading = false;
+  let perimeterVisible = false;
+  let perimeterBounds = null;
+  let perimeterError = false;
+  function refreshPerimeterToggle() {
+    perimeterToggle.disabled = perimeterLoading;
+    perimeterToggle.setAttribute("aria-pressed", String(perimeterVisible));
+    perimeterToggle.textContent = perimeterLoading ? "◇ CHARGEMENT..." :
+      perimeterVisible ? "◇ MASQUER LE PÉRIMÈTRE" :
+      perimeterError ? "⚠ RÉESSAYER LE PÉRIMÈTRE" : "◇ VOIR PÉRIMÈTRE PROPOSÉ";
+    perimeterExplainer.hidden = !perimeterVisible;
+  }
+  perimeterToggle.addEventListener("click", () => {
+    if (perimeterLoading) return;
+    if (perimeterVisible) {
+      map.removeLayer(perimeterGroup);
+      perimeterVisible = false;
+      refreshPerimeterToggle();
+      return;
+    }
+    perimeterVisible = true;
+    if (perimeterReady) {
+      perimeterGroup.addTo(map);
+      if (perimeterBounds) map.fitBounds(perimeterBounds, {padding:[28,28]});
+      refreshPerimeterToggle();
+      return;
+    }
+    perimeterLoading = true;
+    perimeterError = false;
+    refreshPerimeterToggle();
+    fetch("./data/perimetre-proposition-v07.geojson?v=07", {cache:"no-cache"})
+      .then(response => {if (!response.ok) throw new Error("Périmètre HTTP " + response.status); return response.json();})
+      .then(data => {
+        if (data.type !== "FeatureCollection" || !Array.isArray(data.features)) throw new Error("Données de périmètre invalides");
+        const polygon = data.features.find(f => f.geometry?.type === "Polygon");
+        const points = data.features.filter(f => f.geometry?.type === "Point");
+        if (!polygon || polygon.geometry.coordinates[0]?.length < 8 || points.length !== 4)
+          throw new Error("Périmètre incomplet");
+        const poly = L.geoJSON(polygon, {
+          pane:"perimeter-preview", interactive:false,
+          style:{color:"#f5bf7d",weight:3.2,opacity:.94,dashArray:"10 7",
+                 fillColor:"#b18b5c",fillOpacity:.045,lineCap:"round",lineJoin:"round"}
+        }).addTo(perimeterGroup);
+        perimeterBounds = poly.getBounds();
+        for (const point of points) {
+          const [lng, lat] = point.geometry.coordinates;
+          const name = String(point.properties?.name || "Repère");
+          const dot = L.circleMarker([lat,lng], {
+            pane:"perimeter-preview",radius:5,interactive:false,keyboard:false,
+            color:"#fff0d6",weight:2,fillColor:"#d79b53",fillOpacity:1
+          }).addTo(perimeterGroup);
+          dot.bindTooltip(name, {
+            permanent:true,direction:"top",opacity:.95,offset:[0,-4],
+            className:"perimeter-anchor-tooltip"
+          });
+        }
+        perimeterReady = true;
+        if (perimeterVisible) perimeterGroup.addTo(map);
+        map.fitBounds(perimeterBounds, {padding:[28,28]});
+      })
+      .catch(error => {
+        console.warn("Aperçu de périmètre indisponible", error);
+        perimeterVisible = false;
+        perimeterError = true;
+      })
+      .finally(() => {
+        perimeterLoading = false;
+        refreshPerimeterToggle();
+      });
+  });
+  refreshPerimeterToggle();
+
   let allPlaces = [];
   let activeFilter = "all";
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
