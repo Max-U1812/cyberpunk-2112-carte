@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.5 — quinze quartiers descriptifs A–G** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.6 — fiches publiques enrichies des 92 lieux** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -23,6 +23,31 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 **Sept raccordeurs canoniques :** Diego Salazar (A), Élio Varenne (B), Kwame Mensah (C), Ethan Brooks (C), Samira El Mansouri (D), Lin Yuxi (E), Irena Vuković (F).
 
 **Directions corporatives :** Wexler (A, Les Halles), Komtek (B, Arc de Gloire), Axiome (B, Concorde), Bluewake (C, Bassin de la Villette), Kantara (D, Bercy), Takahira (E, Bibliothèque François-Mitterrand), Synvolt (E, Montparnasse). Ce sont des **sièges parisiens, pas nécessairement mondiaux**.
+
+## V1.6 — Fiches de lieux enrichies
+
+**Objectif :** rendre les 92 lieux déjà référencés immédiatement utiles aux joueurs, **sans déplacer un point, changer une enseigne ou inventer de stocks, prix de boutique ou règles d'accès**.
+
+### Contenu des fiches
+
+- **92 profils indépendants** dans `data/fiches-lieux-v16.json`, chacun rattaché à un identifiant public existant. Les **54 commerces** utilisent leur spécialité et leur gamme validées ; les **7 raccordeurs** présentent leurs prestations propres ; les **4 hôpitaux** leurs dominantes de soins ; les **10 institutions**, **7 directions corporatives** et **10 repères historiques** leur rôle déjà documenté.
+- Clic sur une épingle ou un lieu du répertoire : **nom, zone, secteur, spécialité, description, services/activités**, gamme lorsqu'elle est connue, puis notes de contexte et prudences sur la géolocalisation.
+- La **recherche** trouve désormais également les spécialités et activités des fiches (exemple : « Double Croûte » retrouve CROÛTE), sans modifier les catégories et filtres existants.
+- Pour les **3 armureries, 7 raccordeurs et 5 enseignes de véhicules/garages**, un lien ciblé ouvre le **catalogue correspondant du Marché du Terminal** dans Notion : armes/grenades, cyber-implants, ou véhicules. **Ce lien est purement consultatif : aucune réservation, disponibilité locale, acquisition ni accès à un grade n'en découle.** Le partage des pages Notion détermine si la consultation est possible.
+- Le popup possède un **défilement interne** et une largeur bornée pour éviter de cacher toute la carte sur les petits écrans.
+- **Chargement indépendant et non bloquant** : si `fiches-lieux-v16.json` n'est pas accessible, les 92 lieux et leurs anciennes descriptions restent disponibles.
+
+### Garanties de cohérence
+
+- Activités et gammes des marques tirées des décisions validées dans **Paris 2112 — enseignes commerciales et identités visuelles** ; compétences des raccordeurs tirées du **casting final validé** ; profils publics DSU, CMS, hôpitaux et La Fosse tirés des références Notion canoniques.
+- Le **Marché** du Terminal est un catalogue de consultation et non un inventaire physique commun à toutes les succursales ; la rareté des armes, l'autorisation du MJ, les grades et les contacts restent déterminants.
+- Pas de nouveaux établissements, emplois, secrets MJ, offres inventées, tarifs, heures d'ouverture, capacité de stock ou règles juridiques imposées.
+- Les **15 quartiers**, **7 zones**, **4 lignes express et 24 stations**, ainsi que l'intégralité des **92 lieux**, ne changent pas.
+- La géométrie des quartiers et des points demeure schématique : V1.6 n'entérine aucun numéro de rue ou seuil administratif.
+
+**Vérifications automatisées :** 92 profils pour 92 identifiants distincts ; vérification des catégories et champs ; syntaxe JavaScript et CSS ; correspondance HTML/JavaScript ; recherche par spécialité ; armurerie, raccordeur, hôpital, siège corpo et monument ; filtres et réinitialisation ; maintien des quartiers et transports ; test de chargement dégradé (fiches indisponibles, carte de base toujours fonctionnelle).
+
+**Limite :** les tests sont réalisés sur code et moteur simulé. Le rendu visuel en navigateur et les droits d'accès des joueurs aux pages Notion liées nécessitent un contrôle utilisateur. L'interface ne sait pas si un compte a accès à un catalogue privé.
 
 ## Localisation, statut et précision
 
@@ -166,6 +191,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - `app.js` : carte Leaflet, filtres, regroupements, recherche, contours et marqueurs.
 - `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations et 13 correspondances, **sans corridors routiers**.
 - `data/quartiers-pilotes-v15.geojson` : **15 contours de quartiers non administratifs A–G**, leurs fiches publiques et leurs centres de navigation (nom historique du fichier conservé).
+- `data/fiches-lieux-v16.json` : **92 profils publics de services et de spécialités**, chargés séparément de la géographie et du répertoire.
 - `data/lieux-publics.json` : 20 lieux publics, dont les monuments, institutions déjà référencées et hôpitaux.
 - `data/implantations-v12.json` : **72 implantations supplémentaires** : 54 boutiques, 7 raccordeurs, 4 institutions et 7 directions corporatives.
 - `data/zones-paris-provisoires.geojson` : arrondissements contemporains simplifiés, zones A–E.
@@ -174,7 +200,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics.json`) est remplacé par le fichier unifié `data/implantations-v12.json`. Les sept noms/zones sont intégralement conservés.
 
-## Vérifications de la V1.2 à la V1.5
+## Vérifications de la V1.2 à la V1.6
 
 **Contrôles de données réalisés :**
 - 20 + 72 = **92 lieux**, 92 identifiants distincts.
@@ -210,6 +236,6 @@ Si une ancienne version apparaît sur Mac après publication GitHub Pages : **�
 
 1. **Clôturer V1.4** : contrôle visuel par M sur Mac et, si possible, sur mobile ; corriger uniquement les éventuelles anomalies restantes.
 2. **Clôturer V1.5** : vérifier visuellement les 15 quartiers en zones A–G sur ordinateur et mobile ; ajuster les formes uniquement si nécessaire, sans déplacer les implantations ni transformer les frontières schématiques en canon.
-3. **V1.6 — Fiches de lieux enrichies** : informations de service utiles pour les joueurs, sans secrets de scénario.
+3. **Clôturer V1.6** : valider sur le site les fiches publiques enrichies et vérifier qu'un joueur autorisé peut ouvrir le Marché du Terminal depuis les liens intégrés.
 4. **V1.7 — Terminal 2112** : accès à la carte depuis Notion, si l'intégration est confortable.
 5. **V1.8 et suivantes** : métro local, tests de jeu et identité cartographique 2112 renforcée ; conserver le découplage strict entre carte publique et données privées MJ.
