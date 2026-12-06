@@ -164,3 +164,43 @@
   .location{min-height:48px;padding:8px 7px}
   .zoom-hint{min-height:25px}
 }
+
+/* V1.3 — métro express indépendant et axes routiers schématiques. */
+.transport-controls{display:flex;flex-direction:column;gap:7px;flex:none;padding:11px 10px 10px;background:#0a1a28f2;border:1px solid #346075;border-radius:4px;box-shadow:0 6px 24px #0006}
+.transport-heading{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:10px;font-weight:850;letter-spacing:.08em;color:#a6e2eb}
+.transport-heading span:last-child{font-size:8px;letter-spacing:0;color:#7eacbf;white-space:nowrap}
+.transport-toggle{min-height:36px;width:100%;border:1px solid #385b6f;background:#152838;color:#b8d5e0;border-radius:3px;padding:8px;font-size:10px;font-weight:850;letter-spacing:.045em;text-align:center;line-height:1.35}
+.transport-toggle:hover,.metro-focus:hover{background:#1b3d4c;border-color:#6296a7}
+.transport-toggle[aria-pressed="true"]{background:#204b5a;border-color:#76cfdf;color:#d4ffff}
+.transport-toggle.road-toggle[aria-pressed="true"]{background:#493c2d;border-color:#d4b68b;color:#ffe8c7}
+.transport-toggle:disabled,.metro-focus:disabled,.metro-panel select:disabled{opacity:.55;cursor:not-allowed}
+.metro-panel[hidden]{display:none!important}
+.metro-panel{display:flex;flex-direction:column;gap:8px;padding:7px 0}
+.metro-summary{font-size:10px;color:#a9c5d3;line-height:1.4;text-align:center}
+.metro-lines{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.metro-line-choice{border:1px solid #304658;border-left:4px solid var(--metro-color);background:#0b1825;color:#829ba9;min-height:38px;border-radius:3px;padding:6px 5px;text-align:left;font-size:10px;line-height:1.25;font-weight:750;opacity:.72}
+.metro-line-choice.selected{color:#e5f6fd;background:#162a3b;opacity:1;border-top-color:#547588;border-right-color:#547588;border-bottom-color:#547588}
+.metro-line-choice:hover{border-top-color:#73b7cb;border-right-color:#73b7cb;border-bottom-color:#73b7cb;opacity:1}
+.metro-panel select{width:100%;min-width:0;min-height:33px;padding:7px 8px;color:#e3f2f7;background:#101f2d;border:1px solid #3b5b6b;border-radius:3px;font-size:10px}
+.metro-panel option{background:#0d1d2c;color:#e3f2f7}
+.metro-focus{background:#122637;color:#b8dce2;border:1px solid #345365;border-radius:3px;min-height:31px;font-size:10px;font-weight:800;letter-spacing:.06em}
+.transport-disclaimer{margin:0;padding:7px 1px 0;border-top:1px dashed #345568;color:#88a7b5;font-size:9px;line-height:1.5}
+.metro-line-choice:focus-visible,.transport-toggle:focus-visible,.metro-focus:focus-visible,.metro-panel select:focus-visible{outline:2px solid #7ae2ec;outline-offset:2px}
+.metro-station-tooltip{border:1px solid #61889d!important;background:#102633e8!important;color:#e1f4f8!important;font-size:11px!important;font-weight:750!important;box-shadow:0 4px 12px #0009!important}
+.metro-popup-lines{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0;color:#a8beca;font-size:10px}
+.metro-popup-line{display:inline-flex;align-items:center;justify-content:center;border:1px solid;border-radius:3px;font-weight:900;padding:3px 6px}
+.map-layer-controls .transport-controls{pointer-events:auto}
+@media(max-width:850px){
+  .transport-controls{padding:9px 8px}
+  .metro-line-choice{font-size:9px}
+}
+@media(max-width:650px){
+  .transport-controls{padding:7px;gap:5px}
+  .transport-heading{font-size:9px}
+  .transport-heading span:last-child{font-size:7px}
+  .transport-toggle{min-height:30px;font-size:9px;padding:5px}
+  .metro-panel{gap:6px}
+  .metro-line-choice{min-height:33px;font-size:9px;padding:5px 3px}
+  .metro-summary{font-size:9px}
+  .transport-disclaimer{font-size:8px}
+}
