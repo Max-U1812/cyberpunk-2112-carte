@@ -1,75 +1,70 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V0.7** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V0.8** du jeu de rôle original *Cyberpunk 2112*.
 
-## Fonctionnalités disponibles
+## Carte actuelle
 
-- Interface futuriste responsive, navigation et zoom avec Leaflet.
-- Recherche, filtres « Repères », « Institutions » et « Santé ».
-- Dix points de démonstration publics et cliquables (positions indicatives).
-- Fond cartographique sombre basé sur la géographie actuelle d'OpenStreetMap.
-- **Couche facultative « Zones A–E »** : colorisation légère, lettre d'identification, légende et bouton pour masquer. **Désactivée par défaut** pour préserver la lisibilité.
-- **Périmètre métropolitain — proposition V0.7** : un second bouton affiche/masque un contour irrégulier d'environ 24 à 28 km de portée à partir des Halles, avec les quatre communes-repères validées (Louvres, Torcy, Montlhéry et Poissy). Le bouton recentre sur l'ensemble lorsqu'on ouvre le contour. **Ce périmètre n'a PAS été validé** et n'est affiché que sur demande ; le fond au-delà reste visible.
-- **Aucune surcouche Seine artificielle** : les expérimentations ont été retirées. Les cours d'eau restent visibles uniquement sur le fond cartographique normal.
+- Site statique et gratuit GitHub Pages + Leaflet, fond contemporain OpenStreetMap teinté anthracite.
+- **Sept macro-zones colorées A–G**, visibles au chargement, avec légende et bouton pour les masquer.
+- **Masque extérieur noir**, visible au chargement, cachant le reste de la carte. Un deuxième bouton permet de réafficher le fond extérieur pour comparaison. Les données cartographiques ne sont pas supprimées.
+- Contour général irrégulier conforme à l'enveloppe acceptée visuellement par M, avec **Louvres, Torcy, Montlhéry et Poissy** comme repères, sans transformation fictionnelle supplémentaire.
+- Dix marqueurs publics, recherche, catégories « Repères », « Institutions » et « Santé », descriptions cliquables. **Aucune surcouche Seine expérimentale**.
+- La commande « Recentrer » affiche maintenant le territoire entier.
 
-## Statut du zonage
+## Géographie — éléments validés vs proposés
 
-**A–E : délimitations expérimentales**, calées provisoirement sur les limites administratives actuelles :
+**Validé :** vocation des sept zones et enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement comme territoire de travail.
 
-| Zone | Arrondissements actuels utilisés pour la démonstration |
-| --- | --- |
-| A | 1 à 6 |
-| B | 7, 8, 16, 17 |
-| C | 9, 10, 18, 19 |
-| D | 11, 12, 20 |
-| E | 13, 14, 15 |
+**Contours A–E provisoires :** arrondissements actuels comme première approximation, **pas** nouvelles frontières administratives définitives :
 
-Ces contours ne sont **pas des frontières approuvées** du Paris de 2112. La division administrative future et les noms officiels restent à déterminer. Les zones **F** (couronne périurbaine) et **G** (marges extérieures) ont une identité narrative déjà définie, mais leur périmètre n'a pas encore été établi : elles sont donc **absentes du calque cartographique**.
+| Zone | Arrondissements contemporains approximatifs | Fonction |
+| --- | --- | --- |
+| A | 1 à 6 | Centre historique et populaire |
+| B | 7, 8, 16, 17 | Cœur des affaires |
+| C | 9, 10, 18, 19 | Nord industriel et transports |
+| D | 11, 12, 20 | Est résidentiel et culturel |
+| E | 13, 14, 15 | Sud technologique et vertical |
 
-Source des polygones d'arrondissements : [Ville de Paris — Open Data, « Arrondissements »](https://opendata.paris.fr/explore/dataset/arrondissements/) via [copie GeoJSON dans le dépôt Kaizer1er/Projet-Streamlit-Velo-Paris](https://github.com/Kaizer1er/Projet-Streamlit-Velo-Paris/blob/main/Donn%C3%A9es/arrondissements.geojson). Géométries simplifiées pour le chargement web. Respecter les conditions de réutilisation et d'attribution de la source.
+**Contours F et G à valider :**
+- **F — Couronne périurbaine :** de la limite urbaine approximative du Paris actuel jusqu'à une frontière intermédiaire irrégulière, située grossièrement à 14–17 km du centre. Le caractère périphérique/moins vertical de F est canonique ; sa frontière ne l'est pas.
+- **G — Marges extérieures :** de la limite F/G jusqu'au contour général, vers 24–28 km du centre selon la direction. G comprend friches, espaces abandonnés et **seulement des secteurs localement arides**, pas un désert continu.
+- La limite urbaine entre A–E et F est dérivée d'une silhouette géométrique des arrondissements contemporains, générée par échantillonnage à environ 70 m. La frontière F/G est construite comme **hypothèse visuelle** à partir de l'enveloppe : elle ne suit pas encore de routes ni de frontières communales. Les deux anneaux peuvent encore être corrigés librement.
 
-## Architecture future, sans surcharger la carte
+## Structure des fichiers
 
-La gestion des lieux sera progressive :
+- `index.html` : interface, boutons des calques, version et légende
+- `styles.css` : style sombre, panneaux et marqueurs
+- `app.js` : navigation, filtres, rendu A–G, masque inversé et recentrage
+- `data/lieux-publics.json` : 10 points publics (positions indicatives)
+- `data/zones-paris-provisoires.geojson` : 20 arrondissements contemporains simplifiés, répartis en A–E
+- `data/zones-fg-provisoires-v08.geojson` : polygones F/G **non canoniques**, à confirmer par M
+- `data/perimetre-proposition-v07.geojson` : enveloppe géographique de travail, acceptée visuellement par M
 
-1. **Grand zoom / vue d'ensemble :** zones, repères majeurs et institutions publiques.
-2. **Zoom intermédiaire :** raccordeurs accessibles et principaux commerces connus, après définition de leurs emplacements.
-3. **Zoom rapproché :** boutiques supplémentaires, lieux d'ambiance et établissements secondaires. Regroupement des marqueurs proches et filtres par usage.
+## Raccordeurs et commerces — étape ultérieure
 
-Le lore comporte déjà **sept raccordeurs nommés**, considérés comme des PNJ individuels, et **54 enseignes validées** dans les autres catégories du répertoire commercial. **Ne pas confondre une enseigne et un point de vente** : chaque chaîne peut avoir plusieurs établissements. Les noms et les identités sont conservés dans le Notion du projet. Aucune adresse inconnue ne sera inventée pour remplir la carte.
+Le canon compte **7 raccordeurs nommés**, distincts des enseignes, et **54 enseignes commerciales** dans 11 autres catégories. Les noms et les identités sont déjà établis dans le Notion du projet. Les points de vente ne sont pas encore localisés. Une enseigne peut avoir plusieurs établissements. **Ne pas inventer de boutiques/adresses géolocalisées sans validation**, ni publier d'informations MJ secrètes.
 
-## Tester le site
-
-Après activation de GitHub Pages sur `main` / `/(root)` :
-
-https://max-u1812.github.io/cyberpunk-2112-carte/
-
-Si le navigateur affiche une ancienne version, effectuer un rechargement complet (⌘+Maj+R sur macOS) après publication.
-
-## Fichiers
-
-- `index.html` : interface et en-tête de version
-- `styles.css` : direction artistique, design responsive et légende
-- `app.js` : carte Leaflet, recherche, filtres, fenêtres d'information et couche de zones
-- `data/lieux-publics.json` : points visibles autorisés
-- `data/zones-paris-provisoires.geojson` : 20 arrondissements simplifiés regroupés provisoirement en 5 macro-zones
-- `data/perimetre-proposition-v07.geojson` : une **hypothèse de contour global**, géométrie de travail irrégulière dessinée pour discussion et quatre repères géographiques validés. Les points intermédiaires sont construits pour visualiser une enveloppe approximative et ne correspondent pas à des frontières administratives.
+Pour éviter la surcharge : à grande échelle, n'afficher que les grandes zones et les lieux majeurs ; à l'échelle intermédiaire, afficher les raccordeurs et principaux commerces connus ; en zoom rapproché, détailler le reste par catégorie, avec regroupement des marqueurs proches.
 
 ## Sources et licences
 
-- Leaflet, bibliothèque libre et gratuite.
-- [OpenStreetMap — attribution et licence](https://www.openstreetmap.org/copyright).
-- [Politique des tuiles OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/).
-- [Ville de Paris — Open Data, Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/).
+- [Leaflet](https://leafletjs.com/) : bibliothèque libre.
+- [OpenStreetMap — attribution et licence](https://www.openstreetmap.org/copyright), fond cartographique, [conditions d'utilisation des tuiles](https://operations.osmfoundation.org/policies/tiles/).
+- [Ville de Paris — Open Data « Arrondissements »](https://opendata.paris.fr/explore/dataset/arrondissements/) (ODbL), données d'arrondissement via [copie GeoJSON](https://github.com/Kaizer1er/Projet-Streamlit-Velo-Paris/blob/main/Donn%C3%A9es/arrondissements.geojson). Géométries simplifiées/dérivées pour la webcartographie.
 
 ## Confidentialité
 
-Ce dépôt est **public**. Ne jamais y intégrer les secrets du MJ, repaires non révélés, missions secrètes, clés d'accès, données personnelles ou contenus du Notion privé. Un marqueur « caché » dans du code public n'est pas secret. La géographie et la voirie affichées sont **contemporaines**, pas le Paris canonique de 2112.
+Le dépôt GitHub est public : **aucun secret du MJ**, repaire non révélé, mission confidentielle, clé d'accès ou donnée privée ne doit y être enregistré. Les données existantes correspondent aux seuls repères déjà publics et à une géographie d'étude non scénaristique.
 
-## Suite
+## Tester
 
-1. **V0.7 :** faire examiner par M la première proposition de contour global, visible via « Voir périmètre proposé » ; ajuster avant toute canonisation.
-2. Une fois le contour total validé, séparer F et G et discuter les transitions internes, sans imposer de frontières simplistes ni forcément des anneaux concentriques.
-3. Après validation complète, masquer visuellement l'extérieur en utilisant un polygone inversé Leaflet ; vérifier les contraintes de navigation.
-4. Réserver les catégories « Raccordeurs » et « Commerces », à renseigner **uniquement avec les lieux validés et rendus publics**.
-5. Mettre progressivement à jour la carte sans publier de données confidentielles.
+https://max-u1812.github.io/cyberpunk-2112-carte/
+
+Quand une version précédente s'affiche, recharger complètement avec **⌘ + Maj + R** sur macOS après déploiement.
+
+## Prochaine validation
+
+1. Vérifier la V0.8 et la lisibilité des couleurs A–G.
+2. Ajuster et valider la séparation F/G.
+3. Ajuster les éventuelles limites A–E et le rendu des masques.
+4. Préparer progressivement les fiches/cartes des raccordeurs, commerces et services validés, avec des filtres et une gestion de l'échelle.
