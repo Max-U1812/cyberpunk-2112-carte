@@ -37,6 +37,7 @@
   function focusOnPlace(lat,lng,zoom,popupContent,maxWidth=300) {
     cancelPendingPopup();
     const open = () => {
+      map.off("moveend",open);
       pendingPopup = null;
       L.popup({maxWidth}).setLatLng([lat,lng])
         .setContent(popupContent).openOn(map);
@@ -46,7 +47,7 @@
       open();
     } else {
       pendingPopup = open;
-      map.once("moveend",open);
+      map.on("moveend",open);
       map.flyTo([lat,lng],zoom,{duration:.7});
     }
   }
