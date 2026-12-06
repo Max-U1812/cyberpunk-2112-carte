@@ -8,13 +8,13 @@
   <title>Paris 2112 | Terminal cartographique</title>
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./styles.css?v=07">
+  <link rel="stylesheet" href="./styles.css?v=08">
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">C<span>21</span></div><div><div class="eyebrow">TERMINAL 2112 // CARTOGRAPHIE URBAINE</div><h1>PARIS <span>2112</span></h1></div></div>
-      <div class="top-right"><span class="online-dot" aria-hidden="true"></span><span class="status-text">SYSTÈME EN LIGNE</span><span class="version">PROTOTYPE · V0.7</span></div>
+      <div class="top-right"><span class="online-dot" aria-hidden="true"></span><span class="status-text">SYSTÈME EN LIGNE</span><span class="version">PROTOTYPE · V0.8</span></div>
     </header>
     <div class="layout">
       <aside class="sidebar" aria-label="Contrôles cartographiques">
@@ -36,22 +36,22 @@
         <div class="map-top-left"><span class="pulse" aria-hidden="true"></span>SECTEUR MÉTROPOLITAIN / PARIS</div>
         <div class="map-top-right">FOND GÉOGRAPHIQUE <strong>2026</strong><br><span>NON CANONIQUE POUR LA VOIRIE 2112</span></div>
         <div class="map-layer-controls" aria-label="Calques de prévisualisation">
-          <button id="toggle-zones" class="zone-toggle" type="button" aria-pressed="false">◫ AFFICHER ZONES A–E</button>
-          <button id="toggle-perimeter" class="perimeter-toggle" type="button" aria-pressed="false">◇ VOIR PÉRIMÈTRE PROPOSÉ</button>
+          <button id="toggle-zones" class="zone-toggle" type="button" aria-pressed="true">◫ MASQUER LES ZONES A–G</button>
+          <button id="toggle-perimeter" class="perimeter-toggle" type="button" aria-pressed="true">◇ AFFICHER L’EXTÉRIEUR</button>
           <div id="perimeter-explainer" class="perimeter-explainer" hidden>
-            <strong>CONTOUR DE TRAVAIL · NON VALIDÉ</strong>
+            <strong>PÉRIMÈTRE GÉNÉRAL · VALIDÉ VISUELLEMENT</strong>
             <span>Repères : Louvres, Torcy, Montlhéry, Poissy.</span>
-            <span>Les limites de F et G restent à définir. Aucun masquage extérieur pour le moment.</span>
+            <span>L’intérieur comporte 7 zones colorées. La séparation F/G est provisoire. L’extérieur est masqué, sans suppression des données de fond.</span>
           </div>
           <div id="zone-legend" class="zone-legend" aria-label="Légende des zones A à E" hidden></div>
         </div>
-        <div class="map-bottom-left"><span class="coordinate-label">FRANCE · ÎLE-DE-FRANCE</span><span class="map-edition">CARTOGRAPHIE V0.7 / REPÈRES DE RÉFÉRENCE</span></div>
+        <div class="map-bottom-left"><span class="coordinate-label">FRANCE · ÎLE-DE-FRANCE</span><span class="map-edition">CARTOGRAPHIE V0.8 / TERRITOIRE A–G</span></div>
         <button id="reset-view" class="reset-button" type="button" aria-label="Recentrer la carte sur Paris">◎&nbsp; RECENTRER</button>
       </main>
     </div>
     <footer class="footer"><span>CYBERPUNK 2112 · PROJET ORIGINAL</span><span>LE TERMINAL EST EN PHASE DE CONSTRUCTION</span><span>ACCÈS PUBLIC · AUCUN SECRET MJ</span></footer>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=07"></script>
+  <script src="./app.js?v=08"></script>
 </body>
 </html>
