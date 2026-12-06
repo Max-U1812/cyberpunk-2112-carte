@@ -457,3 +457,144 @@
   .sidebar{flex:0 0 170px}
   .map-layer-controls{max-height:calc(100% - 95px)}
 }
+
+/* V1.5 — les trois quartiers pilotes sont un calque discret et indépendant.
+   Le panneau est volontairement compact et sa navigation reste repliée. */
+.quartier-controls{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  flex:none;
+  padding:10px;
+  border:1px solid #477280;
+  background:#0b202cf0;
+  border-radius:4px;
+  box-shadow:0 6px 24px #0006;
+}
+.quartier-controls-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  color:#bbf0ec;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.075em;
+}
+.quartier-controls-title span:last-child{
+  color:#94abb6;
+  font-size:8px;
+  white-space:nowrap;
+  letter-spacing:0;
+}
+.quartier-toggle{
+  min-height:33px;
+  background:#1b4650;
+  border:1px solid #51969b;
+  border-radius:3px;
+  color:#d5f8f6;
+  font-size:10px;
+  font-weight:800;
+  padding:7px;
+  cursor:pointer;
+}
+.quartier-toggle[aria-pressed="false"]{
+  background:#142733;
+  border-color:#385664;
+  color:#9eb9c4;
+}
+.quartier-toggle:hover{background:#255967}
+.quartier-toggle:disabled{opacity:.55;cursor:progress}
+.quartier-details{
+  border:1px solid #31525f;
+  border-radius:3px;
+  background:#0c1a28;
+}
+.quartier-details summary{
+  padding:8px;
+  cursor:pointer;
+  font-size:9px;
+  line-height:1.35;
+  letter-spacing:.04em;
+  font-weight:800;
+  color:#abc7d1;
+}
+.quartier-details summary:hover{color:#e4ffff;background:#132d3b}
+.quartier-details summary:focus-visible,
+.quartier-toggle:focus-visible,
+.quartier-nav-button:focus-visible{
+  outline:2px solid #7ae2ec;
+  outline-offset:2px;
+}
+.quartier-nav{
+  padding:3px 7px 0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.quartier-nav-button{
+  min-width:0;
+  min-height:29px;
+  border:1px solid #334f5e;
+  border-left:4px solid var(--quartier-color);
+  background:#112737;
+  color:#d3eaf0;
+  font-size:10px;
+  text-align:left;
+  border-radius:3px;
+  padding:5px 7px;
+  cursor:pointer;
+}
+.quartier-nav-button:hover{background:#224155}
+.quartier-details p{
+  margin:8px;
+  color:#8ca9ba;
+  font-size:9px;
+  line-height:1.45;
+}
+.quartier-loading{font-size:10px;color:#90b3bd;padding:7px 0}
+.quartier-map-icon{background:transparent!important;border:0!important}
+.quartier-map-label{
+  width:145px;
+  max-width:145px;
+  min-height:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid var(--quartier-color);
+  border-radius:3px;
+  background:#0a1b28e8;
+  color:#e7f6f7;
+  box-shadow:0 2px 10px #000a;
+  padding:4px 6px;
+  font-weight:800;
+  font-size:10px;
+  white-space:nowrap;
+  letter-spacing:.015em;
+  pointer-events:none;
+}
+.quartier-popup-field{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:10px;
+  color:#b9cdd7;
+  font-size:11px;
+  line-height:1.5;
+}
+.quartier-popup-field strong{
+  color:#86cdd5;
+  font-size:9px;
+  letter-spacing:.09em;
+}
+@media(max-width:850px){
+  .quartier-controls{padding:8px;gap:6px}
+  .quartier-controls-title{font-size:8px}
+  .quartier-toggle{font-size:9px;min-height:30px}
+}
+@media(max-width:650px){
+  .quartier-controls{padding:7px;gap:5px}
+  .quartier-details summary{padding:7px;font-size:8px}
+  .quartier-nav-button{font-size:9px}
+}
