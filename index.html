@@ -8,13 +8,13 @@
   <title>Paris 2112 | Terminal cartographique</title>
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">C<span>21</span></div><div><div class="eyebrow">TERMINAL 2112 // CARTOGRAPHIE URBAINE</div><h1>PARIS <span>2112</span></h1></div></div>
-      <div class="top-right"><span class="online-dot" aria-hidden="true"></span><span class="status-text">SYSTÈME EN LIGNE</span><span class="version">PROTOTYPE · V1.2</span></div>
+      <div class="top-right"><span class="online-dot" aria-hidden="true"></span><span class="status-text">SYSTÈME EN LIGNE</span><span class="version">PROTOTYPE · V1.3</span></div>
     </header>
     <div class="layout">
       <aside class="sidebar" aria-label="Explorer les lieux">
@@ -68,6 +68,22 @@
         <div class="map-layer-controls" aria-label="Calques de prévisualisation">
           <button id="toggle-zones" class="zone-toggle" type="button" aria-pressed="true">◫ MASQUER LES ZONES A–G</button>
           <button id="toggle-perimeter" class="perimeter-toggle" type="button" aria-pressed="true">◇ AFFICHER L’EXTÉRIEUR</button>
+          <section class="transport-controls" aria-label="Réseau de transport de Paris 2112">
+            <div class="transport-heading"><span>TRANSPORTS · V1.3</span><span id="transport-status">CHARGEMENT…</span></div>
+            <button id="toggle-metro" class="transport-toggle" type="button" aria-pressed="true" disabled>▤ MASQUER LE MÉTRO EXPRESS</button>
+            <div id="metro-panel" class="metro-panel" aria-label="Lignes de métro express">
+              <div id="metro-summary" class="metro-summary" aria-live="polite">Chargement du réseau…</div>
+              <div id="metro-lines" class="metro-lines" role="group" aria-label="Afficher ou masquer une ligne"></div>
+              <label class="sr-only" for="station-jump">Localiser une station de métro</label>
+              <select id="station-jump" aria-label="Localiser une station de métro" disabled>
+                <option value="">Localiser une station…</option>
+              </select>
+              <button id="metro-focus" class="metro-focus" type="button" disabled>◎ VOIR LE RÉSEAU</button>
+            </div>
+            <button id="toggle-roads" class="transport-toggle road-toggle" type="button" aria-pressed="false" disabled>≋ AFFICHER LES AXES ROUTIERS</button>
+            <p class="transport-disclaimer">Réseau express structurant, non exhaustif. Tracés de secteurs indicatifs : pas de tunnels, itinéraires routiers ou durées de trajet validés.</p>
+          </section>
+
           <div id="perimeter-explainer" class="perimeter-explainer" hidden>
             <strong>PÉRIMÈTRE GÉNÉRAL · VALIDÉ VISUELLEMENT</strong>
             <span>Repères : Louvres, Torcy, Montlhéry, Poissy.</span>
@@ -75,13 +91,13 @@
           </div>
           <div id="zone-legend" class="zone-legend" aria-label="Légende des zones A à G" hidden></div>
         </div>
-        <div class="map-bottom-left"><span class="coordinate-label">FRANCE · ÎLE-DE-FRANCE</span><span class="map-edition">CARTOGRAPHIE V1.2 / RÉPERTOIRE PUBLIC</span></div>
+        <div class="map-bottom-left"><span class="coordinate-label">FRANCE · ÎLE-DE-FRANCE</span><span class="map-edition">CARTOGRAPHIE V1.3 / RÉPERTOIRE PUBLIC</span></div>
         <button id="reset-view" class="reset-button" type="button" aria-label="Recentrer la carte sur Paris">◎&nbsp; RECENTRER</button>
       </main>
     </div>
     <footer class="footer"><span>CYBERPUNK 2112 · PROJET ORIGINAL</span><span>LE TERMINAL EST EN PHASE DE CONSTRUCTION</span><span>ACCÈS PUBLIC · AUCUN SECRET MJ</span></footer>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=12"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>
