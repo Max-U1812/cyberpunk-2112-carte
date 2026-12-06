@@ -32,6 +32,8 @@ Les cinq sites DSU, tous ancrés dans les secteurs validés :
 4. **Commissariat du Nord** (C, Gare du Nord) — nouveau.
 5. **Commissariat du Sud** (E, place d'Italie) — nouveau.
 
+La place de la République se trouve au carrefour des arrondissements servant actuellement de repère aux zones A, C et D. Son marqueur patrimonial reste à l'emplacement réel, tandis que le repère **indicatif** du siège DSU est volontairement situé juste à côté, **dans D**, pour rester cohérent avec le canon sans inventer d'adresse précise.
+
 La sixième institution de la catégorie n'est **pas un commissariat supplémentaire** : c'est **La Fosse — Complexe pénitentiaire du Nord-Est**, mégastructure carcérale principale située canoniquement en **bordure F/G du côté F, vers Gonesse**. Le marqueur est posé sur un repère de secteur, pas sur une adresse exacte. L'administration pénitentiaire n'est pas assimilée à la DSU.
 
 ### Santé publique (4 grands hôpitaux)
