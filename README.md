@@ -52,7 +52,7 @@ Les lieux portent désormais un indicateur de précision dans `data/lieux-public
 - `"precision":"historique"` : emplacement historique validé ; le bâtiment peut avoir changé en 2112.
 - `"precision":"secteur"` : point de repère **indicatif**, destiné à signaler le quartier/secteur approuvé, pas une adresse de bâtiment. Le champ `anchor` décrit le secteur retenu.
 
-Les fiches de lieux affichent la différence. Les marqueurs des sièges AMP (A), CMS (C), Exovie (B) et ARCHE (E) **n'ont pas été ajoutés** : leurs zones sont approuvées mais leurs bâtiments/adresses précis restent à définir. Aucun site corporatif, repaire clandestin, lieu de mission ni donnée MJ secrète n'a été publié.
+Les fiches de lieux affichent la différence. Les marqueurs des sièges AMP (A), CMS (C), Exovie (B) et ARCHE (E) **n'ont pas été ajoutés** : leurs zones sont approuvées mais leurs bâtiments/adresses précis restent à définir. Ces quatre sièges figurent plutôt dans la section **repliée par défaut « Institutions à localiser »** du répertoire latéral, avec leurs zones canoniques, sans faux marqueur. Aucun site corporatif, repaire clandestin, lieu de mission ni donnée MJ secrète n'a été publié.
 
 ## Categories et filtrage V0.9 conservés
 
