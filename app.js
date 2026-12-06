@@ -67,7 +67,7 @@
   }
   const zoneFoot = document.createElement("p");
   zoneFoot.className = "zone-legend-foot";
-  zoneFoot.textContent = "Limites 2026 indicatives · F et G à définir.";
+  zoneFoot.textContent = "Contours contemporains indicatifs · © Ville de Paris / ODbL · F et G à définir.";
   zoneLegend.appendChild(zoneFoot);
   zoneToggle.addEventListener("click", () => {
     if (zonesAreLoading) return;
