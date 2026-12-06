@@ -258,10 +258,19 @@
 
   function placePopup(place) {
     const cat = byCategory[place.category];
+    const sector = place.precision === "secteur";
+    const anchor = sector && place.anchor
+      ? '<div class="popup-anchor">REPÈRE DE SECTEUR · ' + escapeHtml(place.anchor) + '</div>' : '';
+    const note = sector
+      ? "La position du marqueur situe uniquement le secteur validé. Le bâtiment exact de 2112 n'est pas encore fixé."
+      : place.precision === "historique"
+        ? "Point placé sur l'emplacement géographique historique, conservé dans le lore de Paris 2112. L'architecture peut avoir changé."
+        : "Emplacement géographique indicatif ; aucune adresse fictive définitive n'est présumée.";
     return '<div class="popup-eyebrow">ZONE ' + escapeHtml(place.zone) + ' · ' + escapeHtml(cat.full) + '</div>' +
       '<h3 class="popup-title">' + escapeHtml(place.name) + '</h3>' +
       '<div class="popup-desc">' + escapeHtml(place.description) + '</div>' +
-      '<div class="popup-note">Emplacement indicatif dans Paris 2112, pas une adresse définitive.</div>';
+      anchor +
+      '<div class="popup-note">' + escapeHtml(note) + '</div>';
   }
 
   function markerFor(place) {
@@ -378,7 +387,8 @@
       title.textContent = place.name;
       const meta = document.createElement("span");
       meta.className = "location-meta";
-      meta.textContent = "ZONE " + place.zone + " · " + cat.full;
+      meta.textContent = "ZONE " + place.zone + " · " + cat.full +
+        (place.precision === "secteur" ? " · Repère de secteur" : "");
       content.append(title,meta);
       button.append(code,content);
       button.addEventListener("click", () => {
@@ -405,7 +415,7 @@
   search.addEventListener("input", renderPlaces);
   map.on("zoomend", () => renderMarkers(matchingPlaces()));
   updateFilters();
-  fetch("./data/lieux-publics.json?v=09", {cache:"no-cache"})
+  fetch("./data/lieux-publics.json?v=10", {cache:"no-cache"})
     .then(r => {if (!r.ok) throw new Error("HTTP " + r.status);return r.json();})
     .then(data => {
       if (!Array.isArray(data)) throw new Error("Liste de lieux invalide");
@@ -416,6 +426,7 @@
         typeof place.lat === "number" && Number.isFinite(place.lat) &&
         typeof place.lng === "number" && Number.isFinite(place.lng) &&
         place.lat >= -90 && place.lat <= 90 && place.lng >= -180 && place.lng <= 180 &&
+        (place.precision == null || ["secteur","historique"].includes(place.precision)) &&
         Boolean(byCategory[place.category])
       );
       updateFilters();
