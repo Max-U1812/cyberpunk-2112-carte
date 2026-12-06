@@ -324,12 +324,12 @@
         '<h3 class="popup-title">Lieux à proximité</h3>' +
         '<div class="cluster-popup-names">' + names.map(escapeHtml).join('<span class="cluster-sep"> · </span>') + '</div>' +
         '<div class="popup-note">Sélectionne un lieu dans le répertoire ou rapproche la carte pour les distinguer.</div>';
-      cluster.bindPopup(popupText,{maxWidth:280});
       cluster.on("click", () => {
         if (map.getZoom() < 16) {
           map.flyTo([group.lat,group.lng],Math.min(16,map.getZoom()+2),{duration:.55});
         } else {
-          cluster.openPopup();
+          L.popup({maxWidth:280}).setLatLng([group.lat,group.lng])
+            .setContent(popupText).openOn(map);
         }
       });
     }
