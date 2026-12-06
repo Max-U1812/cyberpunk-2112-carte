@@ -65,8 +65,8 @@
     "category": "institution",
     "zone": "D",
     "lat": 48.8674,
-    "lng": 2.363,
-    "description": "Siège principal de la Direction de Sûreté Urbaine, situé dans le secteur de République.",
+    "lng": 2.366,
+    "description": "Siège principal de la Direction de Sûreté Urbaine, implanté en zone D aux abords de République. Le marqueur désigne le secteur, pas l'emplacement exact du bâtiment.",
     "precision": "secteur",
     "anchor": "République"
   },
@@ -137,11 +137,11 @@
     "id": "place-republique",
     "name": "Place de la République",
     "category": "repere",
-    "zone": "D",
+    "zone": "A",
     "lat": 48.8674,
     "lng": 2.363,
     "precision": "historique",
-    "description": "Grande place parisienne conservée comme repère urbain. Le siège central de la DSU est implanté dans ce secteur."
+    "description": "Place parisienne conservée à son emplacement historique, au carrefour des zones de travail A, C et D. Le siège DSU est établi côté D dans ses environs."
   },
   {
     "id": "commissariat-ouest",
