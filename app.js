@@ -21,6 +21,30 @@
     crossOrigin:true
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
+  /* Ville de Paris — Open Data Commons ODbL: voies d'eau contemporaines (référence, pas canon 2112).
+     Chargement progressif : la carte et les points restent utilisables si la source est indisponible. */
+  const waterPane = map.createPane("hydrography");
+  waterPane.style.zIndex = "410";
+  waterPane.style.pointerEvents = "none";
+  const waterSource = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-voies-deau/exports/geojson";
+  fetch(waterSource)
+    .then(response => { if (!response.ok) throw new Error("Open data HTTP " + response.status); return response.json(); })
+    .then(geojson => {
+      if (!geojson || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features)) throw new Error("GeoJSON inattendu");
+      L.geoJSON(geojson, {
+        pane: "hydrography", interactive: false,
+        style: () => ({ color: "#5fd7eb", weight: 1.3, opacity: .66, fillColor: "#176c89", fillOpacity: .78 })
+      }).addTo(map);
+      const hydroStatus = document.getElementById("hydro-status");
+      if (hydroStatus) hydroStatus.textContent = "RÉSEAU FLUVIAL · DONNÉES PARIS";
+    })
+    .catch(error => {
+      /* Le service public peut être temporairement indisponible. */
+      console.warn("Hydrographie : couche non chargée", error);
+      const hydroStatus = document.getElementById("hydro-status");
+      if (hydroStatus) hydroStatus.textContent = "RÉSEAU FLUVIAL · INDISPONIBLE";
+    });
+
   let allPlaces = [];
   let activeFilter = "all";
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
