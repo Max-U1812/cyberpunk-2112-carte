@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V0.6** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V0.7** du jeu de rôle original *Cyberpunk 2112*.
 
 ## Fonctionnalités disponibles
 
@@ -9,6 +9,7 @@
 - Dix points de démonstration publics et cliquables (positions indicatives).
 - Fond cartographique sombre basé sur la géographie actuelle d'OpenStreetMap.
 - **Couche facultative « Zones A–E »** : colorisation légère, lettre d'identification, légende et bouton pour masquer. **Désactivée par défaut** pour préserver la lisibilité.
+- **Périmètre métropolitain — proposition V0.7** : un second bouton affiche/masque un contour irrégulier d'environ 24 à 28 km de portée à partir des Halles, avec les quatre communes-repères validées (Louvres, Torcy, Montlhéry et Poissy). Le bouton recentre sur l'ensemble lorsqu'on ouvre le contour. **Ce périmètre n'a PAS été validé** et n'est affiché que sur demande ; le fond au-delà reste visible.
 - **Aucune surcouche Seine artificielle** : les expérimentations ont été retirées. Les cours d'eau restent visibles uniquement sur le fond cartographique normal.
 
 ## Statut du zonage
@@ -52,6 +53,7 @@ Si le navigateur affiche une ancienne version, effectuer un rechargement complet
 - `app.js` : carte Leaflet, recherche, filtres, fenêtres d'information et couche de zones
 - `data/lieux-publics.json` : points visibles autorisés
 - `data/zones-paris-provisoires.geojson` : 20 arrondissements simplifiés regroupés provisoirement en 5 macro-zones
+- `data/perimetre-proposition-v07.geojson` : une **hypothèse de contour global**, géométrie de travail irrégulière dessinée pour discussion et quatre repères géographiques validés. Les points intermédiaires sont construits pour visualiser une enveloppe approximative et ne correspondent pas à des frontières administratives.
 
 ## Sources et licences
 
@@ -66,7 +68,8 @@ Ce dépôt est **public**. Ne jamais y intégrer les secrets du MJ, repaires non
 
 ## Suite
 
-1. Vérifier la V0.6 et valider ou corriger les proportions de zones A–E.
-2. Définir les bornes ou la logique de représentation des couronnes F et G.
-3. Réserver les catégories « Raccordeurs » et « Commerces », à renseigner **uniquement avec les lieux validés et rendus publics**.
-4. Mettre progressivement à jour la carte sans publier de données confidentielles.
+1. **V0.7 :** faire examiner par M la première proposition de contour global, visible via « Voir périmètre proposé » ; ajuster avant toute canonisation.
+2. Une fois le contour total validé, séparer F et G et discuter les transitions internes, sans imposer de frontières simplistes ni forcément des anneaux concentriques.
+3. Après validation complète, masquer visuellement l'extérieur en utilisant un polygone inversé Leaflet ; vérifier les contraintes de navigation.
+4. Réserver les catégories « Raccordeurs » et « Commerces », à renseigner **uniquement avec les lieux validés et rendus publics**.
+5. Mettre progressivement à jour la carte sans publier de données confidentielles.
