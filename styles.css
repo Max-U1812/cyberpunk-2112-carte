@@ -598,3 +598,45 @@
   .quartier-details summary{padding:7px;font-size:8px}
   .quartier-nav-button{font-size:9px}
 }
+
+/* V1.5 — quinze quartiers : navigation par zone, défilement borné, sans
+   transformer le panneau droit en liste verticale interminable. */
+.quartier-nav{
+  max-height:196px;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#426f7d transparent;
+}
+.quartier-nav-zone{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:#102431f8;
+  color:var(--quartier-zone-color,#a0c8d6);
+  border-left:3px solid var(--quartier-zone-color,#79cad9);
+  font-size:9px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:.03em;
+  padding:7px 6px 6px;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+.quartier-nav-button{
+  flex:0 0 auto;
+  padding:7px 8px;
+  line-height:1.3;
+}
+.quartier-details[open]{
+  min-height:0;
+}
+.quartier-controls{
+  min-width:0;
+}
+@media(max-width:650px){
+  .quartier-nav{max-height:150px}
+  .quartier-nav-zone{font-size:8px;padding:5px 5px}
+  .quartier-nav-button{min-height:30px}
+}
