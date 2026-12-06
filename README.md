@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.2** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.3** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -46,6 +46,33 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - Lorsque toutes les catégories sont affichées, les détails secondaires apparaissent progressivement au zoom ; un filtre actif permet de voir immédiatement ses lieux, même en vue d'ensemble.
 - Le bouton **Effacer** remet les sélections et la recherche à zéro.
 
+## Réseau de transport — V1.3
+
+**M a validé quatre axes express structurants**, soit **24 stations de secteur uniques et 13 stations de correspondance**. Il ne s'agit **pas** de tout le métro de 2112 : le lore définit un réseau extrêmement étendu, bien plus dense qu'aujourd'hui, dont les dessertes locales restent à développer.
+
+| Ligne | Identité | Couleur | Stations principales |
+| --- | --- | --- | --- |
+| **X1** | La Transversale · Ouest / Est | Cyan `#11A6BE` | Courbevoie → Arc de Gloire → Saint-Lazare → Opéra → Châtelet–Les Halles → République → Bastille → Nation → Vincennes |
+| **X2** | La Méridienne · Nord / Sud | Ambre `#E7A338` | Saint-Ouen → Montmartre (Lamarck-Caulaincourt) → Gare du Nord → Châtelet–Les Halles → Saint-Michel → Montparnasse → Place d'Italie → Ivry |
+| **X3** | L'Artère · Nord-Est / Sud-Est | Vert `#63B78D` | Aubervilliers → Bassin de la Villette → Gare de l'Est → République → Bastille → Gare de Lyon → Bercy → Bibliothèque François-Mitterrand → Ivry |
+| **X4** | La Ceinture · Boucle | Mauve `#B17DDF` | Saint-Ouen → Gare du Nord → Bassin de la Villette → Ménilmontant → Nation → Bercy → Bibliothèque François-Mitterrand → Place d'Italie → Montparnasse → Trocadéro → Arc de Gloire → **retour à Saint-Ouen** |
+
+**Correspondances (13) :** Arc de Gloire, Châtelet–Les Halles, République, Bastille, Nation, Saint-Ouen, Gare du Nord, Montparnasse, Place d'Italie, Ivry-sur-Seine, Bassin de la Villette, Bercy et Bibliothèque François-Mitterrand.
+
+**Quatre corridors routiers schématiques** : ouest (Courbevoie), nord (Aubervilliers / secteur de Gonesse), est (Vincennes), sud (Ivry). Ils ne sont **pas des itinéraires routiers détaillés** et aucune durée de déplacement n'est indiquée.
+
+### Commandes de la carte
+
+- Le **métro express est visible par défaut**, mais un bouton dédié permet de le masquer entièrement.
+- Chaque **ligne X1–X4** dispose d'une commande pour l'afficher ou la masquer individuellement ; les correspondances s'adaptent aux lignes visibles.
+- Les voies colorées restent visibles en vue générale ; **les symboles des stations apparaissent à partir du zoom 11** pour éviter la saturation.
+- Un menu « **Localiser une station…** » donne accès aux 24 points et à leurs fiches : zone, secteur, lignes desservies, correspondances.
+- « **Voir le réseau** » recadre la carte sur les lignes actuellement sélectionnées.
+- Les **axes routiers** possèdent un calque séparé, masqué par défaut.
+- Les **92 lieux du répertoire** restent distincts des 24 pôles de transport et ne sont ni remplacés ni artificiellement comptés une seconde fois.
+
+**Statut cartographique :** les stations sont placées au niveau de secteurs référencés sur le fond 2026. **Les segments entre les stations sont des tracés schématiques**, pas des tunnels définitifs ni des voies réelles. Ni les tarifs, ni les horaires, ni la forme des rames, ni les autres lignes locales n'ont été fixés. Le métro dominant, les autobus très minoritaires et les grandes gares modernisées restent le cadre déjà approuvé.
+
 ## Géographie — éléments actés et provisoires
 
 **Validé :** identité et ambiance générale des sept zones A–G ; enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement par M.
@@ -67,6 +94,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - `index.html` : interface, recherche, menus et légende.
 - `styles.css` : direction artistique, calques, marqueurs et affichage responsive.
 - `app.js` : carte Leaflet, filtres, regroupements, recherche, contours et marqueurs.
+- `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations, 13 correspondances et quatre corridors routiers schématiques.
 - `data/lieux-publics.json` : 20 lieux publics, dont les monuments, institutions déjà référencées et hôpitaux.
 - `data/implantations-v12.json` : **72 implantations supplémentaires** : 54 boutiques, 7 raccordeurs, 4 institutions et 7 directions corporatives.
 - `data/zones-paris-provisoires.geojson` : arrondissements contemporains simplifiés, zones A–E.
@@ -75,7 +103,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics.json`) est remplacé par le fichier unifié `data/implantations-v12.json`. Les sept noms/zones sont intégralement conservés.
 
-## Vérifications de la V1.2
+## Vérifications de la V1.2 et de la V1.3
 
 **Contrôles de données réalisés :**
 - 20 + 72 = **92 lieux**, 92 identifiants distincts.
@@ -85,6 +113,8 @@ L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics
 - Aucun point à l'extérieur de l'enveloppe cartographique générale.
 - Contrôles de syntaxe JavaScript, correspondance des identifiants entre le code et l'interface, absence de doublons HTML.
 - Test d'exécution simulée : **92 → 54 commerces → 3 armureries → 1 armurerie en zone B → 92 après réinitialisation**.
+
+**V1.3 — contrôles supplémentaires :** 24 stations uniques, 13 correspondances, quatre lignes dont X4 bouclée, quatre corridors ; appartenance de chaque station à sa zone A–F, aucun point hors du périmètre ; correspondance des identifiants DOM ; syntaxe JavaScript ; simulation d'exécution des boutons de calques, du sélecteur de stations, de la recherche et du répertoire 92/92, sans erreur JavaScript ni chargement manquant.
 
 **Limite de ces tests :** ils ne valident pas visuellement le rendu réel dans un navigateur ni l'exactitude d'une entrée de bâtiment fictive. Les emplacements correspondent aux secteurs de travail et peuvent être affinés après retour de M.
 
@@ -107,8 +137,8 @@ Si une ancienne version apparaît sur Mac après publication GitHub Pages : **�
 
 ## Prochaines étapes possibles
 
-1. Vérifier visuellement les 92 lieux, les regroupements et l'interface sur ordinateur puis mobile.
+1. Vérifier visuellement les 92 lieux et les quatre lignes express, ainsi que l'interface sur ordinateur puis mobile.
 2. Ajuster seulement les marqueurs dont le secteur ne correspond pas à l'intention de M.
-3. Développer une couche transport lorsque le réseau et les stations de 2112 seront cadrés.
+3. Étendre progressivement le réseau local de métro et tester la lisibilité des correspondances à différents niveaux de zoom.
 4. Ajouter d'autres succursales seulement si elles rendent les parcours des joueurs plus utiles ; ne pas saturer la carte.
 5. Conserver la séparation entre répertoire public du Terminal 2112 et informations MJ.
