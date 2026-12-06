@@ -1,23 +1,47 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V0.8** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V0.9** du jeu de rôle original *Cyberpunk 2112*.
 
-## Carte actuelle
+## Carte et territoire
 
-- Site statique et gratuit GitHub Pages + Leaflet, fond contemporain OpenStreetMap teinté anthracite.
-- **Sept macro-zones colorées A–G**, visibles au chargement, avec légende et bouton pour les masquer.
-- **Masque extérieur noir**, visible au chargement, cachant le reste de la carte. Un deuxième bouton permet de réafficher le fond extérieur pour comparaison. Les données cartographiques ne sont pas supprimées.
-- Contour général irrégulier conforme à l'enveloppe acceptée visuellement par M, avec **Louvres, Torcy, Montlhéry et Poissy** comme repères, sans transformation fictionnelle supplémentaire.
-- Dix marqueurs publics, recherche, catégories « Repères », « Institutions » et « Santé », descriptions cliquables. **Aucune surcouche Seine expérimentale**.
-- La commande « Recentrer » affiche maintenant le territoire entier.
+- Carte Leaflet sur GitHub Pages, fond sombre OpenStreetMap ; utilisation gratuite.
+- Sept grandes zones **A à G**, colorées et visibles par défaut.
+- Contour extérieur accepté visuellement, avec fond de carte situé en dehors **masqué** par défaut (masque réversible).
+- **Les frontières F/G restent provisoires** : elles ne sont pas encore des limites géographiques canoniques.
+- Le bouton « Recentrer » recadre le territoire entier.
+- Les repères et lieux déjà publics conservent leurs descriptions.
+
+## Nouveautés V0.9 — calques de lieux
+
+- **Registre de catégories extensible :** repères, institutions, santé, raccordeurs, commerces et transports. L'ajout futur d'un lieu avec l'une de ces catégories active automatiquement son filtre.
+- **Filtres combinables :** « Tous » pour voir tous les lieux disponibles ; sélectionner une catégorie pour l'isoler, puis d'autres pour les ajouter à la sélection. Aucun lieu fictif n'a été ajouté pour remplir une catégorie vide.
+- **Catégories en attente :** raccordeurs, commerces et transports apparaissent dans la rubrique « Calques à venir » jusqu'à l'ajout d'un lieu public et géolocalisé.
+- **Symboles dédiés :** repère ◆, institution ⌂, santé ✚, raccordeur ⚙, commerce ▣, transport ▤.
+- **Regroupement automatique :** des lieux trop proches à l'écran sont remplacés par un marqueur numéroté. Cliquer sur ce regroupement rapproche la vue, ou présente la liste des noms à zoom maximum.
+- **Détail progressif avec le zoom :** grandes icônes de repères dès la vue générale ; établissements et catégories secondaires au zoom rapproché. Les lieux restent accessibles dans le répertoire latéral, même quand leurs marqueurs ne sont pas encore affichés au zoom courant. Cliquer un lieu dans le répertoire rapproche la carte et ouvre sa fiche.
+- **Recherche textuelle :** les résultats de recherche sont toujours rendus visibles sur la carte, même lorsqu'ils appartiennent à une catégorie normalement réservée au zoom rapproché.
+
+### Données publiques actuelles
+
+**10 lieux au total :** 6 repères, 2 institutions et 2 établissements de santé. Aucun emplacement de raccordeur, commerce, transport supplémentaire ou lieu de mission n'a été inventé.
+
+La catégorie d'un lieu est déclarée dans `data/lieux-publics.json` par la propriété `category`. Les valeurs reconnues sont :
+`repere`, `institution`, `sante`, `raccordeur`, `commerce`, `transport`.
+
+### Règle de publication des futurs lieux
+
+- Les **7 raccordeurs** sont des PNJ individuels dont les noms et zones ont déjà été validés ; leurs **adresses précises ne le sont pas**.
+- Les **54 enseignes commerciales** validées représentent des marques et non un total de 54 magasins. Une enseigne peut avoir plusieurs établissements.
+- Ajouter uniquement les points **connus des joueurs**, après validation de la localisation et du libellé public.
+- Ne pas inclure les secrets du MJ, repaires clandestins non révélés, missions secrètes ou autres informations non publiques dans ce dépôt public, même en données prétendument « cachées ».
 
 ## Géographie — éléments validés vs proposés
 
-**Validé :** vocation des sept zones et enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement comme territoire de travail.
+**Validé :** identité des sept zones et enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement comme territoire de travail.
 
-**Contours A–E provisoires :** arrondissements actuels comme première approximation, **pas** nouvelles frontières administratives définitives :
+**Contours A–E provisoires :** arrondissements contemporains approximatifs, non des frontières administratives définitives :
 
-| Zone | Arrondissements contemporains approximatifs | Fonction |
+| Zone | Arrondissements actuels repères | Fonction |
 | --- | --- | --- |
 | A | 1 à 6 | Centre historique et populaire |
 | B | 7, 8, 16, 17 | Cœur des affaires |
@@ -26,25 +50,19 @@
 | E | 13, 14, 15 | Sud technologique et vertical |
 
 **Contours F et G à valider :**
-- **F — Couronne périurbaine :** de la limite urbaine approximative du Paris actuel jusqu'à une frontière intermédiaire irrégulière, située grossièrement à 14–17 km du centre. Le caractère périphérique/moins vertical de F est canonique ; sa frontière ne l'est pas.
-- **G — Marges extérieures :** de la limite F/G jusqu'au contour général, vers 24–28 km du centre selon la direction. G comprend friches, espaces abandonnés et **seulement des secteurs localement arides**, pas un désert continu.
-- La limite urbaine entre A–E et F est dérivée d'une silhouette géométrique des arrondissements contemporains, générée par échantillonnage à environ 70 m. La frontière F/G est construite comme **hypothèse visuelle** à partir de l'enveloppe : elle ne suit pas encore de routes ni de frontières communales. Les deux anneaux peuvent encore être corrigés librement.
+- **F — Couronne périurbaine :** de la limite urbaine approximative du Paris actuel jusqu'à une frontière intermédiaire irrégulière, grossièrement à 14–17 km du centre.
+- **G — Marges extérieures :** de la limite F/G jusqu'au contour général, vers 24–28 km du centre selon la direction.
+- La frontière F/G est **un tracé de présentation construit pour la V0.8**. Elle ne suit pas encore de routes ni de limites communales. La carte ne doit pas faire croire que la séparation est canonique.
 
 ## Structure des fichiers
 
-- `index.html` : interface, boutons des calques, version et légende
-- `styles.css` : style sombre, panneaux et marqueurs
-- `app.js` : navigation, filtres, rendu A–G, masque inversé et recentrage
-- `data/lieux-publics.json` : 10 points publics (positions indicatives)
-- `data/zones-paris-provisoires.geojson` : 20 arrondissements contemporains simplifiés, répartis en A–E
-- `data/zones-fg-provisoires-v08.geojson` : polygones F/G **non canoniques**, à confirmer par M
-- `data/perimetre-proposition-v07.geojson` : enveloppe géographique de travail, acceptée visuellement par M
-
-## Raccordeurs et commerces — étape ultérieure
-
-Le canon compte **7 raccordeurs nommés**, distincts des enseignes, et **54 enseignes commerciales** dans 11 autres catégories. Les noms et les identités sont déjà établis dans le Notion du projet. Les points de vente ne sont pas encore localisés. Une enseigne peut avoir plusieurs établissements. **Ne pas inventer de boutiques/adresses géolocalisées sans validation**, ni publier d'informations MJ secrètes.
-
-Pour éviter la surcharge : à grande échelle, n'afficher que les grandes zones et les lieux majeurs ; à l'échelle intermédiaire, afficher les raccordeurs et principaux commerces connus ; en zoom rapproché, détailler le reste par catégorie, avec regroupement des marqueurs proches.
+- `index.html` : interface, calques, version et légende.
+- `styles.css` : direction artistique, design responsive, marqueurs et regroupements.
+- `app.js` : Leaflet, catégories, filtres combinables, regroupements, recherche, masque extérieur et calques de zones.
+- `data/lieux-publics.json` : 10 points publics (positions indicatives).
+- `data/zones-paris-provisoires.geojson` : 20 arrondissements contemporains simplifiés, répartis en A–E.
+- `data/zones-fg-provisoires-v08.geojson` : polygones F/G **non canoniques**, à confirmer par M.
+- `data/perimetre-proposition-v07.geojson` : enveloppe géographique de travail, acceptée visuellement par M.
 
 ## Sources et licences
 
@@ -52,19 +70,16 @@ Pour éviter la surcharge : à grande échelle, n'afficher que les grandes zones
 - [OpenStreetMap — attribution et licence](https://www.openstreetmap.org/copyright), fond cartographique, [conditions d'utilisation des tuiles](https://operations.osmfoundation.org/policies/tiles/).
 - [Ville de Paris — Open Data « Arrondissements »](https://opendata.paris.fr/explore/dataset/arrondissements/) (ODbL), données d'arrondissement via [copie GeoJSON](https://github.com/Kaizer1er/Projet-Streamlit-Velo-Paris/blob/main/Donn%C3%A9es/arrondissements.geojson). Géométries simplifiées/dérivées pour la webcartographie.
 
-## Confidentialité
-
-Le dépôt GitHub est public : **aucun secret du MJ**, repaire non révélé, mission confidentielle, clé d'accès ou donnée privée ne doit y être enregistré. Les données existantes correspondent aux seuls repères déjà publics et à une géographie d'étude non scénaristique.
-
 ## Tester
 
 https://max-u1812.github.io/cyberpunk-2112-carte/
 
-Quand une version précédente s'affiche, recharger complètement avec **⌘ + Maj + R** sur macOS après déploiement.
+Si une ancienne version apparaît, recharge complètement avec **⌘ + Maj + R** sur macOS après déploiement.
 
-## Prochaine validation
+## Prochaines étapes
 
-1. Vérifier la V0.8 et la lisibilité des couleurs A–G.
-2. Ajuster et valider la séparation F/G.
-3. Ajuster les éventuelles limites A–E et le rendu des masques.
-4. Préparer progressivement les fiches/cartes des raccordeurs, commerces et services validés, avec des filtres et une gestion de l'échelle.
+1. Vérifier la lisibilité et les interactions des filtres, symboles et regroupements de la V0.9.
+2. Choisir et localiser progressivement les prochains lieux institutionnels déjà prévus dans le canon.
+3. Définir les adresses des 7 raccordeurs avant de les publier.
+4. Placer les établissements commerciaux sans confondre une enseigne et un point de vente.
+5. Conserver la séparation entre contenu public du Terminal 2112 et informations MJ.
