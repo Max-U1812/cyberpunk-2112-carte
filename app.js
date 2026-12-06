@@ -108,6 +108,64 @@
   perimeterToggle.disabled = true;
   syncLayers();
 
+  /* V1.1 — navigation par zones pour les 7 raccordeurs.
+     Pas de coordonnées d'atelier inventées : aucune épingle sur la carte. */
+  const raccordeurDirectory = document.getElementById("raccordeur-directory");
+  const raccordeurFeedback = document.getElementById("raccordeur-feedback");
+  fetch("./data/raccordeurs-publics.json?v=11", {cache:"no-cache"})
+    .then(response => {
+      if (!response.ok) throw new Error("Raccordeurs HTTP " + response.status);
+      return response.json();
+    })
+    .then(people => {
+      if (!Array.isArray(people) || people.length !== 7 ||
+          new Set(people.map(person => person.id)).size !== 7 ||
+          people.some(person =>
+            !person || typeof person.name !== "string" ||
+            typeof person.id !== "string" ||
+            person.precision !== "zone" ||
+            !zoneInfo.some(zone => zone.id === person.zone) ||
+            person.lat !== undefined || person.lng !== undefined
+          )) throw new Error("Répertoire des raccordeurs invalide");
+      raccordeurDirectory.replaceChildren();
+      for (const person of people) {
+        const zone = zoneInfo.find(zone => zone.id === person.zone);
+        const row = document.createElement("div");
+        row.className = "raccordeur-entry";
+        const identity = document.createElement("div");
+        identity.className = "raccordeur-identity";
+        const name = document.createElement("span");
+        name.className = "raccordeur-name";
+        name.textContent = person.name;
+        const sector = document.createElement("span");
+        sector.className = "raccordeur-zone";
+        sector.textContent = "ZONE " + zone.id + " · Atelier à localiser";
+        identity.append(name, sector);
+        const focus = document.createElement("button");
+        focus.type = "button";
+        focus.className = "raccordeur-focus";
+        focus.textContent = "Voir zone " + zone.id;
+        focus.setAttribute("aria-label",
+          "Afficher la zone " + zone.id + " ; atelier de " + person.name + " non localisé");
+        focus.addEventListener("click", () => {
+          zonesVisible = true;
+          syncLayers();
+          map.closePopup();
+          map.flyTo(zone.center, zone.id === "F" || zone.id === "G" ? 10 : 12,
+            {duration:0.65});
+          raccordeurFeedback.textContent = person.name + " : zone " + zone.id +
+            " affichée. La position exacte de l'atelier n'est pas encore connue.";
+          raccordeurFeedback.hidden = false;
+        });
+        row.append(identity, focus);
+        raccordeurDirectory.appendChild(row);
+      }
+    })
+    .catch(error => {
+      console.warn("Répertoire raccordeurs indisponible",error);
+      raccordeurDirectory.textContent = "Le répertoire des raccordeurs est indisponible.";
+    });
+
   const fetchGeo = async path => {
     const response = await fetch(path, {cache:"no-cache"});
     if (!response.ok) throw new Error("Géographie HTTP " + response.status + " — " + path);
