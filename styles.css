@@ -7,3 +7,17 @@
 
 /* Lisibilité du fond : réseau routier légèrement relevé sans sacrifier l'ambiance sombre. */
 .leaflet-overlay-pane .leaflet-interactive{vector-effect:non-scaling-stroke}
+
+/* V0.6 — prévisualisation facultative des macro-zones A–E, non canonique. */
+.zone-toggle{position:absolute;z-index:530;top:104px;right:22px;pointer-events:auto;background:#102633e8;border:1px solid #477787;border-radius:3px;color:#c1e9ed;font-size:10px;font-weight:800;letter-spacing:.11em;padding:11px 15px;box-shadow:0 6px 20px #0005}
+.zone-toggle:hover{background:#1b3d4c}
+.zone-toggle[aria-pressed="true"]{background:#21444d;border-color:#65c7d0}
+.zone-legend[hidden]{display:none!important}
+.zone-legend{position:absolute;z-index:525;top:155px;right:22px;width:244px;pointer-events:none;background:#0a1823ef;border:1px solid #385768;padding:13px 15px;border-radius:3px;box-shadow:0 7px 30px #0008;backdrop-filter:blur(8px)}
+.zone-legend-title{font-size:10px;font-weight:800;letter-spacing:.12em;color:#a6e2e8;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid #24445a}
+.zone-legend-row{display:flex;align-items:center;gap:8px;font-size:10px;color:#d4e5e9;margin:6px 0;line-height:1.35}
+.zone-legend-dot{height:9px;width:9px;min-width:9px;border-radius:2px;box-shadow:0 0 8px #fff2}
+.zone-legend-foot{margin:10px 0 0;border-top:1px solid #28465c;padding-top:9px;font-size:9px;color:#a1bbca;line-height:1.45}
+.zone-letter{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#10222bdc;border:1px solid var(--zone-ink);color:var(--zone-ink);font-weight:850;font-size:17px;box-shadow:0 2px 14px #0008}
+@media(max-width:850px){.zone-toggle{right:13px;top:96px;font-size:9px;padding:9px}.zone-legend{right:13px;top:138px;width:215px}}
+@media(max-width:650px){.zone-toggle{top:52px;right:10px;padding:8px;font-size:9px}.zone-legend{top:90px;right:10px;width:205px;padding:10px}.zone-legend-row{font-size:9px}.zone-legend-title{font-size:9px}}
