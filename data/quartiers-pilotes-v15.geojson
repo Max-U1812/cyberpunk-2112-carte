@@ -1,0 +1,194 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "version": "1.5-pilote-A",
+    "status": "proposition de contours visuels — validés comme secteurs pilotes, non comme frontières officielles",
+    "count": 3,
+    "scope": "trois cœurs de quartier pilotes dans la zone A; le reste des zones n'est pas découpé",
+    "privacy": "lieux et repères publics uniquement",
+    "source": "ancrages des lieux publics déjà présents sur la carte de Paris 2112",
+    "note": "Polygones schématiques de travail, non fondés sur des limites administratives ni des itinéraires routiers exacts."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "q-a-halles-basses",
+        "name": "Les Halles Basses",
+        "zone": "A",
+        "color": "#58CDD6",
+        "summary": "Cœur commercial dense où les anciennes voies se glissent sous les volumes reconstruits des Halles.",
+        "architecture": "Passages couverts, anciens îlots réutilisés, commerces en pied de mégastructures et logements superposés.",
+        "ambiance": "Flux continus, enseignes, livreurs, travailleurs et habitants de tous revenus.",
+        "landmarks": [
+          "Les Halles",
+          "Wexler — Direction parisienne",
+          "Diego Salazar"
+        ],
+        "center": [
+          48.8626,
+          2.3444
+        ],
+        "status": "prototype cartographique de quartier à valider visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.3388,
+              48.8615
+            ],
+            [
+              2.3415,
+              48.8654
+            ],
+            [
+              2.3472,
+              48.8655
+            ],
+            [
+              2.3513,
+              48.8624
+            ],
+            [
+              2.3507,
+              48.8609
+            ],
+            [
+              2.3445,
+              48.8595
+            ],
+            [
+              2.3404,
+              48.8603
+            ],
+            [
+              2.3388,
+              48.8615
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "q-a-rives-civiques",
+        "name": "Rives Civiques",
+        "zone": "A",
+        "color": "#93BEDD",
+        "summary": "Un secteur où les institutions métropolitaines côtoient Notre-Dame, les quais et la vie ordinaire.",
+        "architecture": "Patrimoine maintenu, ensembles administratifs reconstruits et rues plus modestes à quelques pas.",
+        "ambiance": "Rencontres de quartier, employés publics, visiteurs et passages constants près de la Seine.",
+        "landmarks": [
+          "AMP — Autorité Métropolitaine de Paris",
+          "Notre-Dame"
+        ],
+        "center": [
+          48.8553,
+          2.3521
+        ],
+        "status": "prototype cartographique de quartier à valider visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.3461,
+              48.8565
+            ],
+            [
+              2.351,
+              48.8585
+            ],
+            [
+              2.3567,
+              48.8585
+            ],
+            [
+              2.36,
+              48.8551
+            ],
+            [
+              2.3555,
+              48.851
+            ],
+            [
+              2.349,
+              48.8517
+            ],
+            [
+              2.346,
+              48.8534
+            ],
+            [
+              2.3461,
+              48.8565
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "q-a-passages-saint-michel",
+        "name": "Passages Saint-Michel",
+        "zone": "A",
+        "color": "#C8B0DE",
+        "summary": "Un tissu de petites rues animées, de commerces et de logements, au sud du centre historique.",
+        "architecture": "Trames urbaines anciennes, interventions techniques discrètes, niveaux d'habitation et petits locaux commerciaux.",
+        "ambiance": "Voies piétonnes animées, restauration de proximité, habitants et étudiants.",
+        "landmarks": [
+          "CANDELA",
+          "Saint-Michel"
+        ],
+        "center": [
+          48.8523,
+          2.3404
+        ],
+        "status": "prototype cartographique de quartier à valider visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.334,
+              48.853
+            ],
+            [
+              2.34,
+              48.855
+            ],
+            [
+              2.345,
+              48.8547
+            ],
+            [
+              2.3455,
+              48.851
+            ],
+            [
+              2.342,
+              48.8495
+            ],
+            [
+              2.336,
+              48.8505
+            ],
+            [
+              2.334,
+              48.853
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
