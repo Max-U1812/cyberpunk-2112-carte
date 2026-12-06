@@ -7,3 +7,7 @@
 
 /* Lisibilité du fond : réseau routier légèrement relevé sans sacrifier l'ambiance sombre. */
 .leaflet-overlay-pane .leaflet-interactive{vector-effect:non-scaling-stroke}
+
+/* V0.3 — état de la Seine visible même lorsque le panneau latéral n'est pas à l'écran. */
+.hydro-chip{display:inline-flex;align-items:center;margin-left:12px;padding:4px 7px;border:1px solid #328a9a;border-radius:2px;color:#90f0f3;background:#12323a;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+@media(max-width:650px){.hydro-chip{margin-left:4px;padding:4px;font-size:8px}.map-top-left{font-size:8px}}
