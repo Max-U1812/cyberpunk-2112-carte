@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.0** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.1** du jeu de rôle original *Cyberpunk 2112*.
 
 ## Carte générale
 
@@ -11,6 +11,24 @@
 - Bouton « Recentrer » sur l'ensemble du territoire.
 - Registre de lieux, recherche, calques combinables, regroupement des marqueurs proches et affichage adapté au zoom.
 - **Aucune surcouche Seine expérimentale** (seulement les cours d'eau du fond OSM).
+
+## V1.1 — registre public des raccordeurs, sans fausses adresses
+
+Sept raccordeurs canoniques sont maintenant visibles dans le panneau latéral **« Raccordeurs · zones connues »**, replié par défaut pour préserver la lisibilité :
+
+| Personnage | Zone | Localisation de l'atelier |
+| --- | --- | --- |
+| Diego Salazar | A | À définir |
+| Élio Varenne | B | À définir |
+| Kwame Mensah | C | À définir |
+| Ethan Brooks | C | À définir |
+| Samira El Mansouri | D | À définir |
+| Lin Yuxi | E | À définir |
+| Irena Vuković | F | À définir |
+
+Un bouton **« Voir zone »** recentre la carte sur la zone canonique correspondante, en rétablissant l'affichage des zones si nécessaire. **Ce centrage indique une zone générale et jamais la position du raccordeur**. Aucun marqueur n'est ajouté avant validation d'une implantation précise.
+
+Les sept entrées sont dans `data/raccordeurs-publics.json` et portent explicitement `"precision":"zone"` ; elles n'ont **pas de coordonnées**. Le calque « Raccordeurs » reste classé parmi les « Calques à venir », puisqu'aucun point géolocalisé n'existe encore. Les boutiques ne sont pas ajoutées sans implantation canoniquement définie.
 
 ## V1.0 — nouveaux lieux publics et institutions
 
@@ -88,6 +106,7 @@ Catégories reconnues : `repere`, `institution`, `sante`, `raccordeur`, `commerc
 - `styles.css` : direction artistique, design responsive, marqueurs et regroupements.
 - `app.js` : Leaflet, catégories, filtres combinables, regroupements, recherche, masque extérieur et géographie.
 - `data/lieux-publics.json` : 20 points publics avec type de précision.
+- `data/raccordeurs-publics.json` : 7 raccordeurs publics connus par zone, sans coordonnées d'atelier.
 - `data/zones-paris-provisoires.geojson` : 20 arrondissements contemporains simplifiés, répartis en A–E.
 - `data/zones-fg-provisoires-v08.geojson` : polygones F/G **non canoniques**, à confirmer par M.
 - `data/perimetre-proposition-v07.geojson` : enveloppe géographique de travail, acceptée visuellement par M.
@@ -113,6 +132,6 @@ Si une ancienne version apparaît, recharge complètement avec **⌘ + Maj + R**
 
 1. Vérifier la lisibilité des 20 lieux, du regroupement et des fiches de précision.
 2. Choisir les implantations précises publiques des sièges AMP, CMS, Exovie et ARCHE ou différer ces quatre marqueurs.
-3. Définir les adresses des 7 raccordeurs avant de les publier (les noms et zones sont déjà validés).
+3. Définir les adresses des 7 raccordeurs avant de publier leurs épingles (leurs noms et zones sont accessibles dans le répertoire V1.1).
 4. Placer les établissements commerciaux sans confondre une enseigne et un point de vente.
 5. Préserver la séparation entre contenu public du Terminal 2112 et informations MJ.
