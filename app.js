@@ -613,6 +613,7 @@
   const clearFilters = document.getElementById("clear-filters");
   const zoomHint = document.getElementById("zoom-hint");
   let allPlaces = [];
+  let profilesById = new Map();
   let activeCategories = null; // null = toutes les catégories.
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -626,6 +627,22 @@
   const placeType = place => place.category === "commerce"
     ? commerceTypes[place.subcategory] || byCategory.commerce.full
     : byCategory[place.category].full;
+  /* Les catalogues sont consultatifs : le marché du Terminal n'est pas
+     un stock de boutique, une caisse ou un système de réservation. */
+  const marketCatalogs = {
+    armes:{
+      url:"https://app.notion.com/p/42cc2ea8ec288189bfe8fdbe9b47cc8e",
+      label:"Armes et grenades"
+    },
+    implants:{
+      url:"https://app.notion.com/p/42cc2ea8ec28817d9d65f6c349f2d891",
+      label:"Cyber-implants"
+    },
+    vehicules:{
+      url:"https://app.notion.com/p/42cc2ea8ec2881d1b207ce1bc8a8a072",
+      label:"Véhicules"
+    }
+  };
   const matchingPlaces = () => {
     const query = searchValue();
     const zone = zoneFilter.value;
@@ -636,7 +653,9 @@
       (!shop || (place.category === "commerce" && place.subcategory === shop)) &&
       (!query || normalize([
         place.name,place.anchor,place.zone,place.description,
-        byCategory[place.category].full,placeType(place)
+        byCategory[place.category].full,placeType(place),
+        profilesById.get(place.id)?.specialty,
+        ...(profilesById.get(place.id)?.services || [])
       ].join(" ")).includes(query))
     );
   };
@@ -676,18 +695,43 @@
   }
 
   function placePopup(place) {
+    const profile = profilesById.get(place.id);
     const sector = place.precision === "secteur";
     const note = sector
-      ? "Repère géographique : l'entrée exacte du bâtiment en 2112 n'est pas fixée."
-      : "Site historique de référence, architecture susceptible d'avoir évolué en 2112.";
-    return '<div class="popup-eyebrow">ZONE '+escapeHtml(place.zone)+
+      ? "Repère de secteur : l'entrée exacte du bâtiment en 2112 n'est pas fixée."
+      : "Site historique de référence ; son architecture peut avoir évolué en 2112.";
+    const services = profile?.services?.length
+      ? '<div class="place-services"><strong>SUR PLACE / ACTIVITÉS</strong>'+
+          '<ul>'+profile.services.map(service=>
+            '<li>'+escapeHtml(service)+'</li>').join("")+'</ul></div>'
+      : "";
+    const range = profile?.range
+      ? '<div class="place-range">GAMME · '+escapeHtml(profile.range)+'</div>'
+      : "";
+    const catalog=profile?.catalog && marketCatalogs[profile.catalog];
+    const catalogLink=catalog
+      ? '<a class="place-catalog" href="'+catalog.url+
+          '" target="_blank" rel="noopener noreferrer">CONSULTER · '+
+          escapeHtml(catalog.label)+' ↗</a>'+
+          '<div class="place-catalog-note">Catalogue du Terminal : informations de référence, pas stock local ni achat automatique. Accès selon le partage Notion.</div>'
+      : "";
+    return '<div class="place-popup">'+
+      '<div class="popup-eyebrow">ZONE '+escapeHtml(place.zone)+
       ' · '+escapeHtml(placeType(place))+'</div>'+
       '<h3 class="popup-title">'+escapeHtml(place.name)+'</h3>'+
       (place.anchor
-        ? '<div class="popup-anchor">LOCALISATION · '+escapeHtml(place.anchor)+'</div>'
+        ? '<div class="popup-anchor">SECTEUR · '+escapeHtml(place.anchor)+'</div>'
         : '')+
+      (profile
+        ? '<div class="place-specialty">'+escapeHtml(profile.specialty)+'</div>'
+        : "")+
       '<div class="popup-desc">'+escapeHtml(place.description)+'</div>'+
-      '<div class="popup-note">'+escapeHtml(note)+'</div>';
+      range+services+
+      (profile?.note
+        ? '<div class="place-advice">'+escapeHtml(profile.note)+'</div>'
+        : "")+
+      catalogLink+
+      '<div class="popup-note">'+escapeHtml(note)+'</div></div>';
   }
 
   function markerFor(place) {
@@ -699,7 +743,7 @@
         html:'<div class="pin '+cat.id+'"><span aria-hidden="true">'+cat.icon+'</span></div>',
         iconSize:[28,28],iconAnchor:[14,30],popupAnchor:[0,-22]
       })
-    }).bindPopup(placePopup(place),{maxWidth:300});
+    }).bindPopup(placePopup(place),{maxWidth:365});
   }
 
   /* Agrégation adaptative des points proches et détail progressif au zoom. */
@@ -820,7 +864,7 @@
       button.append(code,content);
       button.addEventListener("click",() => {
         const zoom = Math.max(map.getZoom(),cat.minZoom,15);
-        focusOnPlace(place.lat,place.lng,zoom,placePopup(place),300);
+        focusOnPlace(place.lat,place.lng,zoom,placePopup(place),365);
       });
       list.appendChild(button);
     }
@@ -908,5 +952,32 @@
     counter.textContent = "—";
     zoomHint.textContent = "Données indisponibles.";
   });
+  /* Enrichissement indépendant de la géographie et des 92 lieux :
+     si ce fichier secondaire manque, la carte de base reste utilisable. */
+  fetchPlaces("./data/fiches-lieux-v16.json?v=16")
+    .then(data => {
+      if (!data || !Array.isArray(data.profiles) || data.profiles.length!==92)
+        throw new Error("Fiches V1.6 incomplètes");
+      const next=new Map();
+      for (const profile of data.profiles) {
+        if (!profile || typeof profile.id!=="string" ||
+            next.has(profile.id) ||
+            typeof profile.specialty!=="string" || !profile.specialty ||
+            !Array.isArray(profile.services) || !profile.services.length ||
+            !profile.services.every(s=>typeof s==="string" && s.length>0) ||
+            (profile.range!=null && typeof profile.range!=="string") ||
+            (profile.note!=null && typeof profile.note!=="string") ||
+            (profile.catalog!=null && !marketCatalogs[profile.catalog]))
+          throw new Error("Fiche publique invalide ou dupliquée");
+        next.set(profile.id,profile);
+      }
+      if (allPlaces.length && (allPlaces.some(p=>!next.has(p.id)) ||
+          next.size!==allPlaces.length))
+        throw new Error("Fiches et lieux incohérents");
+      profilesById=next;
+      if (allPlaces.length) renderPlaces();
+    })
+    .catch(error=>console.warn("Fiches de lieux enrichies indisponibles",error));
+
   window.addEventListener("resize",()=>map.invalidateSize());
 })();
