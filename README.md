@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.5 — prototype de quartiers (zone A)** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.5 — quinze quartiers descriptifs A–G** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -105,39 +105,43 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 3. Depuis le répertoire : choisir un lieu, puis un autre immédiatement ; seul le dernier doit ouvrir une fiche. Tester également une station et « Recentrer ».
 4. Si possible, vérifier la carte sur téléphone : bouton Recentrer, sélecteur de stations, filtres et défilement dans chaque panneau.
 
-## V1.5 — Trois quartiers pilotes en zone A
+## V1.5 — Les quinze quartiers de Paris 2112
 
-**Décision de M :** organisation de travail de 15 secteurs pilotes A–G acceptée. Avant de dessiner tous les quartiers, **trois périmètres tests** sont intégrés dans la zone A pour permettre une validation visuelle. **Les 12 autres secteurs ne sont pas encore dessinés.**
+**Validation de M :** les descriptions des 15 quartiers sont approuvées pour les sept zones. Les 3 périmètres pilotes de la zone A ont été conservés **sans aucune modification** ; les 12 autres quartiers ont été ajoutés dans une seule mise à jour. Toutes les limites restent **des périmètres schématiques de travail**, non administratifs, susceptibles d'être ajustés après examen visuel.
 
-| Quartier pilote | Secteur et caractéristiques | Repères existants conservés |
-| --- | --- | --- |
-| **Les Halles Basses** | Hypercentre commerçant dense, passages et logements superposés | Les Halles, direction Wexler, Diego Salazar, commerces et commissariat des Halles |
-| **Rives Civiques** | Institutions et quais, contraste entre Notre-Dame préservée et bâtiments administratifs reconstruits | Siège AMP, Notre-Dame |
-| **Passages Saint-Michel** | Petites rues commerçantes, logements, vie de quartier au sud du centre | CANDELA ; pôle Saint-Michel voisin |
+| Zone | Quartiers inclus | Nombre |
+| --- | --- | ---: |
+| **A** · Centre historique et populaire | Les Halles Basses ; Rives Civiques ; Passages Saint-Michel | 3 |
+| **B** · Cœur des affaires | Axe de Gloire ; Haussmann-Concorde | 2 |
+| **C** · Nord industriel et transports | Nœud Magenta ; Villette Technique ; Montmartre Haute | 3 |
+| **D** · Est résidentiel et culturel | Bastille-Charonne ; Belleville-Ménilmontant ; Bercy-Nation | 3 |
+| **E** · Sud technologique et vertical | Montparnasse Stratifiée ; Tolbiac-France | 2 |
+| **F** · Couronne périurbaine | Ateliers de Saint-Ouen | 1 |
+| **G** · Marges extérieures | Lisières de Gonesse | 1 |
+| **TOTAL** | **15 quartiers** | **15** |
 
-**Utilisation de la carte :**
+### Interactions et lisibilité
 
-- Bouton **« Masquer/Afficher les quartiers »** indépendant du réseau métro et des macro-zones A–G.
-- **Contours colorés discrets dès le zoom 11**, noms de quartiers sur la carte à partir du **zoom 13** pour éviter la saturation.
-- Les polygones sont **cliquables** ; une fiche présente une description brève, l'architecture dominante, l'ambiance et des repères publics déjà connus.
-- Le menu **« Explorer les 3 quartiers »**, **replié par défaut** dans le panneau droit, propose un accès direct à chacun. Cliquer sur un nom recadre la carte et ouvre sa fiche.
-- Les secteurs sont **des cœurs pilotes**, pas un découpage exhaustif de toute la zone A. Les espaces laissés entre eux sont intentionnels ; ils seront développés après validation.
-- **Aucune modification** des 92 lieux, du métro X1–X4, des monuments, des polygones A–G ou des périmètres F/G.
+- Bouton « **Masquer/Afficher les quartiers** » indépendant des calques de zones A–G et des quatre lignes de métro X1–X4.
+- **Contours colorés et cliquables dès le zoom 11** ; étiquettes de noms à partir du **zoom 13**, avec prévention des chevauchements : une étiquette peut être omise si elle masquerait une autre, mais son quartier reste accessible.
+- **Menu « Explorer les 15 quartiers »** replié par défaut dans la colonne droite. Les quartiers sont **regroupés par zone A–G**, avec une liste à défilement interne limitée en hauteur.
+- Cliquer sur un quartier dans le menu recadre la carte et ouvre sa fiche : **description, architecture, ambiance et repères**.
+- Les 15 zones de quartier ne représentent pas un découpage administratif exhaustif : ce sont des **cœurs urbains pilotes**. L'espace entre deux polygones n'est donc ni inaccessible ni sans quartier.
+- Les descriptions soulignent la **mixité des populations** et les activités multiples plutôt que la séparation des classes sociales.
 
-**Statut des frontières :** les contours sont des **propositions graphiques de travail**, non des frontières administratives ou des quartiers canoniques définitifs. Ils ont été contrôlés pour rester dans la zone A sans chevauchement entre eux, et pour englober les repères visés. L'emplacement réel d'une entrée de bâtiment de 2112 n'est pas fixé. La Seine et les monuments préservés restent à leur place.
+### Préservations et contrôles
 
-**Vérifications :** JSON/GeoJSON valide ; 3 identifiants distincts ; contours fermés ; sommets et segments en zone A ; pas de chevauchement ; centres dans leurs secteurs ; chargement du nouveau répertoire ; calque actif/inactif, zoom progressif, fiches, métro et filtres sans erreur dans la simulation. La validation visuelle sur le navigateur de M reste nécessaire.
+- **92 lieux publics préservés**, sans déplacement, changement de nom ou nouvelle adresse.
+- **24 stations de métro et 4 lignes X1–X4 préservées**, avec leurs 13 correspondances.
+- **7 macro-zones et périmètre extérieur préservés** ; les 3 quartiers A d'origine sont identiques dans les données.
+- **Aucun chevauchement** entre les 15 polygones ; contrôles des frontières (60 échantillons par segment), de points intérieurs, des centres et de l'appartenance à la bonne zone A–G.
+- **Haussmann-Concorde** reste à l'intérieur de B, avec les deux directions d'Axiome et d'Exovie ; **Bercy-Nation** reste en D et inclut Kantara. Les formes sont des corridors urbains schématiques, pas des limites de rues définitives.
+- **Lisières de Gonesse** se trouve dans G selon le découpage actuel ; **La Fosse reste en F** et n'est pas incorporée au quartier G. La séparation entre F et G demeure **provisoire** et ne doit pas être présentée comme une frontière canonique.
+- Aucun quartier secret, repaire de gang, scénario non révélé ou information réservée au MJ n'est ajouté au dépôt public.
 
-### Douze quartiers proposés à traiter après le prototype
+**Fichier de données :** `data/quartiers-pilotes-v15.geojson` (nom conservé pour maintenir le chargement existant), contenant désormais **15** fonctionnalités GeoJSON et leurs descriptions publiques.
 
-- **Zone B :** Axe de Gloire ; Haussmann-Concorde.
-- **Zone C :** Nœud Magenta ; Villette Technique ; Montmartre Haute.
-- **Zone D :** Bastille-Charonne ; Belleville-Ménilmontant ; Bercy-Nation.
-- **Zone E :** Montparnasse Stratifiée ; Tolbiac-France.
-- **Zone F :** Ateliers de Saint-Ouen.
-- **Zone G :** Lisières de Gonesse (**séparation F/G toujours provisoire**).
-
-**Prochaine validation demandée à M :** juger la taille et la forme des trois quartiers A, leur lisibilité avec les zones et le métro, et la pertinence des noms avant de dessiner les douze autres.
+**Limite de validation :** les contrôles géographiques et les interactions simulées ne remplacent pas une inspection réelle du rendu cartographique, notamment des noms à zoom 13, des corridors B/D et des calques sur mobile. Une passe de validation visuelle par M reste nécessaire avant de déclarer les limites définitives.
 
 ## Géographie — éléments actés et provisoires
 
@@ -161,7 +165,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - `styles.css` : direction artistique, calques, marqueurs et affichage responsive.
 - `app.js` : carte Leaflet, filtres, regroupements, recherche, contours et marqueurs.
 - `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations et 13 correspondances, **sans corridors routiers**.
-- `data/quartiers-pilotes-v15.geojson` : 3 contours de quartiers pilotes non administratifs en zone A, leurs fiches publiques et leurs centres de navigation.
+- `data/quartiers-pilotes-v15.geojson` : **15 contours de quartiers non administratifs A–G**, leurs fiches publiques et leurs centres de navigation (nom historique du fichier conservé).
 - `data/lieux-publics.json` : 20 lieux publics, dont les monuments, institutions déjà référencées et hôpitaux.
 - `data/implantations-v12.json` : **72 implantations supplémentaires** : 54 boutiques, 7 raccordeurs, 4 institutions et 7 directions corporatives.
 - `data/zones-paris-provisoires.geojson` : arrondissements contemporains simplifiés, zones A–E.
@@ -205,7 +209,7 @@ Si une ancienne version apparaît sur Mac après publication GitHub Pages : **�
 ## Prochaines étapes (roadmap approuvée)
 
 1. **Clôturer V1.4** : contrôle visuel par M sur Mac et, si possible, sur mobile ; corriger uniquement les éventuelles anomalies restantes.
-2. **V1.5 — Quartiers et identité urbaine** : vérifier visuellement les 3 quartiers pilotes en zone A, ajuster leurs formes si nécessaire, puis déployer les 12 autres secteurs approuvés en conservant la mixité sociale et les monuments.
+2. **Clôturer V1.5** : vérifier visuellement les 15 quartiers en zones A–G sur ordinateur et mobile ; ajuster les formes uniquement si nécessaire, sans déplacer les implantations ni transformer les frontières schématiques en canon.
 3. **V1.6 — Fiches de lieux enrichies** : informations de service utiles pour les joueurs, sans secrets de scénario.
 4. **V1.7 — Terminal 2112** : accès à la carte depuis Notion, si l'intégration est confortable.
 5. **V1.8 et suivantes** : métro local, tests de jeu et identité cartographique 2112 renforcée ; conserver le découplage strict entre carte publique et données privées MJ.
