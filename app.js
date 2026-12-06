@@ -618,6 +618,7 @@
         categories.findIndex(c=>c.id===b.category) ||
       a.name.localeCompare(b.name,"fr"));
     list.replaceChildren();
+    list.scrollTop = 0;
     counter.textContent = filtered.length+" / "+allPlaces.length;
     if (!filtered.length) {
       const empty = document.createElement("div");
