@@ -64,22 +64,22 @@
     "name": "Siège central de la DSU",
     "category": "institution",
     "zone": "D",
-    "lat": 48.8674,
-    "lng": 2.366,
+    "lat": 48.8664,
+    "lng": 2.367,
     "description": "Siège principal de la Direction de Sûreté Urbaine, implanté en zone D aux abords de République. Le marqueur désigne le secteur, pas l'emplacement exact du bâtiment.",
     "precision": "secteur",
-    "anchor": "République"
+    "anchor": "Boulevard Voltaire · République (côté 11e)"
   },
   {
     "id": "commissariat-halles",
     "name": "Commissariat des Halles",
     "category": "institution",
     "zone": "A",
-    "lat": 48.8628,
-    "lng": 2.3443,
+    "lat": 48.862,
+    "lng": 2.3474,
     "description": "Grand commissariat de la DSU associé au secteur des Halles.",
     "precision": "secteur",
-    "anchor": "Les Halles"
+    "anchor": "Rue Berger · Pierre-Lescot, Les Halles"
   },
   {
     "id": "hopital-est",
@@ -87,21 +87,21 @@
     "category": "sante",
     "zone": "D",
     "lat": 48.8486,
-    "lng": 2.3969,
+    "lng": 2.397,
     "description": "Hôpital public majeur associé au secteur de la place de la Nation.",
     "precision": "secteur",
-    "anchor": "Nation"
+    "anchor": "Boulevard Diderot · Nation"
   },
   {
     "id": "hopital-sud",
     "name": "Hôpital du Sud",
     "category": "sante",
     "zone": "E",
-    "lat": 48.8313,
-    "lng": 2.3553,
+    "lat": 48.8321,
+    "lng": 2.358,
     "description": "Hôpital public majeur associé au secteur de la place d’Italie.",
     "precision": "secteur",
-    "anchor": "Place d'Italie"
+    "anchor": "Boulevard Vincent-Auriol · Place d'Italie"
   },
   {
     "id": "louvre",
@@ -148,10 +148,10 @@
     "name": "Commissariat de l'Ouest",
     "category": "institution",
     "zone": "B",
-    "lat": 48.8738,
-    "lng": 2.2946,
+    "lat": 48.8753,
+    "lng": 2.2967,
     "precision": "secteur",
-    "anchor": "Arc de Gloire",
+    "anchor": "Avenue de Wagram · Arc de Gloire",
     "description": "Grand commissariat de la DSU associé au secteur de l'Arc de Gloire et à la sécurité du cœur des affaires. Le bâtiment exact n'est pas encore positionné."
   },
   {
@@ -159,10 +159,10 @@
     "name": "Commissariat du Nord",
     "category": "institution",
     "zone": "C",
-    "lat": 48.8809,
-    "lng": 2.3553,
+    "lat": 48.8801,
+    "lng": 2.357,
     "precision": "secteur",
-    "anchor": "Gare du Nord",
+    "anchor": "Rue de Maubeuge · Dunkerque",
     "description": "Grand commissariat de la DSU associé à la Gare du Nord, aux transports et aux flux logistiques. Le bâtiment exact n'est pas encore positionné."
   },
   {
@@ -170,10 +170,10 @@
     "name": "Commissariat du Sud",
     "category": "institution",
     "zone": "E",
-    "lat": 48.8313,
-    "lng": 2.3553,
+    "lat": 48.8303,
+    "lng": 2.3555,
     "precision": "secteur",
-    "anchor": "Place d'Italie",
+    "anchor": "Avenue d'Italie · Place d'Italie",
     "description": "Grand commissariat de la DSU associé au secteur de la place d'Italie et aux activités du sud technologique. Le bâtiment exact n'est pas encore positionné."
   },
   {
@@ -181,10 +181,10 @@
     "name": "Hôpital des Rives",
     "category": "sante",
     "zone": "A",
-    "lat": 48.8578,
-    "lng": 2.3427,
+    "lat": 48.8513,
+    "lng": 2.3525,
     "precision": "secteur",
-    "anchor": "Centre, berges de Seine",
+    "anchor": "Quai de la Tournelle · Seine",
     "description": "Hôpital public majeur, ancré dans le centre près de la Seine, assurant notamment urgences générales et chirurgie. La position du bâtiment reste à définir."
   },
   {
@@ -192,10 +192,10 @@
     "name": "Hôpital du Nord",
     "category": "sante",
     "zone": "C",
-    "lat": 48.8817,
-    "lng": 2.3561,
+    "lat": 48.8816,
+    "lng": 2.3559,
     "precision": "secteur",
-    "anchor": "Gare du Nord",
+    "anchor": "Rue de Valenciennes · Gare du Nord",
     "description": "Hôpital public majeur du secteur de la Gare du Nord, notamment dédié aux urgences, à la traumatologie et aux accidents industriels, sans exclusivité de soins."
   },
   {
