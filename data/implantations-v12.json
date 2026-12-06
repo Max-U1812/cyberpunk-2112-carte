@@ -844,5 +844,29 @@
     "anchor": "Avenue de France · Bibliothèque",
     "description": "Jeux immersifs et compétitions.",
     "precision": "secteur"
+  },
+  {
+    "id": "quincaillerie-alex-papadopoulos",
+    "name": "Quincaillerie d’Alex Papadopoulos",
+    "category": "commerce",
+    "subcategory": "quincaillerie",
+    "zone": "A",
+    "lat": 48.8626,
+    "lng": 2.3471,
+    "anchor": "Rue Berger · Les Halles",
+    "description": "Quincaillerie indépendante et atelier de fournitures techniques tenu par Alex Papadopoulos.",
+    "precision": "secteur"
+  },
+  {
+    "id": "cybercafe-maya-tanaka",
+    "name": "Cybercafé de Maya Tanaka — Studio DS",
+    "category": "commerce",
+    "subcategory": "cybercafe",
+    "zone": "A",
+    "lat": 48.8639,
+    "lng": 2.3572,
+    "anchor": "Rue des Gravilliers · Arts-et-Métiers",
+    "description": "Cybercafé indépendant de Maya Tanaka, avec un studio de danses sensorielles (DS).",
+    "precision": "secteur"
   }
 ]
