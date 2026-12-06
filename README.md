@@ -1,11 +1,11 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-Prototype public V0.3 de la carte interactive du JDR original **Cyberpunk 2112**.
+Prototype public V0.4 de la carte interactive du JDR original **Cyberpunk 2112**.
 
 ## État actuel
 
 - Carte géographique contemporaine de référence, teintée sombre et à contraste renforcé (ce **n'est pas** encore le fond cartographique définitif de Paris en 2112).
-- La Seine est maintenant affichée avec un tracé linéaire public issu d'OpenStreetMap, conservé dans `data/seine-osm.geojson`, chargé localement au site et rendu en cyan. Cette surcouche représente la géographie de référence (2020) et **n'est pas** un tracé fictionnel déjà validé pour 2112.
+- La Seine est représentée par **un ruban cartographique continu**, bleu sombre, dérivé d'un tracé public OpenStreetMap (2020). Sa largeur d'environ 92 mètres est **illustrative** et ne représente pas les contours géographiques exacts des berges. Les branches incomplètes et le doublonnage de la V0.3 ne sont plus affichés. L'emplacement du ruban sert de référence, non de tracé fictionnel canonique pour 2112.
 - Interface futuriste responsive, navigation, zoom, recherche et filtres de catégories.
 - Dix points publics/repères canoniques localisés à titre **indicatif** près de leurs ancrages historiques : monuments, sites DSU et hôpitaux.
 - **Aucun secret MJ**, adresse fictive définitive ou emplacement de repaire de gang n'est inclus.
@@ -26,13 +26,14 @@ La publication dépend de l'activation effective de GitHub Pages par le proprié
 - `styles.css` : direction artistique et ergonomie
 - `app.js` : Leaflet, interactions, recherche et filtres
 - `data/lieux-publics.json` : points visibles, stockés sans informations privées
-- `data/seine-osm.geojson` : tracé de la Seine (OpenStreetMap, ODbL)
+- `data/seine-osm.geojson` : lignes originales de la Seine (OpenStreetMap, ODbL ; conservées pour référence)
+- `data/seine-ruban-v04.geojson` : ruban polygonal approximatif utilisé pour l'affichage
 
 ## Données cartographiques
 
 Fond technique basé sur les tuiles OpenStreetMap et la bibliothèque Leaflet. Les fonds de carte portent l'attribution OpenStreetMap dans l'interface. Respecter les [conditions d'utilisation des tuiles](https://operations.osmfoundation.org/policies/tiles/) et la [licence des données](https://www.openstreetmap.org/copyright).
 
-Source hydrographique : [OpenStreetMap — données sous ODbL](https://www.openstreetmap.org/copyright), via [jwoLondon/mobv — parisRivers.json](https://github.com/jwoLondon/mobv/blob/master/data/paris/geo/parisRivers.json) (instantané 2020-07-15).
+Source hydrographique : [OpenStreetMap — données sous ODbL](https://www.openstreetmap.org/copyright), via [jwoLondon/mobv — parisRivers.json](https://github.com/jwoLondon/mobv/blob/master/data/paris/geo/parisRivers.json) (instantané 2020-07-15). Le ruban V0.4 est dérivé de cinq segments consécutifs de la voie principale par élargissement illustratif de 46 mètres de chaque côté (pas des berges relevées).
 
 Aucun service de cartes payant requis. Le fond actuel utilise Internet pour charger les tuiles et Leaflet via CDN. Il sera remplacé ou adapté au fil de la construction de Paris 2112.
 
