@@ -591,7 +591,7 @@
       quartierNav.textContent="Impossible de charger les 15 quartiers.";
     });
 
-  /* V1.2 — 92 lieux publics : repères, services, corporations,
+  /* V1.6.1 — 94 lieux publics : repères, services, corporations,
      raccordeurs et boutiques. La carte ne divulgue aucun secret MJ. */
   const categories = [
     {id:"repere",label:"Repères",full:"Repères et monuments",icon:"◆",minZoom:8},
@@ -606,7 +606,8 @@
     fastfood:"Restauration rapide",superette:"Supérette",cafe:"Café et bar",
     mode:"Mode",armurerie:"Armurerie",electronique:"Électronique",
     mobilite:"Véhicules et garages",pharmacie:"Pharmacie",
-    occasion:"Seconde main",hotel:"Hébergement",loisirs:"Loisirs"
+    occasion:"Seconde main",hotel:"Hébergement",loisirs:"Loisirs",
+    quincaillerie:"Quincaillerie et atelier",cybercafe:"Cybercafé et studio DS"
   };
   const zoneFilter = document.getElementById("zone-filter");
   const shopFilter = document.getElementById("shop-filter");
@@ -915,12 +916,12 @@
   };
   Promise.all([
     fetchPlaces("./data/lieux-publics.json?v=12"),
-    fetchPlaces("./data/implantations-v12.json?v=12")
+    fetchPlaces("./data/implantations-v12.json?v=161")
   ])
   .then(([base,added]) => {
     if (!Array.isArray(base) || base.length!==20 ||
-        !Array.isArray(added) || added.length!==72)
-      throw new Error("Le répertoire doit comporter 20 + 72 lieux.");
+        !Array.isArray(added) || added.length!==74)
+      throw new Error("Le répertoire doit comporter 20 + 74 lieux.");
     const combined = [...base,...added];
     const valid = combined.every(p =>
       p && typeof p.id==="string" && typeof p.name==="string" &&
@@ -933,11 +934,11 @@
       p.lat>=-90 && p.lat<=90 && p.lng>=-180 && p.lng<=180 &&
       ["secteur","historique"].includes(p.precision) &&
       (p.category!=="commerce" || Boolean(commerceTypes[p.subcategory])));
-    if (!valid || new Set(combined.map(p=>p.id)).size!==92 ||
-        added.filter(p=>p.category==="commerce").length!==54 ||
+    if (!valid || new Set(combined.map(p=>p.id)).size!==94 ||
+        added.filter(p=>p.category==="commerce").length!==56 ||
         added.filter(p=>p.category==="raccordeur").length!==7 ||
         added.filter(p=>p.category==="institution"||p.category==="corporation").length!==11)
-      throw new Error("Intégrité du répertoire des 92 lieux invalide.");
+      throw new Error("Intégrité du répertoire des 94 lieux invalide.");
     allPlaces = combined;
     updateFilters();
     renderPlaces();
@@ -952,11 +953,11 @@
     counter.textContent = "—";
     zoomHint.textContent = "Données indisponibles.";
   });
-  /* Enrichissement indépendant de la géographie et des 92 lieux :
+  /* Enrichissement indépendant de la géographie et des 94 lieux :
      si ce fichier secondaire manque, la carte de base reste utilisable. */
-  fetchPlaces("./data/fiches-lieux-v16.json?v=16")
+  fetchPlaces("./data/fiches-lieux-v16.json?v=161")
     .then(data => {
-      if (!data || !Array.isArray(data.profiles) || data.profiles.length!==92)
+      if (!data || !Array.isArray(data.profiles) || data.profiles.length!==94)
         throw new Error("Fiches V1.6 incomplètes");
       const next=new Map();
       for (const profile of data.profiles) {
