@@ -183,66 +183,249 @@
     perimeterExplainer.hidden = true;
   });
 
+  /* V0.9 — calques de lieux : registre extensible, sans faux établissements.
+     Les catégories vides restent préparées et ne produisent pas de marqueurs. */
+  const categories = [
+    {id:"repere", label:"Repères", full:"Repères & monuments", icon:"◆", minZoom:8},
+    {id:"institution", label:"Institutions", full:"Institutions publiques", icon:"⌂", minZoom:9},
+    {id:"sante", label:"Santé", full:"Santé & hôpitaux", icon:"✚", minZoom:10},
+    {id:"raccordeur", label:"Raccordeurs", full:"Ateliers de raccordeurs", icon:"⚙", minZoom:12},
+    {id:"commerce", label:"Commerces", full:"Boutiques & commerces", icon:"▣", minZoom:13},
+    {id:"transport", label:"Transports", full:"Transports & infrastructures", icon:"▤", minZoom:11}
+  ];
+  const byCategory = Object.fromEntries(categories.map(cat => [cat.id,cat]));
+  const filterSummary = document.getElementById("filter-summary");
+  const futureCategories = document.getElementById("future-categories");
+  const zoomHint = document.getElementById("zoom-hint");
   let allPlaces = [];
-  let activeFilter = "all";
+  let activeCategories = null; // null = tous les calques disponibles.
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
-  const markerFor = place => {
-    const kind = Object.hasOwn(labels,place.category) ? place.category : "repere";
-    return L.marker([place.lat,place.lng],{
-      title:place.name,
-      icon:L.divIcon({className:"custom-icon",html:'<div class="pin '+kind+'"></div>',iconSize:[28,28],iconAnchor:[14,30],popupAnchor:[0,-22]})
-    }).bindPopup(
-      '<div class="popup-eyebrow">ZONE '+escapeHtml(place.zone)+' · '+escapeHtml(labels[kind])+'</div>'+
-      '<h3 class="popup-title">'+escapeHtml(place.name)+'</h3>'+
-      '<div class="popup-desc">'+escapeHtml(place.description)+'</div>'+
-      '<div class="popup-note">Position géographique indicative — aucun bâtiment exact de 2112 n’est fixé par ce point.</div>',
-      {maxWidth:280}
+  const availableCategories = () => categories.filter(cat => allPlaces.some(place => place.category === cat.id));
+  const isSelected = id => activeCategories === null || activeCategories.has(id);
+  const searchValue = () => search.value.trim().toLocaleLowerCase("fr");
+  const matchingPlaces = () => {
+    const query = searchValue();
+    return allPlaces.filter(place =>
+      isSelected(place.category) &&
+      (!query || [place.name,place.zone,place.description,byCategory[place.category].full]
+        .join(" ").toLocaleLowerCase("fr").includes(query))
     );
   };
 
-  function updateFilters(){
-    filters.innerHTML="";
-    Object.entries(labels).forEach(([key,label])=>{
-      const button=document.createElement("button");
-      button.type="button"; button.className="filter"+(activeFilter===key?" active":"");
-      button.textContent=label;button.setAttribute("aria-pressed",String(activeFilter===key));
-      button.addEventListener("click",()=>{activeFilter=key;updateFilters();render()});
+  function updateFilters() {
+    const available = availableCategories();
+    filters.replaceChildren();
+    const allButton = document.createElement("button");
+    allButton.type = "button";
+    allButton.className = "filter" + (activeCategories === null ? " active" : "");
+    allButton.setAttribute("aria-pressed", String(activeCategories === null));
+    allButton.textContent = "Tous · " + allPlaces.length;
+    allButton.addEventListener("click", () => {
+      activeCategories = null;
+      updateFilters();
+      renderPlaces();
+    });
+    filters.appendChild(allButton);
+    for (const cat of available) {
+      const count = allPlaces.filter(place => place.category === cat.id).length;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter filter-" + cat.id +
+        (activeCategories !== null && activeCategories.has(cat.id) ? " active" : "");
+      button.setAttribute("aria-pressed", String(activeCategories !== null && activeCategories.has(cat.id)));
+      button.textContent = cat.icon + " " + cat.label + " · " + count;
+      button.addEventListener("click", () => {
+        if (activeCategories === null) activeCategories = new Set([cat.id]);
+        else if (activeCategories.has(cat.id)) activeCategories.delete(cat.id);
+        else activeCategories.add(cat.id);
+        if (activeCategories && activeCategories.size === available.length) activeCategories = null;
+        updateFilters();
+        renderPlaces();
+      });
       filters.appendChild(button);
-    });
+    }
+    const waiting = categories.filter(cat => !available.some(x => x.id === cat.id));
+    futureCategories.textContent = waiting.length
+      ? "CALQUES À VENIR · " + waiting.map(cat => cat.label).join(" · ")
+      : "TOUS LES CALQUES SONT DISPONIBLES";
+    filterSummary.textContent = activeCategories === null
+      ? "Toutes les catégories disponibles sont affichées. Sélectionne une catégorie, puis d'autres pour les combiner."
+      : activeCategories.size
+        ? activeCategories.size + " catégorie(s) sélectionnée(s). Clique « Tous » pour réinitialiser."
+        : "Aucune catégorie sélectionnée. Clique « Tous » pour rétablir les lieux.";
   }
-  function render(){
-    const query=search.value.trim().toLocaleLowerCase("fr");
-    const visible=allPlaces.filter(p=>(activeFilter==="all"||p.category===activeFilter)&&
-      (!query || [p.name,p.zone,p.description].join(" ").toLocaleLowerCase("fr").includes(query)));
+
+  function placePopup(place) {
+    const cat = byCategory[place.category];
+    return '<div class="popup-eyebrow">ZONE ' + escapeHtml(place.zone) + ' · ' + escapeHtml(cat.full) + '</div>' +
+      '<h3 class="popup-title">' + escapeHtml(place.name) + '</h3>' +
+      '<div class="popup-desc">' + escapeHtml(place.description) + '</div>' +
+      '<div class="popup-note">Emplacement indicatif dans Paris 2112, pas une adresse définitive.</div>';
+  }
+
+  function markerFor(place) {
+    const cat = byCategory[place.category];
+    return L.marker([place.lat,place.lng], {
+      title:place.name,
+      keyboard:true,
+      icon:L.divIcon({
+        className:"custom-icon",
+        html:'<div class="pin ' + cat.id + '"><span aria-hidden="true">' + cat.icon + '</span></div>',
+        iconSize:[28,28],iconAnchor:[14,30],popupAnchor:[0,-22]
+      })
+    }).bindPopup(placePopup(place),{maxWidth:280});
+  }
+
+  /* Agrégation légère en pixels : pas de dépendance ni de requête externe.
+     Les clusters se recalculent à chaque changement de zoom, pas à chaque mouvement. */
+  function renderMarkers(filtered) {
     markerGroup.clearLayers();
-    list.innerHTML="";
-    counter.textContent=String(visible.length).padStart(2,"0");
-    if(!visible.length){list.innerHTML='<div class="empty">Aucun repère ne correspond à la recherche.</div>';return;}
-    visible.forEach(p=>{
-      const marker=markerFor(p).addTo(markerGroup);
-      const button=document.createElement("button");
-      button.type="button";button.className="location";button.dataset.kind=p.category;
-      const symbol = p.category==="institution"?"⌂":p.category==="sante"?"✚":"⌖";
-      button.innerHTML='<span class="location-code" aria-hidden="true">'+symbol+'</span><span><span class="location-name">'+escapeHtml(p.name)+'</span><span class="location-meta">ZONE '+escapeHtml(p.zone)+' · '+escapeHtml(labels[p.category]||"Repère")+'</span></span>';
-      button.addEventListener("click",()=>{map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),14),{duration:.7});marker.openPopup();});
-      list.appendChild(button);
-    });
+    const zoom = map.getZoom();
+    const searching = Boolean(searchValue());
+    const eligible = filtered.filter(place => searching || zoom >= byCategory[place.category].minZoom);
+    const hiddenAtZoom = filtered.length - eligible.length;
+    const maxDistance = zoom <= 10 ? 48 : zoom <= 12 ? 42 : zoom <= 14 ? 35 : 28;
+    const groups = [];
+
+    for (const place of eligible) {
+      const point = map.latLngToLayerPoint([place.lat,place.lng]);
+      let group = groups.find(g =>
+        Math.hypot(g.px-point.x,g.py-point.y) < maxDistance
+      );
+      if (!group) {
+        group = {items:[],px:point.x,py:point.y,lat:0,lng:0};
+        groups.push(group);
+      }
+      group.items.push(place);
+      const n = group.items.length;
+      group.px += (point.x-group.px)/n;
+      group.py += (point.y-group.py)/n;
+      group.lat += (place.lat-group.lat)/n;
+      group.lng += (place.lng-group.lng)/n;
+    }
+
+    for (const group of groups) {
+      if (group.items.length === 1) {
+        markerFor(group.items[0]).addTo(markerGroup);
+        continue;
+      }
+      const names = group.items.map(place => place.name);
+      const cluster = L.marker([group.lat,group.lng], {
+        title:group.items.length + " lieux : " + names.join(", "),
+        keyboard:true,
+        icon:L.divIcon({
+          className:"cluster-icon",
+          html:'<span class="cluster-count">' + group.items.length + '</span>',
+          iconSize:[37,37],iconAnchor:[18,18],popupAnchor:[0,-17]
+        })
+      }).addTo(markerGroup);
+      const popupText = '<div class="popup-eyebrow">REGROUPEMENT · ' + group.items.length + ' LIEUX</div>' +
+        '<h3 class="popup-title">Lieux à proximité</h3>' +
+        '<div class="cluster-popup-names">' + names.map(escapeHtml).join('<span class="cluster-sep"> · </span>') + '</div>' +
+        '<div class="popup-note">Sélectionne un lieu dans le répertoire ou rapproche la carte pour les distinguer.</div>';
+      cluster.bindPopup(popupText,{maxWidth:280});
+      cluster.on("click", () => {
+        if (map.getZoom() < 16) {
+          map.flyTo([group.lat,group.lng],Math.min(16,map.getZoom()+2),{duration:.55});
+        } else {
+          cluster.openPopup();
+        }
+      });
+    }
+    if (filtered.length === 0) {
+      zoomHint.textContent = activeCategories?.size === 0
+        ? "Aucun calque actif. Clique « Tous » pour retrouver les repères."
+        : "Aucun lieu ne correspond aux filtres ou à la recherche.";
+    } else if (hiddenAtZoom > 0) {
+      zoomHint.textContent = eligible.length + " lieu(x) sur la carte · " +
+        hiddenAtZoom + " lieu(x) apparaîtront en zoomant. Le répertoire reste accessible.";
+    } else if (groups.length < eligible.length) {
+      zoomHint.textContent = eligible.length + " lieux référencés · " + groups.length +
+        " marqueur(s) visibles après regroupement. Clique sur un nombre pour zoomer.";
+    } else {
+      zoomHint.textContent = eligible.length + " lieu(x) affiché(s) · zoome pour plus de détails.";
+    }
   }
-  reset.addEventListener("click",()=>{
+
+  function renderPlaces() {
+    const filtered = matchingPlaces();
+    list.replaceChildren();
+    counter.textContent = String(filtered.length).padStart(2,"0");
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = allPlaces.length === 0
+        ? "Chargement des lieux..."
+        : "Aucun lieu ne correspond à la sélection.";
+      list.appendChild(empty);
+      renderMarkers(filtered);
+      return;
+    }
+    for (const place of filtered) {
+      const cat = byCategory[place.category];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "location";
+      button.dataset.kind = place.category;
+      const code = document.createElement("span");
+      code.className = "location-code";
+      code.textContent = cat.icon;
+      code.setAttribute("aria-hidden","true");
+      const content = document.createElement("span");
+      const title = document.createElement("span");
+      title.className = "location-name";
+      title.textContent = place.name;
+      const meta = document.createElement("span");
+      meta.className = "location-meta";
+      meta.textContent = "ZONE " + place.zone + " · " + cat.full;
+      content.append(title,meta);
+      button.append(code,content);
+      button.addEventListener("click", () => {
+        const newZoom = Math.max(map.getZoom(),cat.minZoom,15);
+        const open = () => L.popup({maxWidth:280})
+          .setLatLng([place.lat,place.lng]).setContent(placePopup(place)).openOn(map);
+        if (map.getZoom() >= newZoom && map.getCenter().distanceTo([place.lat,place.lng]) < 30) {
+          open();
+        } else {
+          map.once("moveend",open);
+          map.flyTo([place.lat,place.lng],newZoom,{duration:.7});
+        }
+      });
+      list.appendChild(button);
+    }
+    renderMarkers(filtered);
+  }
+
+  reset.addEventListener("click", () => {
     map.closePopup();
     if (perimeterBounds) map.fitBounds(perimeterBounds,{padding:[22,22]});
     else map.flyTo(HOME,ZOOM,{duration:.7});
   });
-  search.addEventListener("input",render);
+  search.addEventListener("input", renderPlaces);
+  map.on("zoomend", () => renderMarkers(matchingPlaces()));
   updateFilters();
-  fetch("./data/lieux-publics.json",{cache:"no-cache"})
-    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
-    .then(data=>{
-      if(!Array.isArray(data))throw new Error("Format de données invalide");
-      allPlaces=data.filter(p=>p&&typeof p.name==="string"&&typeof p.lat==="number"&&typeof p.lng==="number"&&p.lat>=-90&&p.lat<=90&&p.lng>=-180&&p.lng<=180&&Object.hasOwn(labels,p.category)&&p.category!=="all");
-      render();
+  fetch("./data/lieux-publics.json?v=09", {cache:"no-cache"})
+    .then(r => {if (!r.ok) throw new Error("HTTP " + r.status);return r.json();})
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error("Liste de lieux invalide");
+      allPlaces = data.filter(place =>
+        place && typeof place.name === "string" &&
+        typeof place.description === "string" &&
+        typeof place.zone === "string" &&
+        typeof place.lat === "number" && Number.isFinite(place.lat) &&
+        typeof place.lng === "number" && Number.isFinite(place.lng) &&
+        place.lat >= -90 && place.lat <= 90 && place.lng >= -180 && place.lng <= 180 &&
+        Boolean(byCategory[place.category])
+      );
+      updateFilters();
+      renderPlaces();
     })
-    .catch(()=>{list.innerHTML='<div class="empty">Impossible de charger les repères. Recharge la page.</div>';counter.textContent="—";});
+    .catch(error => {
+      console.warn("Répertoire de lieux indisponible",error);
+      list.innerHTML = '<div class="empty">Impossible de charger les repères. Recharge la page.</div>';
+      counter.textContent = "—";
+      zoomHint.textContent = "Données des lieux indisponibles.";
+    });
   window.addEventListener("resize",()=>map.invalidateSize());
 })();
