@@ -21,28 +21,37 @@
     crossOrigin:true
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
-  /* Ville de Paris — Open Data Commons ODbL: voies d'eau contemporaines (référence, pas canon 2112).
-     Chargement progressif : la carte et les points restent utilisables si la source est indisponible. */
+  /* La Seine : lignes issues d'OpenStreetMap (ODbL), instantané juillet 2020,
+     stockées dans le dépôt. Tracé réel de référence et non modification canonique 2112. */
   const waterPane = map.createPane("hydrography");
   waterPane.style.zIndex = "410";
   waterPane.style.pointerEvents = "none";
-  const waterSource = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-voies-deau/exports/geojson";
-  fetch(waterSource)
-    .then(response => { if (!response.ok) throw new Error("Open data HTTP " + response.status); return response.json(); })
+  function setHydroStatus(message) {
+    for (const id of ["hydro-status", "hydro-chip"]) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = message;
+    }
+  }
+  fetch("./data/seine-osm.geojson?v=03", {cache: "no-cache"})
+    .then(response => { if (!response.ok) throw new Error("Seine HTTP " + response.status); return response.json(); })
     .then(geojson => {
-      if (!geojson || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features)) throw new Error("GeoJSON inattendu");
+      if (!geojson || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features) || !geojson.features.length) {
+        throw new Error("Tracé de la Seine invalide");
+      }
+      /* Deux passes pour faire ressortir le fleuve sur le fond urbain sombre. */
       L.geoJSON(geojson, {
         pane: "hydrography", interactive: false,
-        style: () => ({ color: "#5fd7eb", weight: 1.3, opacity: .66, fillColor: "#176c89", fillOpacity: .78 })
+        style: {color: "#177b9a", weight: 10, opacity: .46, lineCap: "round", lineJoin: "round"}
       }).addTo(map);
-      const hydroStatus = document.getElementById("hydro-status");
-      if (hydroStatus) hydroStatus.textContent = "RÉSEAU FLUVIAL · DONNÉES PARIS";
+      L.geoJSON(geojson, {
+        pane: "hydrography", interactive: false,
+        style: {color: "#72dceb", weight: 3.5, opacity: .95, lineCap: "round", lineJoin: "round"}
+      }).addTo(map);
+      setHydroStatus("SEINE · ACTIVE");
     })
     .catch(error => {
-      /* Le service public peut être temporairement indisponible. */
-      console.warn("Hydrographie : couche non chargée", error);
-      const hydroStatus = document.getElementById("hydro-status");
-      if (hydroStatus) hydroStatus.textContent = "RÉSEAU FLUVIAL · INDISPONIBLE";
+      console.warn("Tracé de la Seine : chargement impossible", error);
+      setHydroStatus("SEINE · NON CHARGÉE");
     });
 
   let allPlaces = [];
