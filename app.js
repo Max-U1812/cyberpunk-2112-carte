@@ -21,37 +21,6 @@
     crossOrigin:true
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
-  /* Seine V0.4 — ruban cartographique continu approximatif, dérivé de lignes
-     OpenStreetMap ODbL 2020. Ce n'est pas le contour réel des berges. */
-  const waterPane = map.createPane("hydrography");
-  waterPane.style.zIndex = "410";
-  waterPane.style.pointerEvents = "none";
-  function setHydroStatus(message) {
-    for (const id of ["hydro-status", "hydro-chip"]) {
-      const element = document.getElementById(id);
-      if (element) element.textContent = message;
-    }
-  }
-  fetch("./data/seine-ruban-v04.geojson?v=04", {cache: "no-cache"})
-    .then(response => { if (!response.ok) throw new Error("Seine HTTP " + response.status); return response.json(); })
-    .then(geojson => {
-      if (!geojson || geojson.type !== "FeatureCollection" || !geojson.features?.length ||
-          geojson.features.some(f => f.geometry?.type !== "Polygon")) throw new Error("GeoJSON Seine invalide");
-      L.geoJSON(geojson, {
-        pane: "hydrography", interactive: false,
-        style: {
-          fillColor: "#215774", fillOpacity: .88,
-          color: "#5c9db8", weight: 1.5, opacity: .8,
-          lineJoin: "round", lineCap: "round"
-        }
-      }).addTo(map);
-      setHydroStatus("SEINE · RUBAN V0.4");
-    })
-    .catch(error => {
-      console.warn("Seine : chargement impossible", error);
-      setHydroStatus("SEINE · NON CHARGÉE");
-    });
-
   let allPlaces = [];
   let activeFilter = "all";
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
