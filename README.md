@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.3** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.3.1** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -46,7 +46,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - Lorsque toutes les catégories sont affichées, les détails secondaires apparaissent progressivement au zoom ; un filtre actif permet de voir immédiatement ses lieux, même en vue d'ensemble.
 - Le bouton **Effacer** remet les sélections et la recherche à zéro.
 
-## Réseau de transport — V1.3
+## Réseau de transport — V1.3.1
 
 **M a validé quatre axes express structurants**, soit **24 stations de secteur uniques et 13 stations de correspondance**. Il ne s'agit **pas** de tout le métro de 2112 : le lore définit un réseau extrêmement étendu, bien plus dense qu'aujourd'hui, dont les dessertes locales restent à développer.
 
@@ -59,7 +59,13 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 **Correspondances (13) :** Arc de Gloire, Châtelet–Les Halles, République, Bastille, Nation, Saint-Ouen, Gare du Nord, Montparnasse, Place d'Italie, Ivry-sur-Seine, Bassin de la Villette, Bercy et Bibliothèque François-Mitterrand.
 
-**Quatre corridors routiers schématiques** : ouest (Courbevoie), nord (Aubervilliers / secteur de Gonesse), est (Vincennes), sud (Ivry). Ils ne sont **pas des itinéraires routiers détaillés** et aucune durée de déplacement n'est indiquée.
+### Correctifs ergonomiques V1.3.1
+
+- **Suppression totale** des quatre corridors routiers du fichier de données et du JavaScript, ainsi que du bouton et des styles dédiés ; seuls les tracés du métro express subsistent.
+- Hauteur de l'application **limitée à celle de la fenêtre**, avec défilement indépendant du répertoire des 92 lieux à gauche. Le volume du répertoire n'agrandit plus la carte.
+- Panneau de droite **plafonné en hauteur**, à défilement interne. Les explications longues du périmètre et la légende A–G sont désormais **repliées par défaut** et peuvent être ouvertes à la demande.
+- Bouton **Recentrer** déplacé vers le haut à gauche de la carte, sous l'indicateur de secteur, sur ordinateur et mobile.
+- Sur petits écrans, filtres horizontaux défilables et répertoire compact pour préserver une surface cartographique exploitable.
 
 ### Commandes de la carte
 
@@ -68,7 +74,6 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - Les voies colorées restent visibles en vue générale ; **les symboles des stations apparaissent à partir du zoom 11** pour éviter la saturation.
 - Un menu « **Localiser une station…** » donne accès aux 24 points et à leurs fiches : zone, secteur, lignes desservies, correspondances.
 - « **Voir le réseau** » recadre la carte sur les lignes actuellement sélectionnées.
-- Les **axes routiers** possèdent un calque séparé, masqué par défaut.
 - Les **92 lieux du répertoire** restent distincts des 24 pôles de transport et ne sont ni remplacés ni artificiellement comptés une seconde fois.
 
 **Statut cartographique :** les stations sont placées au niveau de secteurs référencés sur le fond 2026. **Les segments entre les stations sont des tracés schématiques**, pas des tunnels définitifs ni des voies réelles. Ni les tarifs, ni les horaires, ni la forme des rames, ni les autres lignes locales n'ont été fixés. Le métro dominant, les autobus très minoritaires et les grandes gares modernisées restent le cadre déjà approuvé.
@@ -94,7 +99,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - `index.html` : interface, recherche, menus et légende.
 - `styles.css` : direction artistique, calques, marqueurs et affichage responsive.
 - `app.js` : carte Leaflet, filtres, regroupements, recherche, contours et marqueurs.
-- `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations, 13 correspondances et quatre corridors routiers schématiques.
+- `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations et 13 correspondances, **sans corridors routiers**.
 - `data/lieux-publics.json` : 20 lieux publics, dont les monuments, institutions déjà référencées et hôpitaux.
 - `data/implantations-v12.json` : **72 implantations supplémentaires** : 54 boutiques, 7 raccordeurs, 4 institutions et 7 directions corporatives.
 - `data/zones-paris-provisoires.geojson` : arrondissements contemporains simplifiés, zones A–E.
@@ -103,7 +108,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics.json`) est remplacé par le fichier unifié `data/implantations-v12.json`. Les sept noms/zones sont intégralement conservés.
 
-## Vérifications de la V1.2 et de la V1.3
+## Vérifications de la V1.2 à la V1.3.1
 
 **Contrôles de données réalisés :**
 - 20 + 72 = **92 lieux**, 92 identifiants distincts.
@@ -114,7 +119,7 @@ L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics
 - Contrôles de syntaxe JavaScript, correspondance des identifiants entre le code et l'interface, absence de doublons HTML.
 - Test d'exécution simulée : **92 → 54 commerces → 3 armureries → 1 armurerie en zone B → 92 après réinitialisation**.
 
-**V1.3 — contrôles supplémentaires :** 24 stations uniques, 13 correspondances, quatre lignes dont X4 bouclée, quatre corridors ; appartenance de chaque station à sa zone A–F, aucun point hors du périmètre ; correspondance des identifiants DOM ; syntaxe JavaScript ; simulation d'exécution des boutons de calques, du sélecteur de stations, de la recherche et du répertoire 92/92, sans erreur JavaScript ni chargement manquant.
+**V1.3–V1.3.1 — contrôles supplémentaires :** 24 stations uniques, 13 correspondances, quatre lignes dont X4 bouclée ; appartenance de chaque station à sa zone A–F, aucun point hors du périmètre ; correspondance des identifiants DOM ; syntaxe JavaScript ; simulation d'exécution des boutons de calques métro, du sélecteur de stations, de la recherche et du répertoire 92/92, sans erreur JavaScript ni chargement manquant.
 
 **Limite de ces tests :** ils ne valident pas visuellement le rendu réel dans un navigateur ni l'exactitude d'une entrée de bâtiment fictive. Les emplacements correspondent aux secteurs de travail et peuvent être affinés après retour de M.
 
