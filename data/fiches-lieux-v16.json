@@ -1,0 +1,787 @@
+{
+  "version": "1.6",
+  "title": "Fiches publiques des 92 lieux de Paris 2112",
+  "status": "Descriptifs et spécialités fondés sur les catalogues et profils publics validés ; pas de stock, prix ni autorisation automatique",
+  "sources": [
+    "Notion — Paris 2112 — enseignes commerciales et identités visuelles",
+    "Notion — Paris 2112 — Raccordeurs (casting final)",
+    "Notion — Paris 2112 — Police, hôpitaux et La Fosse",
+    "Notion — 02 — Marché"
+  ],
+  "disclaimer": "Les services et positionnements décrivent l'identité de l'établissement ou du réseau. Les disponibilités, tarifs et conditions d'accès spécifiques sont à déterminer en partie.",
+  "profiles": [
+    {
+      "id": "notre-dame",
+      "specialty": "Monument patrimonial préservé",
+      "services": [
+        "Repère historique dans le centre urbanisé"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "les-halles",
+      "specialty": "Complexe commercial majeur",
+      "services": [
+        "Repère et pôle commercial du centre historique"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "arc-gloire",
+      "specialty": "Monument emblématique",
+      "services": [
+        "Repère brutaliste à l'emplacement de l'ancien Arc de Triomphe"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "tour-eiffel",
+      "specialty": "Repère holographique",
+      "services": [
+        "Évocation de la tour Eiffel disparue à son ancien emplacement"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "gare-nord",
+      "specialty": "Gare métropolitaine",
+      "services": [
+        "Grand pôle ferroviaire et de transports modernisé"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "sacre-coeur",
+      "specialty": "Monument patrimonial préservé",
+      "services": [
+        "Repère historique et paysager de Montmartre"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "dsu-republique",
+      "specialty": "Police et sécurité urbaine",
+      "services": [
+        "Commandement, enquêtes centrales et services spécialisés",
+        "Commissariat d'accueil"
+      ],
+      "note": "La garde à vue est distincte de l'emprisonnement à La Fosse."
+    },
+    {
+      "id": "commissariat-halles",
+      "specialty": "Commissariat territorial DSU",
+      "services": [
+        "Accueil policier, sécurité du centre commerçant et détention temporaire"
+      ],
+      "note": "Cellules de garde à vue, pas prison pénale."
+    },
+    {
+      "id": "hopital-est",
+      "specialty": "Hôpital public majeur",
+      "services": [
+        "Médecine générale, maternité et pédiatrie",
+        "Urgences générales"
+      ],
+      "note": "La spécialité indiquée n'exclut pas les autres soins."
+    },
+    {
+      "id": "hopital-sud",
+      "specialty": "Hôpital public majeur",
+      "services": [
+        "Médecine générale, rééducation et suivi des prothèses",
+        "Urgences générales"
+      ],
+      "note": "La spécialité indiquée n'exclut pas les autres soins."
+    },
+    {
+      "id": "louvre",
+      "specialty": "Monument culturel transformé",
+      "services": [
+        "Repère patrimonial conservant son identité reconnaissable"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "opera-garnier",
+      "specialty": "Monument culturel modernisé",
+      "services": [
+        "Repère historique et culturel du nord de Paris"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "megastructure-montparnasse",
+      "specialty": "Mégastructure urbaine",
+      "services": [
+        "Ensemble vertical majeur à l'emplacement de Montparnasse"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "place-republique",
+      "specialty": "Carrefour urbain",
+      "services": [
+        "Repère de connexion des zones A, C et D"
+      ],
+      "note": "Conditions d'accès et activités sur place non déterminées."
+    },
+    {
+      "id": "commissariat-ouest",
+      "specialty": "Commissariat territorial DSU",
+      "services": [
+        "Sécurité du quartier d'affaires et des sites sensibles",
+        "Détention temporaire"
+      ],
+      "note": "Cellules de garde à vue, pas prison pénale."
+    },
+    {
+      "id": "commissariat-nord",
+      "specialty": "Commissariat territorial DSU",
+      "services": [
+        "Police des transports, du fret et des zones de transit",
+        "Détention temporaire"
+      ],
+      "note": "Cellules de garde à vue, pas prison pénale."
+    },
+    {
+      "id": "commissariat-sud",
+      "specialty": "Commissariat territorial DSU",
+      "services": [
+        "Sécurité des secteurs industriels et technologiques",
+        "Détention temporaire"
+      ],
+      "note": "Cellules de garde à vue, pas prison pénale."
+    },
+    {
+      "id": "hopital-rives",
+      "specialty": "Hôpital public majeur",
+      "services": [
+        "Urgences générales et chirurgie",
+        "Prise en charge médicale générale"
+      ],
+      "note": "Soins distincts des services de raccordeurs et d'Exovie."
+    },
+    {
+      "id": "hopital-nord",
+      "specialty": "Hôpital public majeur",
+      "services": [
+        "Urgences, traumatologie et accidents industriels",
+        "Prise en charge médicale générale"
+      ],
+      "note": "La spécialité indiquée n'exclut pas les autres soins."
+    },
+    {
+      "id": "la-fosse",
+      "specialty": "Complexe pénitentiaire métropolitain",
+      "services": [
+        "Prison principale de la métropole, organisée en plusieurs quartiers et niveaux"
+      ],
+      "note": "Accès et règlements de visite non déterminés. Implantation du côté F, près de G."
+    },
+    {
+      "id": "siege-amp-autorite-metropolitaine-de-paris",
+      "specialty": "Administration métropolitaine",
+      "services": [
+        "Gouvernance et coordination administrative de la métropole"
+      ],
+      "note": "Les modalités précises d'accueil ne sont pas encore définies."
+    },
+    {
+      "id": "siege-exovie-direction-parisienne",
+      "specialty": "Direction d'un service privé d'extraction médicale",
+      "services": [
+        "Coordination des interventions médicalisées sous abonnement ou contrat"
+      ],
+      "range": "Premium",
+      "note": "Direction administrative : pas un hôpital public ni un accueil d'urgence garanti."
+    },
+    {
+      "id": "siege-cms-commandement-central",
+      "specialty": "Coordination des secours publics",
+      "services": [
+        "Pilotage des secours, pompiers et ambulances métropolitains"
+      ],
+      "note": "Centre de commandement, distinct d'un hôpital."
+    },
+    {
+      "id": "siege-arche-direction-des-reseaux",
+      "specialty": "Infrastructures et services urbains",
+      "services": [
+        "Coordination des transports, réseaux, habitat et énergie"
+      ],
+      "note": "Point de direction, pas nécessairement un guichet public."
+    },
+    {
+      "id": "siege-wexler-direction-parisienne",
+      "specialty": "Infrastructures et reconstruction",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-komtek-direction-parisienne",
+      "specialty": "Armement lourd et contrats industriels",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-axiome-direction-parisienne",
+      "specialty": "Médecine réparatrice et prothèses",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-bluewake-direction-parisienne",
+      "specialty": "Systèmes navals et défense maritime",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-kantara-direction-parisienne",
+      "specialty": "Direction corporative parisienne",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-takahira-direction-parisienne",
+      "specialty": "Électronique et informatique industrielle",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "siege-synvolt-direction-parisienne",
+      "specialty": "Énergie et stockage",
+      "services": [
+        "Direction et représentation de la corporation à Paris"
+      ],
+      "note": "Siège parisien, pas nécessairement mondial. Accueil commercial non confirmé."
+    },
+    {
+      "id": "diego-salazar",
+      "specialty": "Raccordeur — réparations accessibles",
+      "services": [
+        "Réparation d'implants et pièces d'occasion",
+        "Pose et entretien de prothèses"
+      ],
+      "range": "Accessible",
+      "catalog": "implants"
+    },
+    {
+      "id": "elio-varenne",
+      "specialty": "Raccordeur — prestations premium",
+      "services": [
+        "Poses haut de gamme et calibrages délicats"
+      ],
+      "range": "Premium",
+      "catalog": "implants"
+    },
+    {
+      "id": "kwame-mensah",
+      "specialty": "Raccordeur — robustesse",
+      "services": [
+        "Prothèses et implants résistants à l'usure",
+        "Maintenance pour travailleurs physiques"
+      ],
+      "catalog": "implants"
+    },
+    {
+      "id": "ethan-brooks",
+      "specialty": "Raccordeur — performance",
+      "services": [
+        "Réglages d'augmentations de performance",
+        "Interventions pour profils de sécurité et mercenaires"
+      ],
+      "catalog": "implants"
+    },
+    {
+      "id": "samira-el-mansouri",
+      "specialty": "Raccordeuse — suivi régulier",
+      "services": [
+        "Entretien, prothèses courantes et réparations",
+        "Suivi des habitués"
+      ],
+      "catalog": "implants"
+    },
+    {
+      "id": "lin-yuxi",
+      "specialty": "Raccordeuse — interfaces sensorielles",
+      "services": [
+        "Calibrage fin et interfaces sensorielles"
+      ],
+      "catalog": "implants"
+    },
+    {
+      "id": "irena-vukovic",
+      "specialty": "Raccordeuse — matériel reconditionné",
+      "services": [
+        "Implants et pièces reconditionnés",
+        "Réparations accessibles"
+      ],
+      "range": "Accessible",
+      "catalog": "implants"
+    },
+    {
+      "id": "boutique-croute",
+      "specialty": "Restauration rapide populaire",
+      "services": [
+        "Double Croûte, produit emblématique de l'enseigne",
+        "Repas à petit budget"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-hongbao",
+      "specialty": "Restauration rapide d'inspiration chinoise",
+      "services": [
+        "Wok, nouilles, riz et raviolis"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-nutrik",
+      "specialty": "Nutrition industrielle",
+      "services": [
+        "Repas à très faible coût",
+        "Alimentation fonctionnelle"
+      ],
+      "range": "Très bon marché"
+    },
+    {
+      "id": "boutique-masaloop",
+      "specialty": "Restauration rapide sud-asiatique",
+      "services": [
+        "Cuisine d'inspiration indienne et sud-asiatique"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-djollo",
+      "specialty": "Cuisine d'inspiration ouest-africaine",
+      "services": [
+        "Riz épicé, plantain et poulet grillé",
+        "Restauration rapide"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-zafran",
+      "specialty": "Restauration d'inspiration moyen-orientale",
+      "services": [
+        "Repas rapides de gamme intermédiaire"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-katsugo",
+      "specialty": "Restauration rapide d'inspiration japonaise",
+      "services": [
+        "Repas rapides de gamme intermédiaire"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-taco-furia",
+      "specialty": "Restauration rapide panaméricaine",
+      "services": [
+        "Cuisine rapide d'inspiration mexicaine"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-depanne",
+      "specialty": "Supérette urbaine de proximité",
+      "services": [
+        "Courses et produits du quotidien"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-prisme",
+      "specialty": "Épicerie haut de gamme",
+      "services": [
+        "Sélection de produits alimentaires premium"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-mondo",
+      "specialty": "Épicerie cosmopolite",
+      "services": [
+        "Produits alimentaires internationaux",
+        "Courses du quotidien"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-souq-24",
+      "specialty": "Épicerie d'inspiration moyen-orientale",
+      "services": [
+        "Épicerie et achats courants"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-konbee",
+      "specialty": "Supérette de type konbini",
+      "services": [
+        "Alimentation et achats de dépannage"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-candela",
+      "specialty": "Café latino-américain",
+      "services": [
+        "Café, cacao et douceurs"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-bref",
+      "specialty": "Café express",
+      "services": [
+        "Café à emporter et pause rapide"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-qahwa",
+      "specialty": "Café et thé d'inspiration moyen-orientale",
+      "services": [
+        "Service de café et de thé"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-chai-chai",
+      "specialty": "Thé et encas sud-asiatiques",
+      "services": [
+        "Thés épicés et encas"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-dernier-arret",
+      "specialty": "Bar parisien de quartier",
+      "services": [
+        "Boissons et rencontre de quartier"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-vertige",
+      "specialty": "Bar panoramique",
+      "services": [
+        "Salon et bar dans les niveaux élevés des mégastructures"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-le-pli",
+      "specialty": "Prêt-à-porter du quotidien",
+      "services": [
+        "Basiques et vêtements économiques"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-epure",
+      "specialty": "Maison de mode parisienne",
+      "services": [
+        "Costumes, robes, tenues formelles et de soirée"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-kargo",
+      "specialty": "Vêtements utilitaires",
+      "services": [
+        "Tenues de travail et vêtements pratiques"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-rixe",
+      "specialty": "Streetwear urbain",
+      "services": [
+        "Vêtements de mode urbaine"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-n-dara",
+      "specialty": "Mode d'inspiration ouest-africaine",
+      "services": [
+        "Prêt-à-porter contemporain"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-senko",
+      "specialty": "Mode modulaire d'inspiration japonaise",
+      "services": [
+        "Vêtements modulaires et mode contemporaine"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-mue",
+      "specialty": "Vêtements techniques pour corps augmentés",
+      "services": [
+        "Tenues adaptées aux implants et prothèses"
+      ],
+      "range": "Intermédiaire à haut de gamme"
+    },
+    {
+      "id": "boutique-easymat",
+      "specialty": "Armurerie discount multimarque",
+      "services": [
+        "Équipements de base, protections et accessoires",
+        "Références d'armes D et C selon l'accès autorisé"
+      ],
+      "range": "Bon marché",
+      "catalog": "armes",
+      "note": "Les disponibilités et autorisations d'achat sont décidées en jeu."
+    },
+    {
+      "id": "boutique-apex",
+      "specialty": "Armurerie premium multimarque",
+      "services": [
+        "Matériel avancé, accompagnement personnalisé",
+        "Références de haut de gamme, accès sélectif"
+      ],
+      "range": "Premium",
+      "catalog": "armes",
+      "note": "Les armes S ne sont jamais en libre-service dès le départ."
+    },
+    {
+      "id": "boutique-kovar",
+      "specialty": "Armurerie professionnelle multimarque",
+      "services": [
+        "Conseil, équipements spécialisés et maintenance",
+        "Références de plusieurs grades selon contacts et autorisations"
+      ],
+      "range": "Intermédiaire",
+      "catalog": "armes",
+      "note": "Certains modèles sont soumis à des conditions d'accès particulières."
+    },
+    {
+      "id": "boutique-bip",
+      "specialty": "Électronique d'entrée de gamme",
+      "services": [
+        "Terminaux de base, gadgets et accessoires"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-aurys",
+      "specialty": "Électronique premium",
+      "services": [
+        "Appareils et interfaces sophistiqués",
+        "Service personnalisé"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-kubik",
+      "specialty": "Composants et maintenance électronique",
+      "services": [
+        "Pièces, personnalisation et réparation"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-fantome",
+      "specialty": "Confidentialité et sécurité numérique",
+      "services": [
+        "Chiffrement, confidentialité et sécurité informatique"
+      ],
+      "range": "Intermédiaire supérieur"
+    },
+    {
+      "id": "boutique-orbita",
+      "specialty": "Grand magasin électronique",
+      "services": [
+        "Matériel électronique généraliste"
+      ],
+      "range": "Accessible / intermédiaire"
+    },
+    {
+      "id": "boutique-obsidia",
+      "specialty": "Véhicules de prestige",
+      "services": [
+        "Showroom, personnalisation et modèles haut de gamme"
+      ],
+      "range": "Premium",
+      "catalog": "vehicules"
+    },
+    {
+      "id": "boutique-fundi",
+      "specialty": "Garage multimarque",
+      "services": [
+        "Entretien, diagnostic et maintenance automobile"
+      ],
+      "range": "Accessible / intermédiaire",
+      "catalog": "vehicules"
+    },
+    {
+      "id": "boutique-noru",
+      "specialty": "Mobilité partagée",
+      "services": [
+        "Location, abonnements et mobilité partagée"
+      ],
+      "range": "Accessible",
+      "catalog": "vehicules"
+    },
+    {
+      "id": "boutique-rafisto",
+      "specialty": "Garage économique",
+      "services": [
+        "Réparations et pièces d'occasion"
+      ],
+      "range": "Bon marché",
+      "catalog": "vehicules"
+    },
+    {
+      "id": "boutique-motera",
+      "specialty": "Concessionnaire multimarque",
+      "services": [
+        "Vente et reprise de véhicules et petits utilitaires"
+      ],
+      "range": "Intermédiaire",
+      "catalog": "vehicules"
+    },
+    {
+      "id": "boutique-lucent",
+      "specialty": "Pharmacie et soins privés",
+      "services": [
+        "Prise en charge individualisée et petits soins privés"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-hayat",
+      "specialty": "Pharmacie et soins rapides",
+      "services": [
+        "Produits de pharmacie et consultations courtes"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-soko",
+      "specialty": "Pharmacie de proximité",
+      "services": [
+        "Produits génériques et premiers soins"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-relik",
+      "specialty": "Objets anciens et de collection",
+      "services": [
+        "Articles rares, restauration et pièces de collection"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-vuelta",
+      "specialty": "Dépôt-vente et échange",
+      "services": [
+        "Reprise, échange et seconde main contrôlée"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-bis",
+      "specialty": "Brocante et seconde main",
+      "services": [
+        "Occasion multimarque et objets du quotidien"
+      ],
+      "range": "Très bon marché"
+    },
+    {
+      "id": "boutique-tena",
+      "specialty": "Réparation et reconditionnement",
+      "services": [
+        "Reconditionnement et réparation de matériel courant"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-westbridge-hotel",
+      "specialty": "Hôtellerie internationale",
+      "services": [
+        "Chambres et services hôteliers de gamme intermédiaire"
+      ],
+      "range": "Intermédiaire"
+    },
+    {
+      "id": "boutique-celeste",
+      "specialty": "Hôtellerie de prestige",
+      "services": [
+        "Suites, restaurants et salons dans les mégastructures"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-yado",
+      "specialty": "Hébergement en capsules",
+      "services": [
+        "Capsules individuelles à petit budget"
+      ],
+      "range": "Très bon marché"
+    },
+    {
+      "id": "boutique-escale",
+      "specialty": "Hébergement compact",
+      "services": [
+        "Petites chambres individuelles et fonctionnelles"
+      ],
+      "range": "Accessible"
+    },
+    {
+      "id": "boutique-pixel",
+      "specialty": "Arcades populaires",
+      "services": [
+        "Jeux rétro et futuristes, jeux de rythme",
+        "Tournois locaux"
+      ],
+      "range": "Bon marché"
+    },
+    {
+      "id": "boutique-atlas",
+      "specialty": "Divertissement sensoriel de prestige",
+      "services": [
+        "Voyages virtuels, spectacles et projections privées"
+      ],
+      "range": "Premium"
+    },
+    {
+      "id": "boutique-norebang",
+      "specialty": "Karaoké à salons privatifs",
+      "services": [
+        "Salons privés, chant et soirées en groupe"
+      ],
+      "range": "Accessible / intermédiaire"
+    },
+    {
+      "id": "boutique-nexplay",
+      "specialty": "Jeux immersifs",
+      "services": [
+        "Réalité virtuelle collective, simulations et compétitions"
+      ],
+      "range": "Intermédiaire"
+    }
+  ]
+}
