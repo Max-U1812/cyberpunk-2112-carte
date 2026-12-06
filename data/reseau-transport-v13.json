@@ -1,7 +1,7 @@
 {
   "version": "1.3",
   "status": "axes structurants approuvés par M",
-  "precision": "tracés schématiques de secteurs : ni tunnels exacts, ni guidage routier, ni réseau local exhaustif",
+  "precision": "Stations de secteur et lignes express schématiques : ni tunnels exacts, ni horaires, ni réseau local exhaustif",
   "stations": [
     {
       "id": "courbevoie",
