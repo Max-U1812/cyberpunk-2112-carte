@@ -1,0 +1,405 @@
+{
+  "version": "1.3",
+  "status": "axes structurants approuvés par M",
+  "precision": "tracés schématiques de secteurs : ni tunnels exacts, ni guidage routier, ni réseau local exhaustif",
+  "stations": [
+    {
+      "id": "courbevoie",
+      "name": "Courbevoie",
+      "zone": "F",
+      "lat": 48.8908,
+      "lng": 2.2467,
+      "sector": "Courbevoie · pôle ouest",
+      "precision": "secteur"
+    },
+    {
+      "id": "arc-gloire",
+      "name": "Arc de Gloire",
+      "zone": "B",
+      "lat": 48.8738,
+      "lng": 2.295,
+      "sector": "Place Charles-de-Gaulle · Arc de Gloire",
+      "precision": "secteur"
+    },
+    {
+      "id": "saint-lazare",
+      "name": "Saint-Lazare",
+      "zone": "B",
+      "lat": 48.8756,
+      "lng": 2.3258,
+      "sector": "Gare Saint-Lazare",
+      "precision": "secteur"
+    },
+    {
+      "id": "opera",
+      "name": "Opéra",
+      "zone": "C",
+      "lat": 48.872,
+      "lng": 2.3316,
+      "sector": "Opéra Garnier",
+      "precision": "secteur"
+    },
+    {
+      "id": "chatelet-halles",
+      "name": "Châtelet–Les Halles",
+      "zone": "A",
+      "lat": 48.8618,
+      "lng": 2.3461,
+      "sector": "Complexe des Halles",
+      "precision": "secteur"
+    },
+    {
+      "id": "republique",
+      "name": "République",
+      "zone": "A",
+      "lat": 48.8674,
+      "lng": 2.363,
+      "sector": "Place de la République · carrefour des zones",
+      "precision": "secteur"
+    },
+    {
+      "id": "bastille",
+      "name": "Bastille",
+      "zone": "D",
+      "lat": 48.853,
+      "lng": 2.3712,
+      "sector": "Place de la Bastille · côté est",
+      "precision": "secteur"
+    },
+    {
+      "id": "nation",
+      "name": "Nation",
+      "zone": "D",
+      "lat": 48.8483,
+      "lng": 2.3959,
+      "sector": "Place de la Nation",
+      "precision": "secteur"
+    },
+    {
+      "id": "vincennes",
+      "name": "Vincennes",
+      "zone": "F",
+      "lat": 48.847,
+      "lng": 2.433,
+      "sector": "Vincennes · pôle est",
+      "precision": "secteur"
+    },
+    {
+      "id": "saint-ouen",
+      "name": "Saint-Ouen",
+      "zone": "F",
+      "lat": 48.905,
+      "lng": 2.339,
+      "sector": "Puces de Saint-Ouen · pôle nord-ouest",
+      "precision": "secteur"
+    },
+    {
+      "id": "montmartre",
+      "name": "Montmartre",
+      "zone": "C",
+      "lat": 48.8897,
+      "lng": 2.338,
+      "sector": "Lamarck-Caulaincourt · pied de Montmartre",
+      "precision": "secteur"
+    },
+    {
+      "id": "gare-nord",
+      "name": "Gare du Nord",
+      "zone": "C",
+      "lat": 48.8809,
+      "lng": 2.3553,
+      "sector": "Gare du Nord",
+      "precision": "secteur"
+    },
+    {
+      "id": "saint-michel",
+      "name": "Saint-Michel",
+      "zone": "A",
+      "lat": 48.8534,
+      "lng": 2.3437,
+      "sector": "Place Saint-Michel",
+      "precision": "secteur"
+    },
+    {
+      "id": "montparnasse",
+      "name": "Montparnasse",
+      "zone": "E",
+      "lat": 48.8421,
+      "lng": 2.3219,
+      "sector": "Mégastructure Montparnasse",
+      "precision": "secteur"
+    },
+    {
+      "id": "place-italie",
+      "name": "Place d'Italie",
+      "zone": "E",
+      "lat": 48.8313,
+      "lng": 2.3553,
+      "sector": "Place d'Italie",
+      "precision": "secteur"
+    },
+    {
+      "id": "ivry",
+      "name": "Ivry-sur-Seine",
+      "zone": "F",
+      "lat": 48.8113,
+      "lng": 2.3871,
+      "sector": "Ivry-sur-Seine · pôle sud-est",
+      "precision": "secteur"
+    },
+    {
+      "id": "aubervilliers",
+      "name": "Aubervilliers",
+      "zone": "F",
+      "lat": 48.9143,
+      "lng": 2.3836,
+      "sector": "Aubervilliers · pôle nord-est",
+      "precision": "secteur"
+    },
+    {
+      "id": "bassin-villette",
+      "name": "Bassin de la Villette",
+      "zone": "C",
+      "lat": 48.8873,
+      "lng": 2.374,
+      "sector": "Bassin de la Villette",
+      "precision": "secteur"
+    },
+    {
+      "id": "gare-est",
+      "name": "Gare de l'Est",
+      "zone": "C",
+      "lat": 48.8759,
+      "lng": 2.3589,
+      "sector": "Gare de l'Est",
+      "precision": "secteur"
+    },
+    {
+      "id": "gare-lyon",
+      "name": "Gare de Lyon",
+      "zone": "D",
+      "lat": 48.8448,
+      "lng": 2.3735,
+      "sector": "Gare de Lyon",
+      "precision": "secteur"
+    },
+    {
+      "id": "bercy",
+      "name": "Bercy",
+      "zone": "D",
+      "lat": 48.8409,
+      "lng": 2.3795,
+      "sector": "Bercy",
+      "precision": "secteur"
+    },
+    {
+      "id": "bnf",
+      "name": "Bibliothèque François-Mitterrand",
+      "zone": "E",
+      "lat": 48.8299,
+      "lng": 2.3767,
+      "sector": "Bibliothèque François-Mitterrand",
+      "precision": "secteur"
+    },
+    {
+      "id": "menilmontant",
+      "name": "Ménilmontant",
+      "zone": "D",
+      "lat": 48.8664,
+      "lng": 2.383,
+      "sector": "Ménilmontant",
+      "precision": "secteur"
+    },
+    {
+      "id": "trocadero",
+      "name": "Trocadéro",
+      "zone": "B",
+      "lat": 48.863,
+      "lng": 2.287,
+      "sector": "Place du Trocadéro",
+      "precision": "secteur"
+    }
+  ],
+  "lines": [
+    {
+      "id": "X1",
+      "name": "La Transversale",
+      "subtitle": "Ouest / Est",
+      "color": "#11A6BE",
+      "stops": [
+        "courbevoie",
+        "arc-gloire",
+        "saint-lazare",
+        "opera",
+        "chatelet-halles",
+        "republique",
+        "bastille",
+        "nation",
+        "vincennes"
+      ]
+    },
+    {
+      "id": "X2",
+      "name": "La Méridienne",
+      "subtitle": "Nord / Sud",
+      "color": "#E7A338",
+      "stops": [
+        "saint-ouen",
+        "montmartre",
+        "gare-nord",
+        "chatelet-halles",
+        "saint-michel",
+        "montparnasse",
+        "place-italie",
+        "ivry"
+      ]
+    },
+    {
+      "id": "X3",
+      "name": "L'Artère",
+      "subtitle": "Nord-Est / Sud-Est",
+      "color": "#63B78D",
+      "stops": [
+        "aubervilliers",
+        "bassin-villette",
+        "gare-est",
+        "republique",
+        "bastille",
+        "gare-lyon",
+        "bercy",
+        "bnf",
+        "ivry"
+      ]
+    },
+    {
+      "id": "X4",
+      "name": "La Ceinture",
+      "subtitle": "Boucle orbitale",
+      "color": "#B17DDF",
+      "stops": [
+        "saint-ouen",
+        "gare-nord",
+        "bassin-villette",
+        "menilmontant",
+        "nation",
+        "bercy",
+        "bnf",
+        "place-italie",
+        "montparnasse",
+        "trocadero",
+        "arc-gloire",
+        "saint-ouen"
+      ]
+    }
+  ],
+  "roadCorridors": [
+    {
+      "id": "ouest",
+      "name": "Corridor ouest",
+      "description": "Connexion vers Courbevoie via l'Arc de Gloire.",
+      "points": [
+        [
+          48.8618,
+          2.3461
+        ],
+        [
+          48.869,
+          2.315
+        ],
+        [
+          48.8738,
+          2.295
+        ],
+        [
+          48.881,
+          2.275
+        ],
+        [
+          48.8908,
+          2.2467
+        ]
+      ]
+    },
+    {
+      "id": "nord",
+      "name": "Corridor nord",
+      "description": "Connexion logistique via Gare du Nord, Aubervilliers et le secteur de Gonesse.",
+      "points": [
+        [
+          48.8674,
+          2.363
+        ],
+        [
+          48.8809,
+          2.3553
+        ],
+        [
+          48.894,
+          2.367
+        ],
+        [
+          48.9143,
+          2.3836
+        ],
+        [
+          48.9445,
+          2.407
+        ],
+        [
+          48.983,
+          2.442
+        ]
+      ]
+    },
+    {
+      "id": "est",
+      "name": "Corridor est",
+      "description": "Connexion vers Nation et Vincennes.",
+      "points": [
+        [
+          48.8618,
+          2.3461
+        ],
+        [
+          48.853,
+          2.3712
+        ],
+        [
+          48.8483,
+          2.3959
+        ],
+        [
+          48.847,
+          2.433
+        ]
+      ]
+    },
+    {
+      "id": "sud",
+      "name": "Corridor sud",
+      "description": "Connexion des grands axes vers Bercy et Ivry-sur-Seine.",
+      "points": [
+        [
+          48.853,
+          2.3712
+        ],
+        [
+          48.8448,
+          2.3735
+        ],
+        [
+          48.8409,
+          2.3795
+        ],
+        [
+          48.828,
+          2.386
+        ],
+        [
+          48.8113,
+          2.3871
+        ]
+      ]
+    }
+  ]
+}
