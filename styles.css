@@ -21,3 +21,20 @@
 .zone-letter{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#10222bdc;border:1px solid var(--zone-ink);color:var(--zone-ink);font-weight:850;font-size:17px;box-shadow:0 2px 14px #0008}
 @media(max-width:850px){.zone-toggle{right:13px;top:96px;font-size:9px;padding:9px}.zone-legend{right:13px;top:138px;width:215px}}
 @media(max-width:650px){.zone-toggle{top:52px;right:10px;padding:8px;font-size:9px}.zone-legend{top:90px;right:10px;width:205px;padding:10px}.zone-legend-row{font-size:9px}.zone-legend-title{font-size:9px}}
+
+/* V0.7 — calques d'essai superposables, sans masquer le territoire extérieur. */
+.map-layer-controls{position:absolute;z-index:530;top:104px;right:22px;display:flex;flex-direction:column;align-items:stretch;gap:7px;max-height:calc(100% - 190px);width:244px;overflow-y:auto;scrollbar-width:thin;pointer-events:none}
+.map-layer-controls > *{pointer-events:auto}
+.map-layer-controls .zone-toggle{position:static;width:100%;margin:0;text-align:center;flex:none}
+.map-layer-controls .zone-legend{position:static;top:auto;right:auto;width:100%;box-shadow:0 7px 25px #0006;flex:none}
+.perimeter-toggle{font-size:10px;font-weight:800;letter-spacing:.08em;padding:11px 9px;border:1px solid #94734e;border-radius:3px;color:#edc896;background:#382918e8;box-shadow:0 6px 20px #0005}
+.perimeter-toggle:hover{background:#52391c}
+.perimeter-toggle[aria-pressed="true"]{border-color:#f1bf79;background:#624525;color:#fff4db}
+.perimeter-toggle:disabled{opacity:.65;cursor:progress}
+.perimeter-explainer[hidden]{display:none!important}
+.perimeter-explainer{display:flex;flex-direction:column;gap:8px;background:#1a1b1cf0;border:1px solid #816346;border-radius:3px;padding:12px 13px;color:#c2b6a8;font-size:10px;line-height:1.55;flex:none;box-shadow:0 7px 25px #0006}
+.perimeter-explainer strong{color:#ecc89a;letter-spacing:.08em;font-size:9px}
+.perimeter-anchor-tooltip{background:#352717e9;color:#ffe4ad;border:1px solid #d5ab73;border-radius:3px;font-size:11px;font-weight:800;box-shadow:0 4px 12px #0005;padding:4px 6px}
+.perimeter-anchor-tooltip::before{border-top-color:#d5ab73!important}
+@media(max-width:850px){.map-layer-controls{top:96px;right:13px;width:215px}}
+@media(max-width:650px){.map-layer-controls{top:52px;right:10px;width:205px;max-height:calc(100% - 145px)}.perimeter-toggle{font-size:9px;padding:9px}.map-layer-controls .zone-toggle{font-size:9px;padding:9px}}
