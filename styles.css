@@ -640,3 +640,96 @@
   .quartier-nav-zone{font-size:8px;padding:5px 5px}
   .quartier-nav-button{min-height:30px}
 }
+
+/* V1.6 — fiches publiques : informations utiles, sans encombrer la carte.
+   La carte garde les mêmes marqueurs ; seuls les popups gagnent en contenu. */
+.place-popup{min-width:0;max-width:335px;line-height:1.45}
+.place-popup .popup-desc{max-width:330px;margin-top:8px}
+.place-specialty{
+  margin-top:9px;
+  padding:7px 9px;
+  background:#102a38;
+  border-left:3px solid #65ceda;
+  border-radius:2px;
+  font-size:12px;
+  font-weight:750;
+  color:#daf3f5;
+}
+.place-range{
+  display:inline-flex;
+  margin-top:10px;
+  padding:5px 8px;
+  border:1px solid #446474;
+  border-radius:3px;
+  background:#172838;
+  color:#e4cf9f;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.06em;
+}
+.place-services{margin-top:11px}
+.place-services strong{
+  color:#83cdd6;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.06em;
+}
+.place-services ul{
+  margin:6px 0 0;
+  padding-left:19px;
+  color:#cedfe6;
+  font-size:11px;
+  line-height:1.55;
+}
+.place-services li{padding:1px 0}
+.place-advice{
+  margin-top:10px;
+  padding:7px 9px;
+  border-left:2px solid #a48b66;
+  background:#2b2926;
+  color:#d5c6ab;
+  font-size:10px;
+  line-height:1.5;
+}
+.place-catalog{
+  display:block;
+  margin-top:12px;
+  padding:10px 11px;
+  border:1px solid #4d9fae;
+  border-radius:3px;
+  background:#174455;
+  color:#e4ffff!important;
+  text-decoration:none!important;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.04em;
+  line-height:1.45;
+}
+.place-catalog:hover,.place-catalog:focus-visible{
+  background:#246477;
+  border-color:#91f0e9;
+  outline-offset:2px;
+}
+.place-catalog-note{
+  margin:7px 0 0;
+  font-size:9px;
+  line-height:1.45;
+  color:#a5bac4;
+}
+.leaflet-popup-content:has(.place-popup){
+  width:min(340px,calc(100vw - 106px))!important;
+  max-width:min(340px,calc(100vw - 106px));
+  max-height:min(420px,65dvh);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#446c7b transparent;
+}
+@media(max-width:650px){
+  .leaflet-popup-content:has(.place-popup){
+    width:min(305px,calc(100vw - 95px))!important;
+    max-height:55dvh;
+  }
+  .place-specialty{font-size:11px}
+  .place-catalog{font-size:9px}
+}
