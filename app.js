@@ -22,6 +22,35 @@
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
 
+  /* Ne pas réinitialiser la vue sur le périmètre si un utilisateur a déjà
+     demandé une navigation avant le chargement de la géographie. */
+  let navigatedBeforeGeography = false;
+  map.on("movestart", () => { navigatedBeforeGeography = true; });
+
+  /* Une sélection rapide de plusieurs lieux ne doit pas ouvrir une ancienne
+     fiche lorsque le mouvement de carte suivant se termine. */
+  let pendingPopup = null;
+  function cancelPendingPopup() {
+    if (pendingPopup) map.off("moveend",pendingPopup);
+    pendingPopup = null;
+  }
+  function focusOnPlace(lat,lng,zoom,popupContent,maxWidth=300) {
+    cancelPendingPopup();
+    const open = () => {
+      pendingPopup = null;
+      L.popup({maxWidth}).setLatLng([lat,lng])
+        .setContent(popupContent).openOn(map);
+    };
+    if (map.getZoom() >= zoom &&
+        map.getCenter().distanceTo([lat,lng]) < 30) {
+      open();
+    } else {
+      pendingPopup = open;
+      map.once("moveend",open);
+      map.flyTo([lat,lng],zoom,{duration:.7});
+    }
+  }
+
   /* V0.8 — sept macro-zones colorées. A–E suivent encore les arrondissements
      contemporains; la frontière F/G est une PROPOSITION de travail.
      Le contour extérieur a été accepté visuellement par M. */
@@ -173,7 +202,7 @@
     zoneToggle.disabled = false;
     perimeterToggle.disabled = false;
     syncLayers();
-    map.fitBounds(perimeterBounds,{padding:[22,22]});
+    if (!navigatedBeforeGeography) map.fitBounds(perimeterBounds,{padding:[22,22]});
   })
   .catch(error => {
     console.warn("Chargement de la géographie A–G impossible", error);
@@ -196,7 +225,7 @@
   const railPane = map.createPane("metro-routes");
   railPane.style.zIndex = "415";
   const metroStationPane = map.createPane("metro-stations");
-  metroStationPane.style.zIndex = "465";
+  metroStationPane.style.zIndex = "625";
   const metroGroup = L.layerGroup();
   let transportData = null;
   let metroVisible = true;
@@ -245,18 +274,47 @@
         '<div class="popup-note">Tracé schématique entre pôles. Aucun temps de trajet ni tunnel exact n’est fixé.</div>')
         .addTo(metroGroup);
     }
+    /* Tronçons partagés : un rendu alterné rend les deux lignes visibles,
+       même si leur chemin se superpose exactement sur la carte. */
+    const shared = new Map();
+    for (const line of transportData.lines) {
+      if (!enabledLines.has(line.id)) continue;
+      for (let i=1;i<line.stops.length;i++) {
+        const a=line.stops[i-1],b=line.stops[i];
+        const key=[a,b].sort().join("|");
+        if (!shared.has(key)) shared.set(key,{a,b,lines:[]});
+        shared.get(key).lines.push(line);
+      }
+    }
+    for (const segment of shared.values()) {
+      if (segment.lines.length<2) continue;
+      const a=stationsById.get(segment.a);
+      const b=stationsById.get(segment.b);
+      const coords=[[a.lat,a.lng],[b.lat,b.lng]];
+      L.polyline(coords,{
+        pane:"metro-routes",color:"#071721",weight:8,
+        opacity:.95,interactive:false,lineCap:"round"
+      }).addTo(metroGroup);
+      segment.lines.forEach((line,i) => {
+        L.polyline(coords,{
+          pane:"metro-routes",color:line.color,weight:5,
+          opacity:1,dashArray:"12 12",dashOffset:String(i*12),
+          interactive:false,lineCap:"butt"
+        }).addTo(metroGroup);
+      });
+    }
     /* Les pôles apparaissent après zoom pour éviter 24 épingles en vue générale. */
     if (map.getZoom() >= 11) {
       for (const station of transportData.stations) {
         const served = linesForStation(station).filter(line=>enabledLines.has(line.id));
         if (!served.length) continue;
-        const isTransfer = linesForStation(station).length > 1;
+        const isTransfer = served.length > 1;
         const color = isTransfer ? "#fff0cb" : served[0].color;
         L.circleMarker([station.lat,station.lng],{
           pane:"metro-stations",radius:isTransfer?7:5,
           color,fillColor:"#0b1824",fillOpacity:1,
           weight:isTransfer?3:2,opacity:1
-        }).bindTooltip(safeText(station.name)+" · "+safeText(linesForStation(station)
+        }).bindTooltip(safeText(station.name)+" · "+safeText(served
           .map(l=>l.id).join(" / ")),{direction:"top",className:"metro-station-tooltip"})
           .bindPopup(stationPopup(station),{maxWidth:310})
           .addTo(metroGroup);
@@ -267,7 +325,7 @@
   function refreshMetroControls() {
     transportToggle.disabled = !transportData;
     stationJump.disabled = !transportData;
-    metroFocus.disabled = !transportData;
+    metroFocus.disabled = !transportData || !metroVisible || enabledLines.size===0;
     transportToggle.setAttribute("aria-pressed",String(metroVisible));
     transportToggle.textContent = metroVisible
       ? "▤ MASQUER LE MÉTRO EXPRESS" : "▤ AFFICHER LE MÉTRO EXPRESS";
@@ -291,8 +349,13 @@
       });
       metroLines.appendChild(button);
     }
-    metroSummary.textContent = transportData.stations.length+
-      " stations · 13 correspondances · "+enabledLines.size+"/4 lignes";
+    const selected = transportData.lines.filter(l=>enabledLines.has(l.id));
+    const visibleStations = new Set(selected.flatMap(l=>l.stops));
+    const visibleTransfers = transportData.stations.filter(station=>
+      selected.filter(line=>line.stops.includes(station.id)).length>1).length;
+    metroSummary.textContent = visibleStations.size+"/"+transportData.stations.length+
+      " stations · "+visibleTransfers+" correspondances · "+
+      enabledLines.size+"/"+transportData.lines.length+" lignes";
     transportStatus.textContent = "4 LIGNES EXPRESS";
   }
   transportToggle.addEventListener("click",() => {
@@ -302,6 +365,7 @@
   });
   metroFocus.addEventListener("click",() => {
     if (!transportData) return;
+    cancelPendingPopup();
     const validIds = new Set(transportData.lines
       .filter(line=>enabledLines.has(line.id)).flatMap(line=>line.stops));
     const stations = transportData.stations.filter(s=>validIds.has(s.id));
@@ -317,19 +381,10 @@
     metroVisible = true;
     for (const line of linesForStation(station)) enabledLines.add(line.id);
     refreshMetroControls();
-    const open = () => L.popup({maxWidth:310})
-      .setLatLng([station.lat,station.lng]).setContent(stationPopup(station))
-      .openOn(map);
-    if (map.getZoom()>=14 && map.getCenter().distanceTo([station.lat,station.lng])<30) {
-      renderMetro();
-      open();
-    } else {
-      map.once("moveend",open);
-      map.flyTo([station.lat,station.lng],14,{duration:.7});
-    }
+    focusOnPlace(station.lat,station.lng,14,stationPopup(station),310);
   });
   map.on("zoomend",renderMetro);
-  fetch("./data/reseau-transport-v13.json?v=131",{cache:"no-cache"})
+  fetch("./data/reseau-transport-v13.json?v=14",{cache:"no-cache"})
     .then(r=>{if(!r.ok)throw new Error("Réseau HTTP "+r.status);return r.json();})
     .then(data=>{
       if (!data || !Array.isArray(data.stations) ||
@@ -604,15 +659,7 @@
       button.append(code,content);
       button.addEventListener("click",() => {
         const zoom = Math.max(map.getZoom(),cat.minZoom,15);
-        const open = () => L.popup({maxWidth:300})
-          .setLatLng([place.lat,place.lng]).setContent(placePopup(place)).openOn(map);
-        if (map.getZoom() >= zoom &&
-            map.getCenter().distanceTo([place.lat,place.lng]) < 30) {
-          open();
-        } else {
-          map.once("moveend",open);
-          map.flyTo([place.lat,place.lng],zoom,{duration:.7});
-        }
+        focusOnPlace(place.lat,place.lng,zoom,placePopup(place),300);
       });
       list.appendChild(button);
     }
@@ -620,12 +667,14 @@
   }
 
   reset.addEventListener("click",() => {
+    cancelPendingPopup();
     map.closePopup();
     if (perimeterBounds) map.fitBounds(perimeterBounds,{padding:[22,22]});
     else map.flyTo(HOME,ZOOM,{duration:.7});
   });
   search.addEventListener("input",renderPlaces);
   zoneFilter.addEventListener("change",() => {
+    cancelPendingPopup();
     renderPlaces();
     if (!zoneFilter.value || searchValue()) return;
     const matches = matchingPlaces();
