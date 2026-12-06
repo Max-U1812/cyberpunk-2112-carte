@@ -21,8 +21,8 @@
     crossOrigin:true
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
-  /* La Seine : lignes issues d'OpenStreetMap (ODbL), instantané juillet 2020,
-     stockées dans le dépôt. Tracé réel de référence et non modification canonique 2112. */
+  /* Seine V0.4 — ruban cartographique continu approximatif, dérivé de lignes
+     OpenStreetMap ODbL 2020. Ce n'est pas le contour réel des berges. */
   const waterPane = map.createPane("hydrography");
   waterPane.style.zIndex = "410";
   waterPane.style.pointerEvents = "none";
@@ -32,25 +32,23 @@
       if (element) element.textContent = message;
     }
   }
-  fetch("./data/seine-osm.geojson?v=03", {cache: "no-cache"})
+  fetch("./data/seine-ruban-v04.geojson?v=04", {cache: "no-cache"})
     .then(response => { if (!response.ok) throw new Error("Seine HTTP " + response.status); return response.json(); })
     .then(geojson => {
-      if (!geojson || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features) || !geojson.features.length) {
-        throw new Error("Tracé de la Seine invalide");
-      }
-      /* Deux passes pour faire ressortir le fleuve sur le fond urbain sombre. */
+      if (!geojson || geojson.type !== "FeatureCollection" || !geojson.features?.length ||
+          geojson.features.some(f => f.geometry?.type !== "Polygon")) throw new Error("GeoJSON Seine invalide");
       L.geoJSON(geojson, {
         pane: "hydrography", interactive: false,
-        style: {color: "#177b9a", weight: 10, opacity: .46, lineCap: "round", lineJoin: "round"}
+        style: {
+          fillColor: "#215774", fillOpacity: .88,
+          color: "#5c9db8", weight: 1.5, opacity: .8,
+          lineJoin: "round", lineCap: "round"
+        }
       }).addTo(map);
-      L.geoJSON(geojson, {
-        pane: "hydrography", interactive: false,
-        style: {color: "#72dceb", weight: 3.5, opacity: .95, lineCap: "round", lineJoin: "round"}
-      }).addTo(map);
-      setHydroStatus("SEINE · ACTIVE");
+      setHydroStatus("SEINE · RUBAN V0.4");
     })
     .catch(error => {
-      console.warn("Tracé de la Seine : chargement impossible", error);
+      console.warn("Seine : chargement impossible", error);
       setHydroStatus("SEINE · NON CHARGÉE");
     });
 
