@@ -22,37 +22,49 @@
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
 
-  // Prévisualisation facultative : zones A–E calquées sur les arrondissements actuels.
-  // Ce ne sont PAS des frontières administratives canoniques de Paris 2112.
+  /* V0.8 — sept macro-zones colorées. A–E suivent encore les arrondissements
+     contemporains; la frontière F/G est une PROPOSITION de travail.
+     Le contour extérieur a été accepté visuellement par M. */
   const zoneToggle = document.getElementById("toggle-zones");
   const zoneLegend = document.getElementById("zone-legend");
+  const perimeterToggle = document.getElementById("toggle-perimeter");
+  const perimeterExplainer = document.getElementById("perimeter-explainer");
+  const zonePaintPane = map.createPane("zone-paint");
+  zonePaintPane.style.zIndex = "330";
+  zonePaintPane.style.pointerEvents = "none";
   const zonePane = map.createPane("zone-boundaries");
   zonePane.style.zIndex = "350";
   zonePane.style.pointerEvents = "none";
   const zoneLabelPane = map.createPane("zone-labels");
   zoneLabelPane.style.zIndex = "440";
   zoneLabelPane.style.pointerEvents = "none";
-  const zoneLayer = L.layerGroup();
-  let zonesAreLoaded = false;
-  let zonesAreLoading = false;
-  let zonesVisible = false;
+  const outsidePane = map.createPane("outer-mask");
+  outsidePane.style.zIndex = "500";
+  outsidePane.style.pointerEvents = "none";
+  const perimeterPane = map.createPane("perimeter-border");
+  perimeterPane.style.zIndex = "510";
+  perimeterPane.style.pointerEvents = "none";
+
+  const zoneGroup = L.layerGroup();
+  const perimeterGroup = L.layerGroup();
+  let zonesVisible = true;
+  let perimeterVisible = true;
+  let geographyReady = false;
+  let perimeterBounds = null;
   const zoneInfo = [
     {id:"A", name:"Centre historique et populaire", color:"#559CAD", center:[48.8547,2.3435]},
     {id:"B", name:"Cœur des affaires", color:"#AA8BAF", center:[48.865,2.290]},
     {id:"C", name:"Nord industriel et transports", color:"#809FB5", center:[48.882,2.362]},
     {id:"D", name:"Est résidentiel et culturel", color:"#C09478", center:[48.851,2.397]},
-    {id:"E", name:"Sud technologique et vertical", color:"#72AA93", center:[48.837,2.318]}
+    {id:"E", name:"Sud technologique et vertical", color:"#72AA93", center:[48.837,2.318]},
+    {id:"F", name:"Couronne périurbaine", color:"#B5A16B", center:[48.960,2.300]},
+    {id:"G", name:"Marges extérieures", color:"#A97465", center:[48.787,2.628]}
   ];
-  function refreshZoneToggle() {
-    zoneToggle.setAttribute("aria-pressed", String(zonesVisible));
-    zoneToggle.textContent = zonesAreLoading ? "◫ CHARGEMENT..." :
-      zonesVisible ? "◫ MASQUER LES ZONES" : "◫ AFFICHER ZONES A–E";
-    zoneLegend.hidden = !zonesVisible;
-  }
+
   zoneLegend.replaceChildren();
   const legendIntro = document.createElement("div");
   legendIntro.className = "zone-legend-title";
-  legendIntro.textContent = "ZONES · TRACÉS PROVISOIRES";
+  legendIntro.textContent = "SEPT ZONES · PARIS 2112";
   zoneLegend.appendChild(legendIntro);
   for (const z of zoneInfo) {
     const row = document.createElement("div");
@@ -67,142 +79,109 @@
   }
   const zoneFoot = document.createElement("p");
   zoneFoot.className = "zone-legend-foot";
-  zoneFoot.textContent = "Contours contemporains indicatifs · © Ville de Paris / ODbL · F et G à définir.";
+  zoneFoot.textContent = "A–E : contours 2026 indicatifs (Ville de Paris). F/G : séparation proposée, non validée. © Ville de Paris / ODbL.";
   zoneLegend.appendChild(zoneFoot);
-  zoneToggle.addEventListener("click", () => {
-    if (zonesAreLoading) return;
-    if (zonesVisible) {
-      zonesVisible = false;
-      map.removeLayer(zoneLayer);
-      refreshZoneToggle();
-      return;
-    }
-    zonesVisible = true;
-    if (zonesAreLoaded) {
-      zoneLayer.addTo(map);
-      refreshZoneToggle();
-      return;
-    }
-    zonesAreLoading = true;
-    refreshZoneToggle();
-    fetch("./data/zones-paris-provisoires.geojson?v=06")
-      .then(response => {if (!response.ok) throw new Error("Zones HTTP " + response.status); return response.json();})
-      .then(geojson => {
-        if (!Array.isArray(geojson.features) || geojson.features.length !== 20) throw new Error("Zonage incomplet");
-        L.geoJSON(geojson, {
-          pane:"zone-boundaries",
-          interactive:false,
-          style: feature => ({
-            color:feature.properties.fill, weight:1.2, opacity:.58,
-            dashArray:"4 5", fillColor:feature.properties.fill, fillOpacity:.10
-          })
-        }).addTo(zoneLayer);
-        for (const z of zoneInfo) {
-          L.marker(z.center, {
-            interactive:false, keyboard:false, pane:"zone-labels",
-            icon:L.divIcon({
-              className:"zone-marker",
-              html:'<span class="zone-letter" style="--zone-ink:' + z.color + '">' + z.id + '</span>',
-              iconSize:[35,35], iconAnchor:[17,17]
-            })
-          }).addTo(zoneLayer);
-        }
-        zonesAreLoaded = true;
-        if (zonesVisible) zoneLayer.addTo(map);
-      })
-      .catch(error => {
-        console.warn("Zones A–E indisponibles", error);
-        zonesVisible = false;
-        zoneToggle.textContent = "⚠ ZONES INDISPONIBLES";
-      })
-      .finally(() => {
-        zonesAreLoading = false;
-        if (zonesAreLoaded) refreshZoneToggle();
-        else zoneLegend.hidden = true;
-      });
-  });
-  refreshZoneToggle();
 
-  /* V0.7 — contour extérieur PROPOSÉ, en attente d'arbitrage du MJ.
-     Aucun masquage ni limite de navigation avant validation explicite de M. */
-  const perimeterToggle = document.getElementById("toggle-perimeter");
-  const perimeterExplainer = document.getElementById("perimeter-explainer");
-  const perimeterPane = map.createPane("perimeter-preview");
-  perimeterPane.style.zIndex = "395";
-  perimeterPane.style.pointerEvents = "none";
-  const perimeterGroup = L.layerGroup();
-  let perimeterReady = false;
-  let perimeterLoading = false;
-  let perimeterVisible = false;
-  let perimeterBounds = null;
-  let perimeterError = false;
-  function refreshPerimeterToggle() {
-    perimeterToggle.disabled = perimeterLoading;
+  function syncLayers() {
+    if (geographyReady) {
+      if (zonesVisible) zoneGroup.addTo(map);
+      else map.removeLayer(zoneGroup);
+      if (perimeterVisible) perimeterGroup.addTo(map);
+      else map.removeLayer(perimeterGroup);
+    }
+    zoneToggle.setAttribute("aria-pressed", String(zonesVisible));
+    zoneToggle.textContent = zonesVisible ? "◫ MASQUER LES ZONES A–G" : "◫ AFFICHER LES ZONES A–G";
+    zoneLegend.hidden = !zonesVisible || !geographyReady;
     perimeterToggle.setAttribute("aria-pressed", String(perimeterVisible));
-    perimeterToggle.textContent = perimeterLoading ? "◇ CHARGEMENT..." :
-      perimeterVisible ? "◇ MASQUER LE PÉRIMÈTRE" :
-      perimeterError ? "⚠ RÉESSAYER LE PÉRIMÈTRE" : "◇ VOIR PÉRIMÈTRE PROPOSÉ";
-    perimeterExplainer.hidden = !perimeterVisible;
+    perimeterToggle.textContent = perimeterVisible ? "◇ AFFICHER L'EXTÉRIEUR" : "◇ MASQUER L'EXTÉRIEUR";
+    perimeterExplainer.hidden = !perimeterVisible || !geographyReady;
   }
-  perimeterToggle.addEventListener("click", () => {
-    if (perimeterLoading) return;
-    if (perimeterVisible) {
-      map.removeLayer(perimeterGroup);
-      perimeterVisible = false;
-      refreshPerimeterToggle();
-      return;
-    }
-    perimeterVisible = true;
-    if (perimeterReady) {
-      perimeterGroup.addTo(map);
-      if (perimeterBounds) map.fitBounds(perimeterBounds, {padding:[28,28]});
-      refreshPerimeterToggle();
-      return;
-    }
-    perimeterLoading = true;
-    perimeterError = false;
-    refreshPerimeterToggle();
-    fetch("./data/perimetre-proposition-v07.geojson?v=07", {cache:"no-cache"})
-      .then(response => {if (!response.ok) throw new Error("Périmètre HTTP " + response.status); return response.json();})
-      .then(data => {
-        if (data.type !== "FeatureCollection" || !Array.isArray(data.features)) throw new Error("Données de périmètre invalides");
-        const polygon = data.features.find(f => f.geometry?.type === "Polygon");
-        const points = data.features.filter(f => f.geometry?.type === "Point");
-        if (!polygon || polygon.geometry.coordinates[0]?.length < 8 || points.length !== 4)
-          throw new Error("Périmètre incomplet");
-        const poly = L.geoJSON(polygon, {
-          pane:"perimeter-preview", interactive:false,
-          style:{color:"#f5bf7d",weight:3.2,opacity:.94,dashArray:"10 7",
-                 fillColor:"#b18b5c",fillOpacity:.045,lineCap:"round",lineJoin:"round"}
-        }).addTo(perimeterGroup);
-        perimeterBounds = poly.getBounds();
-        for (const point of points) {
-          const [lng, lat] = point.geometry.coordinates;
-          const name = String(point.properties?.name || "Repère");
-          const dot = L.circleMarker([lat,lng], {
-            pane:"perimeter-preview",radius:5,interactive:false,keyboard:false,
-            color:"#fff0d6",weight:2,fillColor:"#d79b53",fillOpacity:1
-          }).addTo(perimeterGroup);
-          dot.bindTooltip(name, {
-            permanent:true,direction:"top",opacity:.95,offset:[0,-4],
-            className:"perimeter-anchor-tooltip"
-          });
-        }
-        perimeterReady = true;
-        if (perimeterVisible) perimeterGroup.addTo(map);
-        map.fitBounds(perimeterBounds, {padding:[28,28]});
-      })
-      .catch(error => {
-        console.warn("Aperçu de périmètre indisponible", error);
-        perimeterVisible = false;
-        perimeterError = true;
-      })
-      .finally(() => {
-        perimeterLoading = false;
-        refreshPerimeterToggle();
-      });
+  zoneToggle.addEventListener("click", () => {
+    zonesVisible = !zonesVisible;
+    syncLayers();
   });
-  refreshPerimeterToggle();
+  perimeterToggle.addEventListener("click", () => {
+    perimeterVisible = !perimeterVisible;
+    syncLayers();
+  });
+  zoneToggle.disabled = true;
+  perimeterToggle.disabled = true;
+  syncLayers();
+
+  const fetchGeo = async path => {
+    const response = await fetch(path, {cache:"no-cache"});
+    if (!response.ok) throw new Error("Géographie HTTP " + response.status + " — " + path);
+    return response.json();
+  };
+  Promise.all([
+    fetchGeo("./data/zones-paris-provisoires.geojson?v=08"),
+    fetchGeo("./data/zones-fg-provisoires-v08.geojson?v=08"),
+    fetchGeo("./data/perimetre-proposition-v07.geojson?v=08")
+  ])
+  .then(([cityZones, outerZones, perimeter]) => {
+    if (!Array.isArray(cityZones.features) || cityZones.features.length !== 20 ||
+        !Array.isArray(outerZones.features) || outerZones.features.length !== 2 ||
+        !Array.isArray(perimeter.features)) throw new Error("Sept zones : données incomplètes");
+    const envelope = perimeter.features.find(feature => feature.geometry?.type === "Polygon");
+    if (!envelope || envelope.geometry.coordinates[0]?.length < 8)
+      throw new Error("Frontière extérieure introuvable");
+
+    /* F et G, sous le Paris intramuros : polygones avec trous (Paris, puis F). */
+    L.geoJSON(outerZones, {
+      pane:"zone-paint",interactive:false,
+      style: feature => ({
+        color:feature.properties.fill, weight:2.2,opacity:.83,
+        dashArray:"6 5",fillColor:feature.properties.fill,fillOpacity:.28,
+        fillRule:"evenodd",lineJoin:"round"
+      })
+    }).addTo(zoneGroup);
+    L.geoJSON(cityZones, {
+      pane:"zone-boundaries",interactive:false,
+      style: feature => ({
+        color:feature.properties.fill,weight:1.35,opacity:.88,
+        fillColor:feature.properties.fill,fillOpacity:.24,
+        fillRule:"evenodd",lineJoin:"round"
+      })
+    }).addTo(zoneGroup);
+    for (const z of zoneInfo) {
+      L.marker(z.center, {
+        interactive:false,keyboard:false,pane:"zone-labels",
+        icon:L.divIcon({
+          className:"zone-marker",
+          html:'<span class="zone-letter" style="--zone-ink:' + z.color + '">' + z.id + '</span>',
+          iconSize:[35,35],iconAnchor:[17,17]
+        })
+      }).addTo(zoneGroup);
+    }
+
+    /* Inverse masque : la géographie située hors de la frontière apparaît noire,
+       sans supprimer les données de fond ni gêner l'usage des contrôles. */
+    const borderCoords = envelope.geometry.coordinates[0].map(([lng,lat]) => [lat,lng]);
+    const worldFrame = [[-85,-179],[-85,179],[85,179],[85,-179]];
+    L.polygon([worldFrame,borderCoords], {
+      pane:"outer-mask",interactive:false,
+      stroke:false,fill:true,fillColor:"#050b12",fillOpacity:.98,
+      fillRule:"evenodd",smoothFactor:0
+    }).addTo(perimeterGroup);
+    const border = L.polygon(borderCoords, {
+      pane:"perimeter-border",interactive:false,
+      color:"#e4b580",weight:2.8,opacity:.92,dashArray:"8 5",
+      fill:false,lineCap:"round",lineJoin:"round"
+    }).addTo(perimeterGroup);
+    perimeterBounds = border.getBounds();
+    geographyReady = true;
+    zoneToggle.disabled = false;
+    perimeterToggle.disabled = false;
+    syncLayers();
+    map.fitBounds(perimeterBounds,{padding:[22,22]});
+  })
+  .catch(error => {
+    console.warn("Chargement de la géographie A–G impossible", error);
+    zoneToggle.textContent = "⚠ ZONES A–G INDISPONIBLES";
+    perimeterToggle.textContent = "⚠ CONTOUR INDISPONIBLE";
+    zoneLegend.hidden = true;
+    perimeterExplainer.hidden = true;
+  });
 
   let allPlaces = [];
   let activeFilter = "all";
@@ -250,7 +229,11 @@
       list.appendChild(button);
     });
   }
-  reset.addEventListener("click",()=>{map.closePopup();map.flyTo(HOME,ZOOM,{duration:.7});});
+  reset.addEventListener("click",()=>{
+    map.closePopup();
+    if (perimeterBounds) map.fitBounds(perimeterBounds,{padding:[22,22]});
+    else map.flyTo(HOME,ZOOM,{duration:.7});
+  });
   search.addEventListener("input",render);
   updateFilters();
   fetch("./data/lieux-publics.json",{cache:"no-cache"})
