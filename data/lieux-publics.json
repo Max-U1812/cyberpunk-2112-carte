@@ -1,0 +1,92 @@
+[
+  {
+    "id": "notre-dame",
+    "name": "Notre-Dame",
+    "category": "repere",
+    "zone": "A",
+    "lat": 48.853,
+    "lng": 2.3499,
+    "description": "Repère patrimonial de Paris, préservé dans un centre densifié et verticalisé."
+  },
+  {
+    "id": "les-halles",
+    "name": "Les Halles",
+    "category": "repere",
+    "zone": "A",
+    "lat": 48.8626,
+    "lng": 2.3444,
+    "description": "Complexe commercial majeur du centre historique, reconfiguré en 2112."
+  },
+  {
+    "id": "arc-gloire",
+    "name": "Arc de Gloire",
+    "category": "repere",
+    "zone": "B",
+    "lat": 48.8738,
+    "lng": 2.295,
+    "description": "Monument brutaliste emblématique, à l'emplacement historique de l'Arc de Triomphe."
+  },
+  {
+    "id": "tour-eiffel",
+    "name": "Hologramme de la tour Eiffel",
+    "category": "repere",
+    "zone": "B",
+    "lat": 48.8584,
+    "lng": 2.2945,
+    "description": "Reproduction holographique située à l'emplacement de la tour Eiffel disparue."
+  },
+  {
+    "id": "gare-nord",
+    "name": "Gare du Nord",
+    "category": "repere",
+    "zone": "C",
+    "lat": 48.8809,
+    "lng": 2.3553,
+    "description": "Grande gare conservée et modernisée, au cœur des flux urbains et logistiques."
+  },
+  {
+    "id": "sacre-coeur",
+    "name": "Sacré-Cœur",
+    "category": "repere",
+    "zone": "C",
+    "lat": 48.8867,
+    "lng": 2.3431,
+    "description": "Monument conservé au sommet de Montmartre, dans un environnement plus dégagé."
+  },
+  {
+    "id": "dsu-republique",
+    "name": "Siège central de la DSU",
+    "category": "institution",
+    "zone": "D",
+    "lat": 48.8674,
+    "lng": 2.363,
+    "description": "Siège principal de la Direction de Sûreté Urbaine, situé dans le secteur de République."
+  },
+  {
+    "id": "commissariat-halles",
+    "name": "Commissariat des Halles",
+    "category": "institution",
+    "zone": "A",
+    "lat": 48.8628,
+    "lng": 2.3443,
+    "description": "Grand commissariat de la DSU associé au secteur des Halles."
+  },
+  {
+    "id": "hopital-est",
+    "name": "Hôpital de l’Est",
+    "category": "sante",
+    "zone": "D",
+    "lat": 48.8486,
+    "lng": 2.3969,
+    "description": "Hôpital public majeur associé au secteur de la place de la Nation."
+  },
+  {
+    "id": "hopital-sud",
+    "name": "Hôpital du Sud",
+    "category": "sante",
+    "zone": "E",
+    "lat": 48.8313,
+    "lng": 2.3553,
+    "description": "Hôpital public majeur associé au secteur de la place d’Italie."
+  }
+]
