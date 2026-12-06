@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.3.1** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.4** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -46,7 +46,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - Lorsque toutes les catégories sont affichées, les détails secondaires apparaissent progressivement au zoom ; un filtre actif permet de voir immédiatement ses lieux, même en vue d'ensemble.
 - Le bouton **Effacer** remet les sélections et la recherche à zéro.
 
-## Réseau de transport — V1.3.1
+## Réseau de transport — V1.4 (lignes X1–X4 conservées)
 
 **M a validé quatre axes express structurants**, soit **24 stations de secteur uniques et 13 stations de correspondance**. Il ne s'agit **pas** de tout le métro de 2112 : le lore définit un réseau extrêmement étendu, bien plus dense qu'aujourd'hui, dont les dessertes locales restent à développer.
 
@@ -78,6 +78,33 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 **Statut cartographique :** les stations sont placées au niveau de secteurs référencés sur le fond 2026. **Les segments entre les stations sont des tracés schématiques**, pas des tunnels définitifs ni des voies réelles. Ni les tarifs, ni les horaires, ni la forme des rames, ni les autres lignes locales n'ont été fixés. Le métro dominant, les autobus très minoritaires et les grandes gares modernisées restent le cadre déjà approuvé.
 
+## V1.4 — audit et corrections de stabilité
+
+**Périmètre :** stabilisation technique et ergonomie uniquement. Les **92 lieux, 7 zones et 4 lignes / 24 stations / 13 correspondances canoniques** restent inchangés. Aucun retour des axes routiers et aucune donnée privée de MJ.
+
+**Corrections appliquées :**
+
+- Colonne gauche divisée en deux régions réellement indépendantes : **recherche/filtres** (défilement propre si la fenêtre est basse) et **répertoire** (défilement propre, espace minimal réservé à la liste).
+- Filtres légèrement compactés, sections ajustées aux petits écrans et retour au **début du répertoire lors d'un changement de recherche ou de filtre**.
+- Commandes de la carte portées au premier plan, au-dessus des couches Leaflet (marqueurs et contrôles natifs), pour éviter des boutons recouverts ou inaccessibles.
+- Les stations de métro sont maintenant au-dessus des épingles de lieux, sans supprimer les épingles.
+- Les **trois tronçons partagés** (République–Bastille X1/X3 ; Montparnasse–Place d'Italie X2/X4 ; Bercy–Bibliothèque François-Mitterrand X3/X4) affichent les deux couleurs en segments alternés quand les lignes concernées sont activées.
+- Les compteurs de stations et correspondances s'adaptent aux lignes visibles ; le bouton « Voir le réseau » est désactivé si aucune ligne n'est sélectionnée.
+- Le bouton « Recentrer » reste accessible en haut à gauche ; il se réduit à son symbole sur les écrans très étroits, avec un nom accessible pour les lecteurs d'écran.
+- En cas de sélection rapide de plusieurs lieux/stations, les anciennes ouvertures de fiches en attente sont annulées afin de ne pas afficher le mauvais lieu ; le cadrage initial du périmètre ne doit pas annuler une navigation utilisateur déjà commencée.
+- Les contenus des popups peuvent retourner à la ligne sur petit écran.
+
+**Vérifications automatisées :** syntaxe JavaScript, correspondance des identifiants HTML/JS, structure des panneaux, ordre des couches, intégrité des données publiques, 92/92 lieux, filtres (3 armureries, 1 en zone B), remises à zéro, quatre lignes individuelles, 24 stations, comptage des correspondances visibles, absence d'axes routiers et navigation par station. Simulation des interactions sans avertissement JavaScript.
+
+**Limite explicite :** les tests ci-dessus sont des analyses de code et des simulations du moteur Leaflet. Un test visuel du site complet dans un vrai navigateur, pour les tailles d'écran de M, reste nécessaire avant d'affirmer que tous les problèmes de superposition sont résolus. Il ne faut pas présenter cette version comme visuellement certifiée tant que ce contrôle n'a pas été effectué.
+
+### Contrôle visuel manuel à effectuer avant de passer à la V1.5
+
+1. Sur le Mac : vérifier le répertoire et les filtres à fenêtre normale, réduite en largeur et réduite en hauteur ; les deux panneaux doivent rester utilisables.
+2. Sur la carte : ouvrir les légendes, masquer/afficher zones et métro, tester X1 puis X3 ensemble sur République–Bastille, puis X2 et X4 sur Montparnasse–Place d'Italie.
+3. Depuis le répertoire : choisir un lieu, puis un autre immédiatement ; seul le dernier doit ouvrir une fiche. Tester également une station et « Recentrer ».
+4. Si possible, vérifier la carte sur téléphone : bouton Recentrer, sélecteur de stations, filtres et défilement dans chaque panneau.
+
 ## Géographie — éléments actés et provisoires
 
 **Validé :** identité et ambiance générale des sept zones A–G ; enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement par M.
@@ -108,7 +135,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics.json`) est remplacé par le fichier unifié `data/implantations-v12.json`. Les sept noms/zones sont intégralement conservés.
 
-## Vérifications de la V1.2 à la V1.3.1
+## Vérifications de la V1.2 à la V1.4
 
 **Contrôles de données réalisés :**
 - 20 + 72 = **92 lieux**, 92 identifiants distincts.
@@ -140,10 +167,10 @@ https://max-u1812.github.io/cyberpunk-2112-carte/
 
 Si une ancienne version apparaît sur Mac après publication GitHub Pages : **⌘ + Maj + R** pour recharger sans le cache.
 
-## Prochaines étapes possibles
+## Prochaines étapes (roadmap approuvée)
 
-1. Vérifier visuellement les 92 lieux et les quatre lignes express, ainsi que l'interface sur ordinateur puis mobile.
-2. Ajuster seulement les marqueurs dont le secteur ne correspond pas à l'intention de M.
-3. Étendre progressivement le réseau local de métro et tester la lisibilité des correspondances à différents niveaux de zoom.
-4. Ajouter d'autres succursales seulement si elles rendent les parcours des joueurs plus utiles ; ne pas saturer la carte.
-5. Conserver la séparation entre répertoire public du Terminal 2112 et informations MJ.
+1. **Clôturer V1.4** : contrôle visuel par M sur Mac et, si possible, sur mobile ; corriger uniquement les éventuelles anomalies restantes.
+2. **V1.5 — Quartiers et identité urbaine** : délimiter progressivement des quartiers cohérents à l'intérieur des zones A–G, en préservant les monuments et la mixité sociale.
+3. **V1.6 — Fiches de lieux enrichies** : informations de service utiles pour les joueurs, sans secrets de scénario.
+4. **V1.7 — Terminal 2112** : accès à la carte depuis Notion, si l'intégration est confortable.
+5. **V1.8 et suivantes** : métro local, tests de jeu et identité cartographique 2112 renforcée ; conserver le découplage strict entre carte publique et données privées MJ.
