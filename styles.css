@@ -109,3 +109,15 @@
 .unlocated-hqs li{margin:5px 0}
 .unlocated-hqs strong{color:#d7e6ed}
 @media(max-width:850px){.unlocated-hqs{margin-left:17px;margin-right:17px}}
+
+/* V1.1 — registre de raccordeurs : zones connues, ateliers non localisés. */
+.unlocated-raccordeurs{border-color:#4c6571}
+.raccordeur-directory{display:flex;flex-direction:column;gap:4px;padding:2px 9px 10px}
+.raccordeur-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 7px;border-top:1px solid #2a4354}
+.raccordeur-identity{min-width:0;display:flex;flex-direction:column;gap:3px}
+.raccordeur-name{font-weight:750;font-size:11px;color:#e0e9ef}
+.raccordeur-zone{font-size:10px;color:#91abba}
+.raccordeur-focus{flex:none;padding:6px 7px;border:1px solid #406a7a;background:#132d3b;border-radius:3px;color:#bbf0f0;font-size:10px;font-weight:750}
+.raccordeur-focus:hover{background:#1b4353}
+.raccordeur-focus:focus-visible{outline:2px solid #4fd5e1;outline-offset:2px}
+.unlocated-raccordeurs .raccordeur-feedback{margin:0 10px 11px;padding:8px 9px;border:1px solid #366375;background:#142b36;color:#c5e1e6;font-size:10px}
