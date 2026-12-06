@@ -21,6 +21,108 @@
     crossOrigin:true
   }).addTo(map);
   const markerGroup = L.layerGroup().addTo(map);
+
+  // Prévisualisation facultative : zones A–E calquées sur les arrondissements actuels.
+  // Ce ne sont PAS des frontières administratives canoniques de Paris 2112.
+  const zoneToggle = document.getElementById("toggle-zones");
+  const zoneLegend = document.getElementById("zone-legend");
+  const zonePane = map.createPane("zone-boundaries");
+  zonePane.style.zIndex = "350";
+  zonePane.style.pointerEvents = "none";
+  const zoneLabelPane = map.createPane("zone-labels");
+  zoneLabelPane.style.zIndex = "440";
+  zoneLabelPane.style.pointerEvents = "none";
+  const zoneLayer = L.layerGroup();
+  let zonesAreLoaded = false;
+  let zonesAreLoading = false;
+  let zonesVisible = false;
+  const zoneInfo = [
+    {id:"A", name:"Centre historique et populaire", color:"#559CAD", center:[48.8547,2.3435]},
+    {id:"B", name:"Cœur des affaires", color:"#AA8BAF", center:[48.865,2.290]},
+    {id:"C", name:"Nord industriel et transports", color:"#809FB5", center:[48.882,2.362]},
+    {id:"D", name:"Est résidentiel et culturel", color:"#C09478", center:[48.851,2.397]},
+    {id:"E", name:"Sud technologique et vertical", color:"#72AA93", center:[48.837,2.318]}
+  ];
+  function refreshZoneToggle() {
+    zoneToggle.setAttribute("aria-pressed", String(zonesVisible));
+    zoneToggle.textContent = zonesAreLoading ? "◫ CHARGEMENT..." :
+      zonesVisible ? "◫ MASQUER LES ZONES" : "◫ AFFICHER ZONES A–E";
+    zoneLegend.hidden = !zonesVisible;
+  }
+  zoneLegend.replaceChildren();
+  const legendIntro = document.createElement("div");
+  legendIntro.className = "zone-legend-title";
+  legendIntro.textContent = "ZONES · TRACÉS PROVISOIRES";
+  zoneLegend.appendChild(legendIntro);
+  for (const z of zoneInfo) {
+    const row = document.createElement("div");
+    row.className = "zone-legend-row";
+    const dot = document.createElement("span");
+    dot.className = "zone-legend-dot";
+    dot.style.backgroundColor = z.color;
+    const label = document.createElement("span");
+    label.textContent = z.id + " · " + z.name;
+    row.append(dot, label);
+    zoneLegend.appendChild(row);
+  }
+  const zoneFoot = document.createElement("p");
+  zoneFoot.className = "zone-legend-foot";
+  zoneFoot.textContent = "Limites 2026 indicatives · F et G à définir.";
+  zoneLegend.appendChild(zoneFoot);
+  zoneToggle.addEventListener("click", () => {
+    if (zonesAreLoading) return;
+    if (zonesVisible) {
+      zonesVisible = false;
+      map.removeLayer(zoneLayer);
+      refreshZoneToggle();
+      return;
+    }
+    zonesVisible = true;
+    if (zonesAreLoaded) {
+      zoneLayer.addTo(map);
+      refreshZoneToggle();
+      return;
+    }
+    zonesAreLoading = true;
+    refreshZoneToggle();
+    fetch("./data/zones-paris-provisoires.geojson?v=06")
+      .then(response => {if (!response.ok) throw new Error("Zones HTTP " + response.status); return response.json();})
+      .then(geojson => {
+        if (!Array.isArray(geojson.features) || geojson.features.length !== 20) throw new Error("Zonage incomplet");
+        L.geoJSON(geojson, {
+          pane:"zone-boundaries",
+          interactive:false,
+          style: feature => ({
+            color:feature.properties.fill, weight:1.2, opacity:.58,
+            dashArray:"4 5", fillColor:feature.properties.fill, fillOpacity:.10
+          })
+        }).addTo(zoneLayer);
+        for (const z of zoneInfo) {
+          L.marker(z.center, {
+            interactive:false, keyboard:false, pane:"zone-labels",
+            icon:L.divIcon({
+              className:"zone-marker",
+              html:'<span class="zone-letter" style="--zone-ink:' + z.color + '">' + z.id + '</span>',
+              iconSize:[35,35], iconAnchor:[17,17]
+            })
+          }).addTo(zoneLayer);
+        }
+        zonesAreLoaded = true;
+        if (zonesVisible) zoneLayer.addTo(map);
+      })
+      .catch(error => {
+        console.warn("Zones A–E indisponibles", error);
+        zonesVisible = false;
+        zoneToggle.textContent = "⚠ ZONES INDISPONIBLES";
+      })
+      .finally(() => {
+        zonesAreLoading = false;
+        if (zonesAreLoaded) refreshZoneToggle();
+        else zoneLegend.hidden = true;
+      });
+  });
+  refreshZoneToggle();
+
   let allPlaces = [];
   let activeFilter = "all";
   const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
