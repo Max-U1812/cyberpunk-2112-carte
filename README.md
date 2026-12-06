@@ -1,6 +1,6 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.4** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.5 — prototype de quartiers (zone A)** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
@@ -105,6 +105,40 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 3. Depuis le répertoire : choisir un lieu, puis un autre immédiatement ; seul le dernier doit ouvrir une fiche. Tester également une station et « Recentrer ».
 4. Si possible, vérifier la carte sur téléphone : bouton Recentrer, sélecteur de stations, filtres et défilement dans chaque panneau.
 
+## V1.5 — Trois quartiers pilotes en zone A
+
+**Décision de M :** organisation de travail de 15 secteurs pilotes A–G acceptée. Avant de dessiner tous les quartiers, **trois périmètres tests** sont intégrés dans la zone A pour permettre une validation visuelle. **Les 12 autres secteurs ne sont pas encore dessinés.**
+
+| Quartier pilote | Secteur et caractéristiques | Repères existants conservés |
+| --- | --- | --- |
+| **Les Halles Basses** | Hypercentre commerçant dense, passages et logements superposés | Les Halles, direction Wexler, Diego Salazar, commerces et commissariat des Halles |
+| **Rives Civiques** | Institutions et quais, contraste entre Notre-Dame préservée et bâtiments administratifs reconstruits | Siège AMP, Notre-Dame |
+| **Passages Saint-Michel** | Petites rues commerçantes, logements, vie de quartier au sud du centre | CANDELA ; pôle Saint-Michel voisin |
+
+**Utilisation de la carte :**
+
+- Bouton **« Masquer/Afficher les quartiers »** indépendant du réseau métro et des macro-zones A–G.
+- **Contours colorés discrets dès le zoom 11**, noms de quartiers sur la carte à partir du **zoom 13** pour éviter la saturation.
+- Les polygones sont **cliquables** ; une fiche présente une description brève, l'architecture dominante, l'ambiance et des repères publics déjà connus.
+- Le menu **« Explorer les 3 quartiers »**, **replié par défaut** dans le panneau droit, propose un accès direct à chacun. Cliquer sur un nom recadre la carte et ouvre sa fiche.
+- Les secteurs sont **des cœurs pilotes**, pas un découpage exhaustif de toute la zone A. Les espaces laissés entre eux sont intentionnels ; ils seront développés après validation.
+- **Aucune modification** des 92 lieux, du métro X1–X4, des monuments, des polygones A–G ou des périmètres F/G.
+
+**Statut des frontières :** les contours sont des **propositions graphiques de travail**, non des frontières administratives ou des quartiers canoniques définitifs. Ils ont été contrôlés pour rester dans la zone A sans chevauchement entre eux, et pour englober les repères visés. L'emplacement réel d'une entrée de bâtiment de 2112 n'est pas fixé. La Seine et les monuments préservés restent à leur place.
+
+**Vérifications :** JSON/GeoJSON valide ; 3 identifiants distincts ; contours fermés ; sommets et segments en zone A ; pas de chevauchement ; centres dans leurs secteurs ; chargement du nouveau répertoire ; calque actif/inactif, zoom progressif, fiches, métro et filtres sans erreur dans la simulation. La validation visuelle sur le navigateur de M reste nécessaire.
+
+### Douze quartiers proposés à traiter après le prototype
+
+- **Zone B :** Axe de Gloire ; Haussmann-Concorde.
+- **Zone C :** Nœud Magenta ; Villette Technique ; Montmartre Haute.
+- **Zone D :** Bastille-Charonne ; Belleville-Ménilmontant ; Bercy-Nation.
+- **Zone E :** Montparnasse Stratifiée ; Tolbiac-France.
+- **Zone F :** Ateliers de Saint-Ouen.
+- **Zone G :** Lisières de Gonesse (**séparation F/G toujours provisoire**).
+
+**Prochaine validation demandée à M :** juger la taille et la forme des trois quartiers A, leur lisibilité avec les zones et le métro, et la pertinence des noms avant de dessiner les douze autres.
+
 ## Géographie — éléments actés et provisoires
 
 **Validé :** identité et ambiance générale des sept zones A–G ; enveloppe extérieure d'environ 25 km autour de Paris, acceptée visuellement par M.
@@ -127,6 +161,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 - `styles.css` : direction artistique, calques, marqueurs et affichage responsive.
 - `app.js` : carte Leaflet, filtres, regroupements, recherche, contours et marqueurs.
 - `data/reseau-transport-v13.json` : quatre lignes express X1–X4, 24 stations et 13 correspondances, **sans corridors routiers**.
+- `data/quartiers-pilotes-v15.geojson` : 3 contours de quartiers pilotes non administratifs en zone A, leurs fiches publiques et leurs centres de navigation.
 - `data/lieux-publics.json` : 20 lieux publics, dont les monuments, institutions déjà référencées et hôpitaux.
 - `data/implantations-v12.json` : **72 implantations supplémentaires** : 54 boutiques, 7 raccordeurs, 4 institutions et 7 directions corporatives.
 - `data/zones-paris-provisoires.geojson` : arrondissements contemporains simplifiés, zones A–E.
@@ -135,7 +170,7 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 
 L'ancien répertoire de raccordeurs sans coordonnées (`data/raccordeurs-publics.json`) est remplacé par le fichier unifié `data/implantations-v12.json`. Les sept noms/zones sont intégralement conservés.
 
-## Vérifications de la V1.2 à la V1.4
+## Vérifications de la V1.2 à la V1.5
 
 **Contrôles de données réalisés :**
 - 20 + 72 = **92 lieux**, 92 identifiants distincts.
@@ -170,7 +205,7 @@ Si une ancienne version apparaît sur Mac après publication GitHub Pages : **�
 ## Prochaines étapes (roadmap approuvée)
 
 1. **Clôturer V1.4** : contrôle visuel par M sur Mac et, si possible, sur mobile ; corriger uniquement les éventuelles anomalies restantes.
-2. **V1.5 — Quartiers et identité urbaine** : délimiter progressivement des quartiers cohérents à l'intérieur des zones A–G, en préservant les monuments et la mixité sociale.
+2. **V1.5 — Quartiers et identité urbaine** : vérifier visuellement les 3 quartiers pilotes en zone A, ajuster leurs formes si nécessaire, puis déployer les 12 autres secteurs approuvés en conservant la mixité sociale et les monuments.
 3. **V1.6 — Fiches de lieux enrichies** : informations de service utiles pour les joueurs, sans secrets de scénario.
 4. **V1.7 — Terminal 2112** : accès à la carte depuis Notion, si l'intégration est confortable.
 5. **V1.8 et suivantes** : métro local, tests de jeu et identité cartographique 2112 renforcée ; conserver le découplage strict entre carte publique et données privées MJ.
