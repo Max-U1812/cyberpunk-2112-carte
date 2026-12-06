@@ -432,6 +432,144 @@
       transportToggle.disabled = true;
     });
 
+  /* V1.5 — trois cœurs de quartier pilotes dans A. Ces formes schématiques
+     ne remplacent ni les 7 macro-zones ni les limites administratives. */
+  const quartierToggle = document.getElementById("toggle-quartiers");
+  const quartierStatus = document.getElementById("quartier-status");
+  const quartierNav = document.getElementById("quartier-nav");
+  const quartierFillPane = map.createPane("quartier-polygons");
+  quartierFillPane.style.zIndex = "380";
+  const quartierLabelPane = map.createPane("quartier-labels");
+  quartierLabelPane.style.zIndex = "405";
+  quartierLabelPane.style.pointerEvents = "none";
+  const quartierGroup = L.layerGroup();
+  let quartierData = null;
+  let quartiersVisible = true;
+
+  const quartierPopup = quartier => {
+    const p = quartier.properties;
+    const listed = p.landmarks.map(name=>safeText(name)).join(" · ");
+    return '<div class="popup-eyebrow">QUARTIER PILOTE · ZONE '+safeText(p.zone)+'</div>'+
+      '<h3 class="popup-title">'+safeText(p.name)+'</h3>'+
+      '<div class="popup-desc">'+safeText(p.summary)+'</div>'+
+      '<div class="quartier-popup-field"><strong>ARCHITECTURE</strong><span>'+
+        safeText(p.architecture)+'</span></div>'+
+      '<div class="quartier-popup-field"><strong>AMBIANCE</strong><span>'+
+        safeText(p.ambiance)+'</span></div>'+
+      '<div class="quartier-popup-field"><strong>REPÈRES PUBLICS</strong><span>'+
+        listed+'</span></div>'+
+      '<div class="popup-note">Délimitation de travail à valider visuellement. La zone A, les monuments et les lieux existants restent inchangés.</div>';
+  };
+  function renderQuartiers() {
+    quartierGroup.clearLayers();
+    if (!quartierData || !quartiersVisible || map.getZoom()<11) {
+      map.removeLayer(quartierGroup);
+      if (quartierData) quartierStatus.textContent =
+        quartiersVisible ? "ZOOM ≥ 11" : "MASQUÉS";
+      return;
+    }
+    const zoom = map.getZoom();
+    for (const quartier of quartierData.features) {
+      const p=quartier.properties;
+      L.geoJSON(quartier,{
+        pane:"quartier-polygons",
+        style:{
+          color:p.color,
+          opacity:.95,
+          weight:zoom>=13 ? 2.5 : 2,
+          fillColor:p.color,
+          fillOpacity:zoom>=13 ? .17 : .11,
+          dashArray:"6 4",
+          lineJoin:"round"
+        }
+      }).bindPopup(quartierPopup(quartier),{maxWidth:330})
+        .addTo(quartierGroup);
+      if (zoom>=13) {
+        L.marker(p.center,{
+          pane:"quartier-labels",keyboard:false,interactive:false,
+          icon:L.divIcon({
+            className:"quartier-map-icon",
+            html:'<span class="quartier-map-label" style="--quartier-color:'+
+              p.color+'">'+safeText(p.name)+'</span>',
+            iconSize:[145,24],iconAnchor:[72,12]
+          })
+        }).addTo(quartierGroup);
+      }
+    }
+    quartierGroup.addTo(map);
+    quartierStatus.textContent = quartierData.features.length+" PILOTES";
+  }
+  function refreshQuartierControls() {
+    quartierToggle.disabled = !quartierData;
+    quartierToggle.setAttribute("aria-pressed",String(quartiersVisible));
+    quartierToggle.textContent = quartiersVisible
+      ? "▧ MASQUER LES QUARTIERS" : "▧ AFFICHER LES QUARTIERS";
+    if (quartierData) quartierStatus.textContent = quartiersVisible
+      ? (map.getZoom()<11 ? "ZOOM ≥ 11" : "3 PILOTES")
+      : "MASQUÉS";
+  }
+  quartierToggle.addEventListener("click",()=>{
+    if (!quartierData) return;
+    quartiersVisible = !quartiersVisible;
+    refreshQuartierControls();
+    renderQuartiers();
+  });
+  map.on("zoomend",renderQuartiers);
+  fetch("./data/quartiers-pilotes-v15.geojson?v=15",{cache:"no-cache"})
+    .then(r=>{
+      if (!r.ok) throw new Error("Quartiers HTTP "+r.status);
+      return r.json();
+    })
+    .then(data=>{
+      if (data.type!=="FeatureCollection" || !Array.isArray(data.features) ||
+          data.features.length!==3) throw new Error("Quartiers incomplets");
+      const ids=new Set();
+      for (const quartier of data.features) {
+        const p=quartier.properties, ring=quartier.geometry?.coordinates?.[0];
+        if (!p || typeof p.id!=="string" || ids.has(p.id) || p.zone!=="A" ||
+            typeof p.name!=="string" || typeof p.summary!=="string" ||
+            typeof p.architecture!=="string" || typeof p.ambiance!=="string" ||
+            !/^#[0-9A-Fa-f]{6}$/.test(p.color) ||
+            !Array.isArray(p.landmarks) ||
+            !p.landmarks.every(x=>typeof x==="string") ||
+            !Array.isArray(p.center) || p.center.length!==2 ||
+            !p.center.every(Number.isFinite) ||
+            quartier.geometry?.type!=="Polygon" || !Array.isArray(ring) ||
+            ring.length<5 || !ring.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite)) ||
+            ring[0][0]!==ring[ring.length-1][0] ||
+            ring[0][1]!==ring[ring.length-1][1]) {
+          throw new Error("Géométrie ou fiche de quartier invalide");
+        }
+        ids.add(p.id);
+      }
+      quartierData=data;
+      quartierNav.replaceChildren();
+      for (const quartier of data.features) {
+        const p=quartier.properties;
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="quartier-nav-button";
+        button.style.setProperty("--quartier-color",p.color);
+        button.textContent=p.name;
+        button.setAttribute("aria-label","Localiser "+p.name+" sur la carte");
+        button.addEventListener("click",()=>{
+          quartiersVisible=true;
+          refreshQuartierControls();
+          focusOnPlace(p.center[0],p.center[1],14,
+            quartierPopup(quartier),330);
+        });
+        quartierNav.appendChild(button);
+      }
+      refreshQuartierControls();
+      renderQuartiers();
+    })
+    .catch(error=>{
+      console.warn("Quartiers pilotes indisponibles",error);
+      quartierStatus.textContent="INDISPONIBLES";
+      quartierToggle.disabled=true;
+      quartierNav.textContent="Impossible de charger les quartiers.";
+    });
+
   /* V1.2 — 92 lieux publics : repères, services, corporations,
      raccordeurs et boutiques. La carte ne divulgue aucun secret MJ. */
   const categories = [
