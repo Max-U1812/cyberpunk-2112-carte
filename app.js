@@ -108,64 +108,6 @@
   perimeterToggle.disabled = true;
   syncLayers();
 
-  /* V1.1 — navigation par zones pour les 7 raccordeurs.
-     Pas de coordonnées d'atelier inventées : aucune épingle sur la carte. */
-  const raccordeurDirectory = document.getElementById("raccordeur-directory");
-  const raccordeurFeedback = document.getElementById("raccordeur-feedback");
-  fetch("./data/raccordeurs-publics.json?v=11", {cache:"no-cache"})
-    .then(response => {
-      if (!response.ok) throw new Error("Raccordeurs HTTP " + response.status);
-      return response.json();
-    })
-    .then(people => {
-      if (!Array.isArray(people) || people.length !== 7 ||
-          new Set(people.map(person => person.id)).size !== 7 ||
-          people.some(person =>
-            !person || typeof person.name !== "string" ||
-            typeof person.id !== "string" ||
-            person.precision !== "zone" ||
-            !zoneInfo.some(zone => zone.id === person.zone) ||
-            person.lat !== undefined || person.lng !== undefined
-          )) throw new Error("Répertoire des raccordeurs invalide");
-      raccordeurDirectory.replaceChildren();
-      for (const person of people) {
-        const zone = zoneInfo.find(zone => zone.id === person.zone);
-        const row = document.createElement("div");
-        row.className = "raccordeur-entry";
-        const identity = document.createElement("div");
-        identity.className = "raccordeur-identity";
-        const name = document.createElement("span");
-        name.className = "raccordeur-name";
-        name.textContent = person.name;
-        const sector = document.createElement("span");
-        sector.className = "raccordeur-zone";
-        sector.textContent = "ZONE " + zone.id + " · Atelier à localiser";
-        identity.append(name, sector);
-        const focus = document.createElement("button");
-        focus.type = "button";
-        focus.className = "raccordeur-focus";
-        focus.textContent = "Voir zone " + zone.id;
-        focus.setAttribute("aria-label",
-          "Afficher la zone " + zone.id + " ; atelier de " + person.name + " non localisé");
-        focus.addEventListener("click", () => {
-          zonesVisible = true;
-          syncLayers();
-          map.closePopup();
-          map.flyTo(zone.center, zone.id === "F" || zone.id === "G" ? 10 : 12,
-            {duration:0.65});
-          raccordeurFeedback.textContent = person.name + " : zone " + zone.id +
-            " affichée. La position exacte de l'atelier n'est pas encore connue.";
-          raccordeurFeedback.hidden = false;
-        });
-        row.append(identity, focus);
-        raccordeurDirectory.appendChild(row);
-      }
-    })
-    .catch(error => {
-      console.warn("Répertoire raccordeurs indisponible",error);
-      raccordeurDirectory.textContent = "Le répertoire des raccordeurs est indisponible.";
-    });
-
   const fetchGeo = async path => {
     const response = await fetch(path, {cache:"no-cache"});
     if (!response.ok) throw new Error("Géographie HTTP " + response.status + " — " + path);
@@ -241,116 +183,125 @@
     perimeterExplainer.hidden = true;
   });
 
-  /* V0.9 — calques de lieux : registre extensible, sans faux établissements.
-     Les catégories vides restent préparées et ne produisent pas de marqueurs. */
+  /* V1.2 — 92 lieux publics : repères, services, corporations,
+     raccordeurs et boutiques. La carte ne divulgue aucun secret MJ. */
   const categories = [
-    {id:"repere", label:"Repères", full:"Repères & monuments", icon:"◆", minZoom:8},
-    {id:"institution", label:"Institutions", full:"Institutions publiques", icon:"⌂", minZoom:9},
-    {id:"sante", label:"Santé", full:"Santé & hôpitaux", icon:"✚", minZoom:10},
-    {id:"raccordeur", label:"Raccordeurs", full:"Ateliers de raccordeurs", icon:"⚙", minZoom:12},
-    {id:"commerce", label:"Commerces", full:"Boutiques & commerces", icon:"▣", minZoom:13},
-    {id:"transport", label:"Transports", full:"Transports & infrastructures", icon:"▤", minZoom:11}
+    {id:"repere",label:"Repères",full:"Repères et monuments",icon:"◆",minZoom:8},
+    {id:"institution",label:"Institutions",full:"Institutions publiques",icon:"⌂",minZoom:10},
+    {id:"corporation",label:"Corpos",full:"Directions corporatives",icon:"▦",minZoom:11},
+    {id:"sante",label:"Santé",full:"Hôpitaux publics",icon:"✚",minZoom:10},
+    {id:"raccordeur",label:"Raccordeurs",full:"Ateliers de raccordeurs",icon:"⚙",minZoom:12},
+    {id:"commerce",label:"Commerces",full:"Commerces et services",icon:"▣",minZoom:13}
   ];
   const byCategory = Object.fromEntries(categories.map(cat => [cat.id,cat]));
-  const filterSummary = document.getElementById("filter-summary");
-  const futureCategories = document.getElementById("future-categories");
+  const commerceTypes = {
+    fastfood:"Restauration rapide",superette:"Supérette",cafe:"Café et bar",
+    mode:"Mode",armurerie:"Armurerie",electronique:"Électronique",
+    mobilite:"Véhicules et garages",pharmacie:"Pharmacie",
+    occasion:"Seconde main",hotel:"Hébergement",loisirs:"Loisirs"
+  };
+  const zoneFilter = document.getElementById("zone-filter");
+  const shopFilter = document.getElementById("shop-filter");
+  const clearFilters = document.getElementById("clear-filters");
   const zoomHint = document.getElementById("zoom-hint");
   let allPlaces = [];
-  let activeCategories = null; // null = tous les calques disponibles.
-  const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-
-  const availableCategories = () => categories.filter(cat => allPlaces.some(place => place.category === cat.id));
+  let activeCategories = null; // null = toutes les catégories.
+  const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,ch=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const normalize = s => String(s ?? "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
+  const searchValue = () => normalize(search.value.trim());
+  const availableCategories = () =>
+    categories.filter(cat => allPlaces.some(place => place.category === cat.id));
   const isSelected = id => activeCategories === null || activeCategories.has(id);
-  const searchValue = () => search.value.trim().toLocaleLowerCase("fr");
+  const placeType = place => place.category === "commerce"
+    ? commerceTypes[place.subcategory] || byCategory.commerce.full
+    : byCategory[place.category].full;
   const matchingPlaces = () => {
     const query = searchValue();
+    const zone = zoneFilter.value;
+    const shop = shopFilter.value;
     return allPlaces.filter(place =>
       isSelected(place.category) &&
-      (!query || [place.name,place.zone,place.description,byCategory[place.category].full]
-        .join(" ").toLocaleLowerCase("fr").includes(query))
+      (!zone || place.zone === zone) &&
+      (!shop || (place.category === "commerce" && place.subcategory === shop)) &&
+      (!query || normalize([
+        place.name,place.anchor,place.zone,place.description,
+        byCategory[place.category].full,placeType(place)
+      ].join(" ")).includes(query))
     );
   };
 
   function updateFilters() {
     const available = availableCategories();
     filters.replaceChildren();
-    const allButton = document.createElement("button");
-    allButton.type = "button";
-    allButton.className = "filter" + (activeCategories === null ? " active" : "");
-    allButton.setAttribute("aria-pressed", String(activeCategories === null));
-    allButton.textContent = "Tous · " + allPlaces.length;
-    allButton.addEventListener("click", () => {
-      activeCategories = null;
-      updateFilters();
-      renderPlaces();
-    });
-    filters.appendChild(allButton);
-    for (const cat of available) {
-      const count = allPlaces.filter(place => place.category === cat.id).length;
+    function makeButton(id,label,count,pressed,callback) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "filter filter-" + cat.id +
-        (activeCategories !== null && activeCategories.has(cat.id) ? " active" : "");
-      button.setAttribute("aria-pressed", String(activeCategories !== null && activeCategories.has(cat.id)));
-      button.textContent = cat.icon + " " + cat.label + " · " + count;
-      button.addEventListener("click", () => {
-        if (activeCategories === null) activeCategories = new Set([cat.id]);
-        else if (activeCategories.has(cat.id)) activeCategories.delete(cat.id);
-        else activeCategories.add(cat.id);
-        if (activeCategories && activeCategories.size === available.length) activeCategories = null;
+      button.className = "filter" + (pressed ? " active" : "");
+      button.setAttribute("aria-pressed",String(pressed));
+      button.textContent = label + " · " + count;
+      button.addEventListener("click",callback);
+      return button;
+    }
+    filters.appendChild(makeButton("all","Tous",allPlaces.length,
+      activeCategories === null,() => {
+        activeCategories = null;
+        shopFilter.value = "";
         updateFilters();
         renderPlaces();
-      });
-      filters.appendChild(button);
+      }));
+    for (const cat of available) {
+      const count = allPlaces.filter(place => place.category === cat.id).length;
+      filters.appendChild(makeButton(cat.id,cat.icon+" "+cat.label,count,
+        activeCategories !== null && activeCategories.has(cat.id),() => {
+          if (activeCategories === null) activeCategories = new Set([cat.id]);
+          else if (activeCategories.has(cat.id)) activeCategories.delete(cat.id);
+          else activeCategories.add(cat.id);
+          if (!activeCategories.has("commerce")) shopFilter.value = "";
+          if (activeCategories.size === available.length) activeCategories = null;
+          updateFilters();
+          renderPlaces();
+        }));
     }
-    const waiting = categories.filter(cat => !available.some(x => x.id === cat.id));
-    futureCategories.textContent = waiting.length
-      ? "CALQUES À VENIR · " + waiting.map(cat => cat.label).join(" · ")
-      : "TOUS LES CALQUES SONT DISPONIBLES";
-    filterSummary.textContent = activeCategories === null
-      ? "Toutes les catégories disponibles sont affichées. Sélectionne une catégorie, puis d'autres pour les combiner."
-      : activeCategories.size
-        ? activeCategories.size + " catégorie(s) sélectionnée(s). Clique « Tous » pour réinitialiser."
-        : "Aucune catégorie sélectionnée. Clique « Tous » pour rétablir les lieux.";
   }
 
   function placePopup(place) {
-    const cat = byCategory[place.category];
     const sector = place.precision === "secteur";
-    const anchor = sector && place.anchor
-      ? '<div class="popup-anchor">REPÈRE DE SECTEUR · ' + escapeHtml(place.anchor) + '</div>' : '';
     const note = sector
-      ? "La position du marqueur situe uniquement le secteur validé. Le bâtiment exact de 2112 n'est pas encore fixé."
-      : place.precision === "historique"
-        ? "Point placé sur l'emplacement géographique historique, conservé dans le lore de Paris 2112. L'architecture peut avoir changé."
-        : "Emplacement géographique indicatif ; aucune adresse fictive définitive n'est présumée.";
-    return '<div class="popup-eyebrow">ZONE ' + escapeHtml(place.zone) + ' · ' + escapeHtml(cat.full) + '</div>' +
-      '<h3 class="popup-title">' + escapeHtml(place.name) + '</h3>' +
-      '<div class="popup-desc">' + escapeHtml(place.description) + '</div>' +
-      anchor +
-      '<div class="popup-note">' + escapeHtml(note) + '</div>';
+      ? "Repère géographique : l'entrée exacte du bâtiment en 2112 n'est pas fixée."
+      : "Site historique de référence, architecture susceptible d'avoir évolué en 2112.";
+    return '<div class="popup-eyebrow">ZONE '+escapeHtml(place.zone)+
+      ' · '+escapeHtml(placeType(place))+'</div>'+
+      '<h3 class="popup-title">'+escapeHtml(place.name)+'</h3>'+
+      (place.anchor
+        ? '<div class="popup-anchor">LOCALISATION · '+escapeHtml(place.anchor)+'</div>'
+        : '')+
+      '<div class="popup-desc">'+escapeHtml(place.description)+'</div>'+
+      '<div class="popup-note">'+escapeHtml(note)+'</div>';
   }
 
   function markerFor(place) {
     const cat = byCategory[place.category];
-    return L.marker([place.lat,place.lng], {
-      title:place.name,
-      keyboard:true,
+    return L.marker([place.lat,place.lng],{
+      title:place.name,keyboard:true,
       icon:L.divIcon({
         className:"custom-icon",
-        html:'<div class="pin ' + cat.id + '"><span aria-hidden="true">' + cat.icon + '</span></div>',
+        html:'<div class="pin '+cat.id+'"><span aria-hidden="true">'+cat.icon+'</span></div>',
         iconSize:[28,28],iconAnchor:[14,30],popupAnchor:[0,-22]
       })
-    }).bindPopup(placePopup(place),{maxWidth:280});
+    }).bindPopup(placePopup(place),{maxWidth:300});
   }
 
-  /* Agrégation légère en pixels : pas de dépendance ni de requête externe.
-     Les clusters se recalculent à chaque changement de zoom, pas à chaque mouvement. */
+  /* Agrégation adaptative des points proches et détail progressif au zoom. */
   function renderMarkers(filtered) {
     markerGroup.clearLayers();
     const zoom = map.getZoom();
-    const searching = Boolean(searchValue());
-    const eligible = filtered.filter(place => searching || zoom >= byCategory[place.category].minZoom);
+    const focused = Boolean(searchValue() || zoneFilter.value ||
+      shopFilter.value || activeCategories !== null);
+    const eligible = filtered.filter(place =>
+      focused || zoom >= byCategory[place.category].minZoom);
     const hiddenAtZoom = filtered.length - eligible.length;
     const maxDistance = zoom <= 10 ? 48 : zoom <= 12 ? 42 : zoom <= 14 ? 35 : 28;
     const groups = [];
@@ -358,8 +309,7 @@
     for (const place of eligible) {
       const point = map.latLngToLayerPoint([place.lat,place.lng]);
       let group = groups.find(g =>
-        Math.hypot(g.px-point.x,g.py-point.y) < maxDistance
-      );
+        Math.hypot(g.px-point.x,g.py-point.y) < maxDistance);
       if (!group) {
         group = {items:[],px:point.x,py:point.y,lat:0,lng:0};
         groups.push(group);
@@ -378,58 +328,68 @@
         continue;
       }
       const names = group.items.map(place => place.name);
-      const cluster = L.marker([group.lat,group.lng], {
-        title:group.items.length + " lieux : " + names.join(", "),
-        keyboard:true,
+      const cluster = L.marker([group.lat,group.lng],{
+        title:group.items.length+" lieux à proximité",keyboard:true,
         icon:L.divIcon({
           className:"cluster-icon",
-          html:'<span class="cluster-count">' + group.items.length + '</span>',
+          html:'<span class="cluster-count">'+group.items.length+'</span>',
           iconSize:[37,37],iconAnchor:[18,18],popupAnchor:[0,-17]
         })
       }).addTo(markerGroup);
-      const popupText = '<div class="popup-eyebrow">REGROUPEMENT · ' + group.items.length + ' LIEUX</div>' +
-        '<h3 class="popup-title">Lieux à proximité</h3>' +
-        '<div class="cluster-popup-names">' + names.map(escapeHtml).join('<span class="cluster-sep"> · </span>') + '</div>' +
-        '<div class="popup-note">Sélectionne un lieu dans le répertoire ou rapproche la carte pour les distinguer.</div>';
-      cluster.on("click", () => {
-        if (map.getZoom() < 16) {
-          map.flyTo([group.lat,group.lng],Math.min(16,map.getZoom()+2),{duration:.55});
+      const popupText = '<div class="popup-eyebrow">'+group.items.length+
+        ' LIEUX REGROUPÉS</div><h3 class="popup-title">À proximité</h3>'+
+        '<div class="cluster-popup-names">'+names.map(escapeHtml)
+          .join('<span class="cluster-sep"> · </span>')+'</div>'+
+        '<div class="popup-note">Utilise le répertoire ou rapproche la carte.</div>';
+      cluster.on("click",() => {
+        if (map.getZoom() < 18) {
+          map.flyTo([group.lat,group.lng],Math.min(18,map.getZoom()+2),{duration:.55});
         } else {
-          L.popup({maxWidth:280}).setLatLng([group.lat,group.lng])
+          L.popup({maxWidth:300}).setLatLng([group.lat,group.lng])
             .setContent(popupText).openOn(map);
         }
       });
     }
-    if (filtered.length === 0) {
-      zoomHint.textContent = activeCategories?.size === 0
-        ? "Aucun calque actif. Clique « Tous » pour retrouver les repères."
-        : "Aucun lieu ne correspond aux filtres ou à la recherche.";
-    } else if (hiddenAtZoom > 0) {
-      zoomHint.textContent = eligible.length + " lieu(x) sur la carte · " +
-        hiddenAtZoom + " lieu(x) apparaîtront en zoomant. Le répertoire reste accessible.";
+    if (!filtered.length) {
+      zoomHint.textContent = "Aucun lieu pour ces filtres.";
+    } else if (hiddenAtZoom) {
+      zoomHint.textContent = eligible.length+" sur la carte · "+
+        hiddenAtZoom+" à découvrir en zoomant.";
     } else if (groups.length < eligible.length) {
-      zoomHint.textContent = eligible.length + " lieux référencés · " + groups.length +
-        " marqueur(s) visibles après regroupement. Clique sur un nombre pour zoomer.";
+      zoomHint.textContent = eligible.length+" lieux · "+groups.length+
+        " repères regroupés. Clique sur un nombre pour zoomer.";
     } else {
-      zoomHint.textContent = eligible.length + " lieu(x) affiché(s) · zoome pour plus de détails.";
+      zoomHint.textContent = eligible.length+" lieux sur la carte.";
     }
   }
 
   function renderPlaces() {
-    const filtered = matchingPlaces();
+    const filtered = matchingPlaces().slice().sort((a,b) =>
+      a.zone.localeCompare(b.zone) ||
+      categories.findIndex(c=>c.id===a.category) -
+        categories.findIndex(c=>c.id===b.category) ||
+      a.name.localeCompare(b.name,"fr"));
     list.replaceChildren();
-    counter.textContent = String(filtered.length).padStart(2,"0");
+    counter.textContent = filtered.length+" / "+allPlaces.length;
     if (!filtered.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = allPlaces.length === 0
-        ? "Chargement des lieux..."
-        : "Aucun lieu ne correspond à la sélection.";
+      empty.textContent = allPlaces.length
+        ? "Aucun résultat. Change les filtres ou efface la recherche."
+        : "Chargement des lieux…";
       list.appendChild(empty);
       renderMarkers(filtered);
       return;
     }
+    let previousZone = null;
     for (const place of filtered) {
+      if (place.zone !== previousZone) {
+        const heading = document.createElement("div");
+        heading.className = "location-zone";
+        heading.textContent = "ZONE "+place.zone;
+        list.appendChild(heading);
+        previousZone = place.zone;
+      }
       const cat = byCategory[place.category];
       const button = document.createElement("button");
       button.type = "button";
@@ -440,24 +400,25 @@
       code.textContent = cat.icon;
       code.setAttribute("aria-hidden","true");
       const content = document.createElement("span");
+      content.className = "location-content";
       const title = document.createElement("span");
       title.className = "location-name";
       title.textContent = place.name;
       const meta = document.createElement("span");
       meta.className = "location-meta";
-      meta.textContent = "ZONE " + place.zone + " · " + cat.full +
-        (place.precision === "secteur" ? " · Repère de secteur" : "");
+      meta.textContent = placeType(place)+(place.anchor ? " · "+place.anchor : "");
       content.append(title,meta);
       button.append(code,content);
-      button.addEventListener("click", () => {
-        const newZoom = Math.max(map.getZoom(),cat.minZoom,15);
-        const open = () => L.popup({maxWidth:280})
+      button.addEventListener("click",() => {
+        const zoom = Math.max(map.getZoom(),cat.minZoom,15);
+        const open = () => L.popup({maxWidth:300})
           .setLatLng([place.lat,place.lng]).setContent(placePopup(place)).openOn(map);
-        if (map.getZoom() >= newZoom && map.getCenter().distanceTo([place.lat,place.lng]) < 30) {
+        if (map.getZoom() >= zoom &&
+            map.getCenter().distanceTo([place.lat,place.lng]) < 30) {
           open();
         } else {
           map.once("moveend",open);
-          map.flyTo([place.lat,place.lng],newZoom,{duration:.7});
+          map.flyTo([place.lat,place.lng],zoom,{duration:.7});
         }
       });
       list.appendChild(button);
@@ -465,36 +426,84 @@
     renderMarkers(filtered);
   }
 
-  reset.addEventListener("click", () => {
+  reset.addEventListener("click",() => {
     map.closePopup();
     if (perimeterBounds) map.fitBounds(perimeterBounds,{padding:[22,22]});
     else map.flyTo(HOME,ZOOM,{duration:.7});
   });
-  search.addEventListener("input", renderPlaces);
-  map.on("zoomend", () => renderMarkers(matchingPlaces()));
+  search.addEventListener("input",renderPlaces);
+  zoneFilter.addEventListener("change",() => {
+    renderPlaces();
+    if (!zoneFilter.value || searchValue()) return;
+    const matches = matchingPlaces();
+    if (matches.length) {
+      const bounds = L.latLngBounds(matches.map(p=>[p.lat,p.lng]));
+      map.fitBounds(bounds,{padding:[60,60],maxZoom:12});
+    } else {
+      const zone = zoneInfo.find(z=>z.id===zoneFilter.value);
+      if (zone) map.flyTo(zone.center,zone.id==="G"||zone.id==="F" ? 10 : 12,
+        {duration:.6});
+    }
+  });
+  shopFilter.addEventListener("change",() => {
+    if (shopFilter.value) activeCategories = new Set(["commerce"]);
+    updateFilters();
+    renderPlaces();
+  });
+  clearFilters.addEventListener("click",() => {
+    search.value = "";
+    zoneFilter.value = "";
+    shopFilter.value = "";
+    activeCategories = null;
+    updateFilters();
+    renderPlaces();
+  });
+  map.on("zoomend",() => renderMarkers(matchingPlaces()));
   updateFilters();
-  fetch("./data/lieux-publics.json?v=10", {cache:"no-cache"})
-    .then(r => {if (!r.ok) throw new Error("HTTP " + r.status);return r.json();})
-    .then(data => {
-      if (!Array.isArray(data)) throw new Error("Liste de lieux invalide");
-      allPlaces = data.filter(place =>
-        place && typeof place.name === "string" &&
-        typeof place.description === "string" &&
-        typeof place.zone === "string" &&
-        typeof place.lat === "number" && Number.isFinite(place.lat) &&
-        typeof place.lng === "number" && Number.isFinite(place.lng) &&
-        place.lat >= -90 && place.lat <= 90 && place.lng >= -180 && place.lng <= 180 &&
-        (place.precision == null || ["secteur","historique"].includes(place.precision)) &&
-        Boolean(byCategory[place.category])
-      );
-      updateFilters();
-      renderPlaces();
-    })
-    .catch(error => {
-      console.warn("Répertoire de lieux indisponible",error);
-      list.innerHTML = '<div class="empty">Impossible de charger les repères. Recharge la page.</div>';
-      counter.textContent = "—";
-      zoomHint.textContent = "Données des lieux indisponibles.";
-    });
+
+  const fetchPlaces = async path => {
+    const response = await fetch(path,{cache:"no-cache"});
+    if (!response.ok) throw new Error("HTTP "+response.status+" : "+path);
+    return response.json();
+  };
+  Promise.all([
+    fetchPlaces("./data/lieux-publics.json?v=12"),
+    fetchPlaces("./data/implantations-v12.json?v=12")
+  ])
+  .then(([base,added]) => {
+    if (!Array.isArray(base) || base.length!==20 ||
+        !Array.isArray(added) || added.length!==72)
+      throw new Error("Le répertoire doit comporter 20 + 72 lieux.");
+    const combined = [...base,...added];
+    const valid = combined.every(p =>
+      p && typeof p.id==="string" && typeof p.name==="string" &&
+      typeof p.description==="string" &&
+      (p.anchor == null || typeof p.anchor==="string") &&
+      "ABCDEFG".includes(p.zone) && p.zone.length===1 &&
+      Boolean(byCategory[p.category]) &&
+      typeof p.lat==="number" && Number.isFinite(p.lat) &&
+      typeof p.lng==="number" && Number.isFinite(p.lng) &&
+      p.lat>=-90 && p.lat<=90 && p.lng>=-180 && p.lng<=180 &&
+      ["secteur","historique"].includes(p.precision) &&
+      (p.category!=="commerce" || Boolean(commerceTypes[p.subcategory])));
+    if (!valid || new Set(combined.map(p=>p.id)).size!==92 ||
+        added.filter(p=>p.category==="commerce").length!==54 ||
+        added.filter(p=>p.category==="raccordeur").length!==7 ||
+        added.filter(p=>p.category==="institution"||p.category==="corporation").length!==11)
+      throw new Error("Intégrité du répertoire des 92 lieux invalide.");
+    allPlaces = combined;
+    updateFilters();
+    renderPlaces();
+  })
+  .catch(error => {
+    console.warn("Répertoire de lieux indisponible",error);
+    list.replaceChildren();
+    const failed = document.createElement("div");
+    failed.className = "empty";
+    failed.textContent = "Impossible de charger les lieux. Recharge la page.";
+    list.appendChild(failed);
+    counter.textContent = "—";
+    zoomHint.textContent = "Données indisponibles.";
+  });
   window.addEventListener("resize",()=>map.invalidateSize());
 })();
