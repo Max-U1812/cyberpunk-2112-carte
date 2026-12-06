@@ -1,13 +1,13 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "version": "1.5-pilote-A",
-    "status": "proposition de contours visuels — validés comme secteurs pilotes, non comme frontières officielles",
-    "count": 3,
-    "scope": "trois cœurs de quartier pilotes dans la zone A; le reste des zones n'est pas découpé",
+    "version": "1.5-integral-15",
+    "status": "15 descriptions et noms validés par M; géométries de travail à confirmer visuellement",
+    "count": 15,
+    "scope": "15 cœurs de quartiers A–G, non exhaustifs; séparation F/G provisoire",
     "privacy": "lieux et repères publics uniquement",
     "source": "ancrages des lieux publics déjà présents sur la carte de Paris 2112",
-    "note": "Polygones schématiques de travail, non fondés sur des limites administratives ni des itinéraires routiers exacts."
+    "note": "Polygones schématiques non administratifs; aucune voirie précise ou donnée MJ privée. Trois quartiers A d'origine inchangés."
   },
   "features": [
     {
@@ -185,6 +185,759 @@
             [
               2.334,
               48.853
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "B",
+        "id": "q-b-axe-de-gloire",
+        "name": "Axe de Gloire",
+        "color": "#C39FCF",
+        "center": [
+          48.8738,
+          2.295
+        ],
+        "summary": "Organisé autour du monumental Arc de Gloire, ce quartier incarne la puissance économique et institutionnelle de Paris 2112. Grandes avenues, bureaux de représentation, commerces et influence de Komtek.",
+        "architecture": "Immeubles corporatifs imposants, façades brutalistes, tours anguleuses et grandes perspectives. Logements et commerces plus modestes subsistent entre ces ensembles.",
+        "ambiance": "Circulation soutenue, employés pressés, visiteurs d'affaires et dispositifs de sécurité visibles. Un quartier impressionnant, mais toujours habité.",
+        "landmarks": [
+          "Arc de Gloire",
+          "Komtek — Direction parisienne",
+          "APEX"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.287,
+              48.872
+            ],
+            [
+              2.29,
+              48.877
+            ],
+            [
+              2.3,
+              48.88
+            ],
+            [
+              2.307,
+              48.878
+            ],
+            [
+              2.308,
+              48.872
+            ],
+            [
+              2.302,
+              48.869
+            ],
+            [
+              2.291,
+              48.869
+            ],
+            [
+              2.287,
+              48.872
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "B",
+        "id": "q-b-haussmann-concorde",
+        "name": "Haussmann-Concorde",
+        "color": "#D9B3CF",
+        "center": [
+          48.873,
+          2.32
+        ],
+        "summary": "Secteur financier et commerçant majeur, réunissant services professionnels, gestion et santé premium. Les directions parisiennes d'Axiome et d'Exovie voisinent avec une importante activité salariée.",
+        "architecture": "Façades haussmanniennes adaptées, immeubles de bureaux densifiés, structures verticales et galeries commerciales. Logements compacts et bâtiments fonctionnels côtoient le prestige.",
+        "ambiance": "Effervescence professionnelle en journée, commerces fréquentés et restauration des salariés. L'activité ralentit le soir sans disparaître.",
+        "landmarks": [
+          "Axiome — Direction parisienne",
+          "Exovie — Direction parisienne",
+          "Élio Varenne"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.31,
+              48.868
+            ],
+            [
+              2.312,
+              48.873
+            ],
+            [
+              2.313,
+              48.878
+            ],
+            [
+              2.323,
+              48.88
+            ],
+            [
+              2.326,
+              48.877
+            ],
+            [
+              2.326,
+              48.873
+            ],
+            [
+              2.3235,
+              48.87
+            ],
+            [
+              2.323,
+              48.866
+            ],
+            [
+              2.316,
+              48.866
+            ],
+            [
+              2.31,
+              48.868
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "C",
+        "id": "q-c-noeud-magenta",
+        "name": "Nœud Magenta",
+        "color": "#87B6D7",
+        "center": [
+          48.8796,
+          2.356
+        ],
+        "summary": "Carrefour ferroviaire et métropolitain majeur articulé autour des grandes gares du nord. Voyageurs, marchandises et travailleurs des réseaux s'y croisent quotidiennement.",
+        "architecture": "Complexes ferroviaires modernisés, passerelles, bâtiments techniques, accès souterrains et habitat dense. Structures historiques et installations de flux se superposent.",
+        "ambiance": "Mouvement presque permanent, annonces de transport, commerces à horaires étendus et diversité des populations. Un secteur fonctionnel, bruyant et vivant.",
+        "landmarks": [
+          "Gare du Nord",
+          "CMS — Commandement central",
+          "Ethan Brooks"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.3505,
+              48.876
+            ],
+            [
+              2.351,
+              48.882
+            ],
+            [
+              2.358,
+              48.883
+            ],
+            [
+              2.364,
+              48.881
+            ],
+            [
+              2.364,
+              48.875
+            ],
+            [
+              2.357,
+              48.873
+            ],
+            [
+              2.3505,
+              48.876
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "C",
+        "id": "q-c-villette-technique",
+        "name": "Villette Technique",
+        "color": "#73BFAF",
+        "center": [
+          48.891,
+          2.374
+        ],
+        "summary": "Autour du bassin de la Villette, infrastructures techniques, ateliers et activités industrielles structurent un quartier important pour les réseaux et équipements spécialisés.",
+        "architecture": "Hangars et ateliers réaménagés, bâtiments industriels, maintenance et habitats récents. Les voies d'eau demeurent un élément majeur du paysage.",
+        "ambiance": "Activité ouvrière, circulation de matériel, commerces pratiques et vie de quartier. Les espaces publics alternent entre ateliers actifs et rues plus calmes.",
+        "landmarks": [
+          "Bluewake — Direction parisienne",
+          "Kwame Mensah",
+          "KARGO"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.366,
+              48.886
+            ],
+            [
+              2.367,
+              48.896
+            ],
+            [
+              2.374,
+              48.899
+            ],
+            [
+              2.383,
+              48.895
+            ],
+            [
+              2.383,
+              48.887
+            ],
+            [
+              2.376,
+              48.884
+            ],
+            [
+              2.366,
+              48.886
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "C",
+        "id": "q-c-montmartre-haute",
+        "name": "Montmartre Haute",
+        "color": "#B2C7A9",
+        "center": [
+          48.8867,
+          2.3431
+        ],
+        "summary": "Montmartre conserve une identité patrimoniale et paysagère singulière. Les abords du Sacré-Cœur constituent une respiration dans la métropole verticalisée.",
+        "architecture": "Bâtiments historiques préservés, hauteurs plus contenues que dans les grands pôles voisins et espaces paysagers. Technologies adaptées à l'ancien tissu bâti.",
+        "ambiance": "Rues commerçantes, visiteurs, habitants et lieux de rencontre. Le contraste entre les vues dégagées et les grandes tours alentour marque le secteur.",
+        "landmarks": [
+          "Sacré-Cœur",
+          "Montmartre"
+        ],
+        "landmarkType": "geographic",
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.335,
+              48.883
+            ],
+            [
+              2.336,
+              48.89
+            ],
+            [
+              2.346,
+              48.894
+            ],
+            [
+              2.349,
+              48.89
+            ],
+            [
+              2.348,
+              48.883
+            ],
+            [
+              2.342,
+              48.882
+            ],
+            [
+              2.335,
+              48.883
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "D",
+        "id": "q-d-bastille-charonne",
+        "name": "Bastille-Charonne",
+        "color": "#E7AC86",
+        "center": [
+          48.8555,
+          2.379
+        ],
+        "summary": "Quartier résidentiel et commerçant animé, réunissant ateliers indépendants, petites entreprises, restauration et lieux de rencontre. Les activités techniques et raccordeurs y sont bien présents.",
+        "architecture": "Immeubles d'époques différentes, anciens ateliers transformés, commerces en pied d'immeuble et constructions contemporaines insérées dans les rues.",
+        "ambiance": "Vie de quartier active, terrasses, établissements nocturnes et circulation piétonne. Grandes rues animées et voies résidentielles tranquilles se côtoient.",
+        "landmarks": [
+          "Samira El Mansouri",
+          "CHAI CHAI",
+          "NOREBANG"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.37,
+              48.851
+            ],
+            [
+              2.369,
+              48.856
+            ],
+            [
+              2.37,
+              48.861
+            ],
+            [
+              2.378,
+              48.862
+            ],
+            [
+              2.389,
+              48.86
+            ],
+            [
+              2.391,
+              48.853
+            ],
+            [
+              2.382,
+              48.849
+            ],
+            [
+              2.374,
+              48.849
+            ],
+            [
+              2.37,
+              48.851
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "D",
+        "id": "q-d-belleville-menilmontant",
+        "name": "Belleville-Ménilmontant",
+        "color": "#D69E75",
+        "center": [
+          48.8675,
+          2.386
+        ],
+        "summary": "Foyer de vie culturelle et communautaire, ce quartier rassemble marchés, commerces de proximité, création et une diversité sociale affirmée.",
+        "architecture": "Immeubles anciens, résidences rénovées, petits établissements et constructions récentes. La variété des matériaux et hauteurs façonne un paysage hétérogène.",
+        "ambiance": "Rues animées, musique, restauration variée et rencontres quotidiennes. L'activité se prolonge largement en soirée sans effacer la vie familiale.",
+        "landmarks": [
+          "SOUQ 24",
+          "DJOLLO",
+          "N'DARA"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.375,
+              48.863
+            ],
+            [
+              2.376,
+              48.868
+            ],
+            [
+              2.38,
+              48.87
+            ],
+            [
+              2.387,
+              48.873
+            ],
+            [
+              2.393,
+              48.873
+            ],
+            [
+              2.398,
+              48.868
+            ],
+            [
+              2.395,
+              48.864
+            ],
+            [
+              2.388,
+              48.862
+            ],
+            [
+              2.375,
+              48.863
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "D",
+        "id": "q-d-bercy-nation",
+        "name": "Bercy-Nation",
+        "color": "#BDA476",
+        "center": [
+          48.844,
+          2.396
+        ],
+        "summary": "Entre Nation et Bercy, habitat, commerces et infrastructures professionnelles composent un secteur à l'activité quotidienne soutenue. Kantara y dispose de sa direction parisienne.",
+        "architecture": "Grands ensembles résidentiels, immeubles récents, bâtiments d'activité et infrastructures de déplacement. Activités professionnelles et logements se succèdent vers la Seine.",
+        "ambiance": "Déplacements domicile-travail, commerces de proximité et vie des habitants. L'ambiance change entre secteurs de bureaux et quartiers résidentiels.",
+        "landmarks": [
+          "Kantara — Direction parisienne",
+          "DERNIER ARRÊT",
+          "Nation"
+        ],
+        "landmarkType": "mixed",
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.38,
+              48.837
+            ],
+            [
+              2.383,
+              48.846
+            ],
+            [
+              2.388,
+              48.85
+            ],
+            [
+              2.407,
+              48.851
+            ],
+            [
+              2.413,
+              48.847
+            ],
+            [
+              2.405,
+              48.835
+            ],
+            [
+              2.391,
+              48.833
+            ],
+            [
+              2.38,
+              48.837
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "E",
+        "id": "q-e-montparnasse-stratifiee",
+        "name": "Montparnasse Stratifiée",
+        "color": "#82CCB2",
+        "center": [
+          48.8421,
+          2.3219
+        ],
+        "summary": "Dominé par l'immense mégastructure Montparnasse, ce quartier illustre la ville verticale : activités administratives, techniques, commerciales et résidentielles réparties sur plusieurs niveaux.",
+        "architecture": "Mégastructure monumentale, passerelles, plateformes superposées, tours secondaires et espaces fonctionnels. Les anciens axes parisiens subsistent à la base.",
+        "ambiance": "Déplacements constants entre niveaux, activité professionnelle dense, centres commerciaux et zones habitées. Les ambiances varient selon l'étage traversé.",
+        "landmarks": [
+          "Mégastructure Montparnasse",
+          "ARCHE — Direction des réseaux",
+          "Synvolt — Direction parisienne"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.314,
+              48.838
+            ],
+            [
+              2.314,
+              48.843
+            ],
+            [
+              2.317,
+              48.844
+            ],
+            [
+              2.32,
+              48.844
+            ],
+            [
+              2.323,
+              48.8438
+            ],
+            [
+              2.327,
+              48.841
+            ],
+            [
+              2.329,
+              48.838
+            ],
+            [
+              2.322,
+              48.836
+            ],
+            [
+              2.314,
+              48.838
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "E",
+        "id": "q-e-tolbiac-france",
+        "name": "Tolbiac-France",
+        "color": "#6EBC9D",
+        "center": [
+          48.83,
+          2.3745
+        ],
+        "summary": "Pôle de recherche, d'électronique et de production technologique où laboratoires et ateliers spécialisés coexistent avec les logements et commerces du quotidien.",
+        "architecture": "Installations industrielles modernisées, bâtiments de recherche, ensembles résidentiels verticaux et infrastructures techniques. Une organisation fonctionnelle ouverte aux habitants.",
+        "ambiance": "Employés spécialisés, techniciens, commerçants et habitants. Le travail domine l'activité sans empêcher une vie sociale et commerciale dynamique.",
+        "landmarks": [
+          "Takahira — Direction parisienne",
+          "Lin Yuxi",
+          "KATSUGO!"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.369,
+              48.824
+            ],
+            [
+              2.369,
+              48.831
+            ],
+            [
+              2.374,
+              48.834
+            ],
+            [
+              2.377,
+              48.834
+            ],
+            [
+              2.38,
+              48.831
+            ],
+            [
+              2.38,
+              48.825
+            ],
+            [
+              2.375,
+              48.823
+            ],
+            [
+              2.369,
+              48.824
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "F",
+        "id": "q-f-ateliers-saint-ouen",
+        "name": "Ateliers de Saint-Ouen",
+        "color": "#D7BB7A",
+        "center": [
+          48.905,
+          2.339
+        ],
+        "summary": "Autour des marchés et anciens espaces d'activité de Saint-Ouen, les métiers de la réparation, de la récupération et de la seconde main demeurent particulièrement présents.",
+        "architecture": "Ateliers bas, garages, entrepôts réaménagés, bâtiments résidentiels vieillissants et ensembles plus récents. Les espaces de travail restent visibles dans les rues.",
+        "ambiance": "Négociations, manutention, circulation de matériel et animation des marchés. Artisans, commerçants et habitants entretiennent une forte sociabilité locale.",
+        "landmarks": [
+          "Irena Vuković",
+          "RAFISTO",
+          "BIS"
+        ],
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.328,
+              48.903
+            ],
+            [
+              2.331,
+              48.909
+            ],
+            [
+              2.337,
+              48.911
+            ],
+            [
+              2.346,
+              48.911
+            ],
+            [
+              2.349,
+              48.905
+            ],
+            [
+              2.346,
+              48.9025
+            ],
+            [
+              2.337,
+              48.902
+            ],
+            [
+              2.328,
+              48.903
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "G",
+        "id": "q-g-lisieres-gonesse",
+        "name": "Lisières de Gonesse",
+        "color": "#CB977E",
+        "center": [
+          48.99,
+          2.462
+        ],
+        "summary": "Aux marges nord-est, transition entre espaces urbanisés, infrastructures vieillissantes et terrains moins occupés. Friches et installations réutilisées côtoient des communautés durablement implantées.",
+        "architecture": "Bâtiments industriels partiellement reconvertis, structures isolées, voies d'accès anciennes et installations techniques dispersées. Certaines zones restent exploitées, d'autres abandonnées.",
+        "ambiance": "Circulation moins dense, activités ponctuelles et déplacements entre communautés. L'éloignement du centre n'implique pas l'absence de vie locale.",
+        "landmarks": [
+          "Secteur de Gonesse",
+          "Limite F/G provisoire"
+        ],
+        "landmarkType": "geographic",
+        "status": "description validée par M, périmètre schématique à confirmer visuellement",
+        "precision": "périmètre schématique non administratif"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.451,
+              48.988
+            ],
+            [
+              2.451,
+              48.993
+            ],
+            [
+              2.46,
+              48.997
+            ],
+            [
+              2.473,
+              48.994
+            ],
+            [
+              2.479,
+              48.988
+            ],
+            [
+              2.469,
+              48.985
+            ],
+            [
+              2.459,
+              48.985
+            ],
+            [
+              2.451,
+              48.988
             ]
           ]
         ]
