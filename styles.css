@@ -88,3 +88,11 @@
   .zoom-hint{font-size:9px;padding-top:6px;padding-bottom:6px}
   .sidebar{flex-basis:335px}
 }
+
+/* V1.0 — distinguer clairement un repère de secteur d'un bâtiment géolocalisé. */
+.popup-anchor{
+  margin-top:10px;padding:8px 10px;border:1px dashed #51697b;
+  background:#112638;border-radius:3px;color:#afdbe3;
+  font-size:9px;line-height:1.55;font-weight:800;letter-spacing:.065em
+}
+.location-meta{line-height:1.5}
