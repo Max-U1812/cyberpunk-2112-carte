@@ -1,10 +1,10 @@
 # Cyberpunk 2112 — Carte interactive de Paris
 
-**Prototype public V1.6 — fiches publiques enrichies des 92 lieux** du jeu de rôle original *Cyberpunk 2112*.
+**Prototype public V1.6.1 — 94 lieux, dont deux établissements indépendants de PNJ rencontrés** du jeu de rôle original *Cyberpunk 2112*.
 
 **Ouvrir la carte :** https://max-u1812.github.io/cyberpunk-2112-carte/
 
-## Répertoire public : 92 lieux
+## Répertoire public : 94 lieux
 
 Les lieux présents dans la carte correspondent à la proposition géographique approuvée par M, sans publication de secrets du MJ.
 
@@ -15,14 +15,25 @@ Les lieux présents dans la carte correspondent à la proposition géographique 
 | Hôpitaux publics majeurs | 4 |
 | Directions parisiennes des sept corporations | 7 |
 | Ateliers des raccordeurs nommés | 7 |
-| Commerces et services (une implantation de référence par enseigne) | 54 |
-| **TOTAL** | **92** |
+| Commerces et services (54 enseignes + 2 établissements indépendants) | 56 |
+| **TOTAL** | **94** |
 
 **Les 54 établissements commerciaux** comprennent : 8 fast-foods, 5 supérettes, 6 cafés/bars, 7 enseignes de vêtements, 3 armureries, 5 magasins d'électronique, 5 points de mobilité/garages, 3 pharmacies, 4 enseignes d'occasion, 4 hébergements et 4 lieux de loisirs. Il s'agit d'une **première succursale de référence par marque**, et non du nombre total de ses magasins dans toute la métropole.
 
 **Sept raccordeurs canoniques :** Diego Salazar (A), Élio Varenne (B), Kwame Mensah (C), Ethan Brooks (C), Samira El Mansouri (D), Lin Yuxi (E), Irena Vuković (F).
 
 **Directions corporatives :** Wexler (A, Les Halles), Komtek (B, Arc de Gloire), Axiome (B, Concorde), Bluewake (C, Bassin de la Villette), Kantara (D, Bercy), Takahira (E, Bibliothèque François-Mitterrand), Synvolt (E, Montparnasse). Ce sont des **sièges parisiens, pas nécessairement mondiaux**.
+
+## V1.6.1 — Deux lieux récurrents de la campagne (6 décembre 2026)
+
+Deux repères publics ont été ajoutés aux **92 lieux existants**, sans déplacer les anciens points ni modifier les zones, quartiers et lignes express :
+
+- **Quincaillerie d’Alex Papadopoulos**, zone A, secteur de la **rue Berger · Les Halles** (48.8626, 2.3471), fournitures techniques et atelier indépendant.
+- **Cybercafé de Maya Tanaka — Studio DS**, zone A, secteur de la **rue des Gravilliers · Arts-et-Métiers** (48.8639, 2.3572), cybercafé et studio de danses sensorielles.
+
+**94 points cartographiés = 20 lieux publics de base + 74 implantations** (dont **56 commerces et services**). Les deux nouveaux établissements ont des fiches de lieu publiques (data/fiches-lieux-v16.json) et des types de commerces dédiés. Les coordonnées désignent un **secteur de jeu, pas une entrée d'immeuble** ; la proximité est compatible avec l'intention narrative d'un trajet d'environ cinq à six minutes en voiture, sans constituer une mesure de temps réel. Aucun secret du MJ, inventaire de boutique, capacité cachée, information sur le construct ou disponibilité automatique n'a été publié.
+
+La section V1.6 ci-dessous conserve le détail historique du lot initial de 92 lieux.
 
 ## V1.6 — Fiches de lieux enrichies
 
